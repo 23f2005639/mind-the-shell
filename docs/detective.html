@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Detective line, Mind the Shell</title>
+<meta name="description" content="No code, no breaking in. Only things everybody can see, and the patience to look twice. The trade calls it OSINT, open-source intelligence. Journalists use it, rescue teams use it, and so can you.">
+<meta property="og:title" content="The Detective line, Mind the Shell">
+<meta property="og:description" content="No code, no breaking in. Only things everybody can see, and the patience to look twice. The trade calls it OSINT, open-source intelligence. Journalists use it, rescue teams use it, and so can you.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://23f2005639.github.io/mind-the-shell/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10203c">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/Barlow.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="notes.js" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to the notes</a>
+<header class="top"><a class="name" href="./">Mind the Shell</a><nav aria-label="Lines"><a class="line-linux" href="linux.html">Linux</a><a class="line-codes" href="codes.html">Codes</a><a class="line-files" href="files.html">Files</a><a class="line-web" href="web.html">Web</a><a class="line-detective" href="detective.html" aria-current=page>Detective</a><a href="setup.html">Get the machine</a></nav></header>
+<main id="main"><div class="head line-detective"><h1>The Detective line</h1><p>No code, no breaking in. Only things everybody can see, and the patience to look twice. The trade calls it OSINT, open-source intelligence. Journalists use it, rescue teams use it, and so can you.</p></div><div class="ride line-detective"><nav class="rail" aria-label="Stations"><ol><li><a href="#search">Asking precisely</a></li><li><a href="#photos">What a photo carries</a></li><li><a href="#place">Where was this?</a></li><li><a href="#zones">Whose clock is that?</a></li><li><a href="#alibi">Crossing out</a></li></ol></nav><div class="stops"><section class="stop" id="search"><h2>Asking precisely</h2><p>First the rule, because this one works on people. <strong>Never collect things about a private person.</strong> One detail is harmless. Ten together can show a stranger where somebody lives. Practise on places, on history, on yourself.</p>
+<p>Search engines understand more than words:</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>You type</th>
+<th>You get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"old stone bridge"</code></td>
+<td>exactly these words, in this order</td>
+</tr>
+<tr>
+<td><code>site:nasa.gov moon</code></td>
+<td>only pages of this website</td>
+</tr>
+<tr>
+<td><code>jaguar -car</code></td>
+<td>without this word</td>
+</tr>
+<tr>
+<td><code>filetype:pdf timetable</code></td>
+<td>only PDFs</td>
+</tr>
+<tr>
+<td><code>"old bridge" site:gov -painting</code></td>
+<td>all of it together</td>
+</tr>
+</tbody>
+</table></div>
+<p>A page was changed or is gone? The <a href="https://web.archive.org">Wayback Machine</a> has been photographing the web since 1996. Paste the address, pick a day.</p>
+<details class="ask"><summary>You want the menu a restaurant had last year. Its site shows only today's.</summary><p>Look up the site in the Wayback Machine, or search for the restaurant's name with <code>filetype:pdf</code>: old menus are often still lying around.</p></details>
+
+<div class="watch"><a href="https://www.youtube.com/watch?v=qwA6MmbeGNo" data-yt="qwA6MmbeGNo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9l19 11-19 11z"/></svg><span><b>Open-Source Intelligence (OSINT) in 5 Hours - Full Course - Learn OSINT!</b><small>The Cyber Mentors, 4:29:56, 2.1 million views</small></span></a><p>Four and a half hours. The part on search operators is worth it alone</p></div></section><section class="stop" id="photos"><h2>What a photo carries</h2><p>A phone writes notes into each photo: the camera, the second, and often the exact spot. These notes are called <strong>EXIF</strong>.</p>
+<div class="term"><div><span>~/session/17-detective/a</span><button type="button" data-copy="cd ~/session/17-detective/a
+exiftool -Make -Model -DateTimeOriginal holiday.jpg
+exiftool -n -p &#x27;$GPSLatitude, $GPSLongitude&#x27; holiday.jpg">Copy</button></div><pre tabindex="0"><code><span class="cmd">exiftool -Make -Model -DateTimeOriginal holiday.jpg</span>
+<span class="out">Make                            : Lantern</span>
+<span class="out">Camera Model Name               : Pocket 3</span>
+<span class="out">Date/Time Original              : 2025:03:14 18:42:10</span>
+<span class="cmd">exiftool -n -p &#x27;$GPSLatitude, $GPSLongitude&#x27; holiday.jpg</span>
+<span class="out">18.922, 72.8347</span></code></pre></div>
+
+<p>Put these two numbers into any map. The first is how far north of the equator, the second how far east of Greenwich, near London. A minus turns them to south and west.</p>
+<p>Most chat apps and social networks throw the notes away. Sent "as a file", they usually stay. Before you post a photo of your room: <code>exiftool -all= photo.jpg</code>, or switch off location in the camera.</p>
+<p><strong>Who took it first?</strong> Search with the picture itself (Google Lens, Bing, TinEye) and compare the copies. Every time somebody cuts an edge off, that edge is gone for good. So a copy that still has the full edge can't come from one that lost it.</p>
+<details class="ask"><summary>The EXIF says 2025, but there is a poster for a 2023 concert on the wall. Which one do you believe?</summary><p>Neither alone. A camera's clock can be wrong or set by hand, and posters hang around for years. You need a third thing that fits only one of the two.</p></details>
+
+<p class="change line-files"><a href="files.html#magic"><b>Change here for Names lie, bytes don&#x27;t</b></a> How to be sure it's a photo in the first place</p>
+
+<div class="watch"><a href="https://www.youtube.com/watch?v=d3NsT8lJRlE" data-yt="d3NsT8lJRlE"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9l19 11-19 11z"/></svg><span><b>OSINT At Home #2 - Five ways to find EXIF/metadata in a photo or video</b><small>Bendobrown, 7:08, 169,000 views</small></span></a><p>Five ways to read a photo's notes</p></div></section><section class="stop" id="place"><h2>Where was this?</h2><p>No notes in the photo? Then read the photo. Start big, end small:</p>
+<ul>
+<li><strong>Country:</strong> script on the signs, side of the road, plugs, number plates.</li>
+<li><strong>Region:</strong> plants, roofs, mountains, the shape of the power poles.</li>
+<li><strong>City:</strong> a shop with one branch, a bus line, a phone number's first digits.</li>
+<li><strong>The spot:</strong> two or three things you can also find on a map.</li>
+</ul>
+<p>And then the nicest trick of all, because nobody can fake it: the order in which things stand.</p>
+<figure class="film"><video controls muted playsinline preload="none" poster="films/Window.webp" width="1280" height="720" aria-label="The view from the window, a silent film"><source src="films/Window.mp4" type="video/mp4"></video><figcaption><b>The view from the window</b><details><summary>Read it instead</summary><p>A photo from a window shows three things, from left to right. Three houses are possible. Stand in each one, on the map. House A: tower, mill, bridge. House B: tower, bridge, mill. House C: bridge, tower, mill. Only house C sees them in the order of the photo.</p></details></figcaption></figure>
+
+<p>A photo from a window is a list from left to right. Stand at each possible house on the map, look the same way, and write down your own list. Usually only one fits.</p>
+<details class="ask"><summary>Two towers in a photo look equally tall. On the map one is twice as high. What does that tell you?</summary><p>The taller one is about twice as far away. Together with the direction, that nearly gives you the photographer's spot.</p></details>
+
+<div class="watch"><a href="https://www.youtube.com/watch?v=RoqWbpZUOSo" data-yt="RoqWbpZUOSo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9l19 11-19 11z"/></svg><span><b>OSINT At Home #4 – Identify a location from a photo or video (geolocation)</b><small>Bendobrown, 28:34, 337,000 views</small></span></a><p>A professional finds real places from single photos</p></div>
+
+<div class="watch"><a href="https://www.youtube.com/watch?v=cMsaj4SSwCw" data-yt="cMsaj4SSwCw"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9l19 11-19 11z"/></svg><span><b>how to find an image with very little info</b><small>RAINBOLT, 6:03, 892,000 views</small></span></a><p>The same thing at frightening speed</p></div></section><section class="stop" id="zones"><h2>Whose clock is that?</h2><p>A post says "lunch break" and your phone shows 23:30. Nobody is lying. The writer sits somewhere else.</p>
+<figure class="film"><video controls muted playsinline preload="none" poster="films/Zones.webp" width="1280" height="720" aria-label="Five clocks, a silent film"><source src="films/Zones.mp4" type="video/mp4"></video><figcaption><b>Five clocks</b><details><summary>Read it instead</summary><p>One moment. Five cities, five different clocks. So everybody measures from one clock, called UTC. Now a clue. Who has lunch when it is almost midnight in Delhi? Delhi is 5:30 ahead, so take that away: 18:00 UTC. Lunch is around one o&#x27;clock. That is five hours less than UTC.</p></details></figcaption></figure>
+
+<div class="demo" data-demo="zones"><noscript>This small tool needs JavaScript.</noscript></div>
+
+<p>The recipe: turn everything into <strong>UTC</strong> first, then into the place you need. India is UTC plus 5:30, so its clocks are <em>ahead</em>. From India to UTC you take 5:30 away.</p>
+<div class="term"><div><span></span><button type="button" data-copy="TZ=America/New_York date -d &#x27;TZ=&quot;Asia/Kolkata&quot; 2025-01-15 23:30&#x27; +%H:%M">Copy</button></div><pre tabindex="0"><code><span class="cmd">TZ=America/New_York date -d &#x27;TZ=&quot;Asia/Kolkata&quot; 2025-01-15 23:30&#x27; +%H:%M</span>
+<span class="out">13:00</span></code></pre></div>
+
+<p>Two traps. Some websites show times in <em>your</em> clock, others in <em>theirs</em>, and it's often written at the very bottom of the page. And many countries change their clocks in summer, on different days. India and Japan don't.</p>
+<details class="ask"><summary>Someone in Tokyo (UTC+9) calls you at 08:00 their time. What time is it in India?</summary><p>08:00 minus 9 is 23:00 UTC the day before. Plus 5:30 is 04:30. Let it ring.</p></details>
+
+<p class="change line-files"><a href="files.html#clocks"><b>Change here for Two clocks, one truth</b></a> When two clocks in the same building disagree</p>
+
+<div class="watch"><a href="https://www.youtube.com/watch?v=-5wpm-gesOY" data-yt="-5wpm-gesOY"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9l19 11-19 11z"/></svg><span><b>The Problem with Time &amp; Timezones</b><small>Computerphile, 10:12, 4.4 million views</small></span></a><p>Tom Scott loses his mind over time zones, and he's right</p></div></section><section class="stop" id="alibi"><h2>Crossing out</h2><p>"I couldn't have done it, I was on the evening train." An alibi is only a list of claims, and each claim can be checked somewhere.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>They say</th>
+<th>Ask</th>
+<th>Not</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>it was sunny</td>
+<td>the measured weather</td>
+<td>the forecast</td>
+</tr>
+<tr>
+<td>I took the 18:45</td>
+<td>the railway's notices for that day</td>
+<td>the timetable</td>
+</tr>
+<tr>
+<td>I ate at the inn</td>
+<td>its opening hours on that date</td>
+<td>what it serves</td>
+</tr>
+<tr>
+<td>I saw the show</td>
+<td>the review, a day later</td>
+<td>the poster</td>
+</tr>
+</tbody>
+</table></div>
+<p>See the pattern on the right? Those are all <em>plans</em>. A plan is not what happened.</p>
+<p>The same works for a false name. You know when the real person was busy in front of an audience. Every account that wrote something at such a moment is crossed out.</p>
+<div class="term"><div><span>~/session/17-detective/c</span><button type="button" data-copy="cd ~/session/17-detective/c
+head -4 stage.txt
+grep -e monday,16 -e tuesday,12 -e wednesday,09 posts.csv | cut -d, -f1 | sort -u">Copy</button></div><pre tabindex="0"><code><span class="cmd">head -4 stage.txt</span>
+<span class="out">The singer was on stage, without a phone:</span>
+<span class="out">monday     16:00 to 17:00</span>
+<span class="out">tuesday    12:00 to 13:00</span>
+<span class="out">wednesday  09:00 to 10:00</span>
+<span class="cmd">grep -e monday,16 -e tuesday,12 -e wednesday,09 posts.csv | cut -d, -f1 | sort -u</span>
+<span class="out">mosscat</span>
+<span class="out">paperboat</span>
+<span class="out">quietfox</span></code></pre></div>
+
+<p>Four accounts were possible and three are out. That leaves <code>teacup77</code>. And if <em>everybody</em> is out? Then one of your facts is wrong. Check the clock first: whose time zone is that website using?</p>
+<p>Two habits protect you from fooling yourself. Look for what speaks <em>against</em> your favourite answer. And want three clues that don't depend on each other before you say a name.</p>
+<details class="ask"><summary>Somebody wrote about the winner an hour before it was announced. What follows?</summary><p>They were there, or know somebody who was. But only if both times come from the same clock. Check that first.</p></details></section><p class="next"><a href="./">Back to the map</a></p></div></div></main>
+<footer class="foot"><section><h2>Sources for this page</h2><ul><li><a href="https://bellingcat.gitbook.io/toolkit">Bellingcat&#x27;s Online Investigation Toolkit</a></li><li><a href="https://web.archive.org">Internet Archive: Wayback Machine</a></li><li><a href="https://exiftool.org">ExifTool</a></li><li><a href="https://www.iana.org/time-zones">IANA time zone database</a></li><li><a href="https://support.google.com/websearch/answer/2466433">Google: Refine your searches</a></li></ul></section><section><h2>Videos on this page</h2><ul><li><a href="https://www.youtube.com/watch?v=qwA6MmbeGNo">Open-Source Intelligence (OSINT) in 5 Hours - Full Course - Learn OSINT!</a>, The Cyber Mentors</li><li><a href="https://www.youtube.com/watch?v=d3NsT8lJRlE">OSINT At Home #2 - Five ways to find EXIF/metadata in a photo or video</a>, Bendobrown</li><li><a href="https://www.youtube.com/watch?v=RoqWbpZUOSo">OSINT At Home #4 – Identify a location from a photo or video (geolocation)</a>, Bendobrown</li><li><a href="https://www.youtube.com/watch?v=cMsaj4SSwCw">how to find an image with very little info</a>, RAINBOLT</li><li><a href="https://www.youtube.com/watch?v=-5wpm-gesOY">The Problem with Time &amp; Timezones</a>, Computerphile</li></ul><p>They belong to their makers and play from YouTube. View counts are from December 2026.</p></section><section><h2>About these notes</h2><p>Words, drawings, films and exercises were made for this site. The files and the practice machine are on <a href="https://github.com/23f2005639/mind-the-shell">GitHub</a>.
+The typefaces are Barlow and Atkinson Hyperlegible, both free under the <a href="fonts/OFL-Atkinson.txt">Open Font License</a>. All people in the exercises are made up.</p>
+<p>Only try these things on machines that are yours, or where the owner said yes.</p></section></footer>
+</body>
+</html>

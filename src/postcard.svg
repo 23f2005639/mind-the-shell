@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640">
+<rect width="960" height="640" fill="#f3a65a"/><rect width="960" height="250" fill="#e2705c"/><rect width="960" height="130" fill="#7c4a86"/>
+<circle cx="700" cy="330" r="74" fill="#ffe08a"/>
+<rect y="430" width="960" height="210" fill="#2b4d7c"/>
+<g fill="#ffd98a"><rect x="636" y="446" width="130" height="9" rx="4"/><rect x="660" y="474" width="104" height="9" rx="4"/><rect x="646" y="502" width="92" height="9" rx="4"/><rect x="676" y="530" width="56" height="9" rx="4"/></g>
+<path fill="#3a2342" d="M130 460V250h18v-26h26v26h34v-40h22v-34h35v34h22v40h28v-22h90v22h28v-40h22v-34h35v34h22v40h34v-26h26v26h18v210z"/>
+<path fill="#f3a65a" d="M296 430v-80a64 64 0 0 1 128 0v80z"/><path fill="#2b4d7c" d="M296 430h128v24H296z"/><path fill="#3a2342" d="M80 452h560v18H80z"/>
+<path d="M800 455l70 0-14 26h-44zM832 380v72l-32-6zM838 392v58l28-6z" fill="#241533"/>
+<path d="M560 170q14-14 28 0 14-14 28 0M640 120q11-11 22 0 11-11 22 0M500 110q9-9 18 0 9-9 18 0" fill="none" stroke="#241533" stroke-width="5" stroke-linecap="round"/>
+</svg>

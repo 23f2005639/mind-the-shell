@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Codes line, Mind the Shell</title>
+<meta name="description" content="Some codes hide a message, some only spell it differently, and one kind can&#x27;t be undone by anybody. Knowing which is which is half of breaking them.">
+<meta property="og:title" content="The Codes line, Mind the Shell">
+<meta property="og:description" content="Some codes hide a message, some only spell it differently, and one kind can&#x27;t be undone by anybody. Knowing which is which is half of breaking them.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://23f2005639.github.io/mind-the-shell/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10203c">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/Barlow.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="notes.js" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to the notes</a>
+<header class="top"><a class="name" href="./">Mind the Shell</a><nav aria-label="Lines"><a class="line-linux" href="linux.html">Linux</a><a class="line-codes" href="codes.html" aria-current=page>Codes</a><a class="line-files" href="files.html">Files</a><a class="line-web" href="web.html">Web</a><a class="line-detective" href="detective.html">Detective</a><a href="setup.html">Get the machine</a></nav></header>
+<main id="main"><div class="head line-codes"><h1>The Codes line</h1><p>Some codes hide a message, some only spell it differently, and one kind can't be undone by anybody. Knowing which is which is half of breaking them.</p></div><div class="ride line-codes"><nav class="rail" aria-label="Stations"><ol><li><a href="#letters">Letters are numbers</a></li><li><a href="#base64">Base64</a></li><li><a href="#caesar">Caesar</a></li><li><a href="#vigenere">A word as the key</a></li><li><a href="#pad">XOR and the perfect code</a></li><li><a href="#hash">Fingerprints</a></li></ol></nav><div class="stops"><section class="stop" id="letters"><h2>Letters are numbers</h2><p>A computer can't store an A. It stores the number 65, and everybody agreed that 65 means A. The list of who is which number is called <strong>ASCII</strong>. One such number, from 0 to 255, is a <strong>byte</strong>.</p>
+<p>The same number can be written in several ways, the way 12 and "a dozen" are the same amount of eggs:</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Letter</th>
+<th>Normal</th>
+<th>Binary</th>
+<th>Hex</th>
+<th>Octal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A</code></td>
+<td>65</td>
+<td><code>01000001</code></td>
+<td><code>41</code></td>
+<td><code>101</code></td>
+</tr>
+<tr>
+<td><code>a</code></td>
+<td>97</td>
+<td><code>01100001</code></td>
+<td><code>61</code></td>
+<td><code>141</code></td>
+</tr>
+<tr>
+<td><code>0</code></td>
+<td>48</td>
+<td><code>00110000</code></td>
+<td><code>30</code></td>
+<td><code>060</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Flip the switches. Each one is worth twice its neighbour on the right:</p>
+<div class="demo" data-demo="byte"><noscript>This small tool needs JavaScript.</noscript></div>
+
+<p><strong>Hex</strong> counts to sixteen with one sign, 0 to 9 and then a to f, so two signs are exactly one byte. That's why people look at files in hex.</p>
+<div class="term"><div><span>~/session/15-codes/a</span><button type="button" data-copy="cd ~/session/15-codes/a
+echo -n Hi | xxd -p
+xxd -r -p two.txt ; echo
+printf &#x27;\101\n&#x27;">Copy</button></div><pre tabindex="0"><code><span class="cmd">echo -n Hi | xxd -p</span>
+<span class="out">4869</span>
+<span class="cmd">xxd -r -p two.txt ; echo</span>
+<span class="out">Bring your umbrella</span>
+<span class="cmd">printf &#x27;\101\n&#x27;</span>
+<span class="out">A</span></code></pre></div>
+
+<details class="ask"><summary>What does <code>01001000 01101001</code> say?</summary><p>64 + 8 = 72 is <code>H</code>. 64 + 32 + 8 + 1 = 105 is <code>i</code>. It says Hi.</p></details>
+
+<p class="change line-files"><a href="files.html#magic"><b>Change here for Names lie, bytes don&#x27;t</b></a> Every kind of file begins with its own few bytes. Read them, and names can't lie to you any more</p>
+
+<div class="watch"><a href="https://www.youtube.com/watch?v=H4l42nbYmrU" data-yt="H4l42nbYmrU"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9l19 11-19 11z"/></svg><span><b>ASCII Code and Binary</b><small>The Organic Chemistry Tutor, 8:16, 1.3 million views</small></span></a><p>Letters to binary and back, slowly</p></div></section><section class="stop" id="base64"><h2>Base64</h2><p>You have seen it: long strings of capitals, small letters and digits, often with <code>=</code> at the end. It looks secret. It isn't.</p>
+<p>Old mail systems could only carry plain letters, so somebody needed a way to write <em>any</em> bytes with a few harmless signs. That's all Base64 is.</p>
+<figure class="film"><video controls muted playsinline preload="none" poster="films/Base64.webp" width="1280" height="720" aria-label="Moving the fences, a silent film"><source src="films/Base64.mp4" type="video/mp4"></video><figcaption><b>Moving the fences</b><details><summary>Read it instead</summary><p>To a computer, letters are numbers. T is 84. And numbers are switches, eight for each letter. Base64 leaves the switches alone and only moves the fences: every six. Six switches count from 0 to 63, so 64 harmless signs are enough. Look each number up in the list. Tea became VGVh. No key was used, so anybody can walk back.</p></details></figcaption></figure>
+
+<div class="term"><div><span>~/session/15-codes/a</span><button type="button" data-copy="cd ~/session/15-codes/a
+cat one.txt
+base64 -d one.txt">Copy</button></div><pre tabindex="0"><code><span class="cmd">cat one.txt</span>
+<span class="out">VGhlIGxpYnJhcnkgb3BlbnMgYXQgc2V2ZW4K</span>
+<span class="cmd">base64 -d one.txt</span>
+<span class="out">The library opens at seven</span></code></pre></div>
+
+<p>Three letters go in, four signs come out. If the last group isn't full, <code>=</code> fills it up.</p>
+<p class="mind">Mind the gap: an encoding has no key. Whoever sees Base64 can read it. If a website "protects" something this way, it's not protected.</p>
+
+<details class="ask"><summary><code>echo hello | base64</code> and <code>echo -n hello | base64</code> give different answers. Why?</summary><p><code>echo</code> adds a line end, and that is one more byte to encode. <code>-n</code> leaves it out.</p></details>
+
+<p class="change line-web"><a href="web.html#trust"><b>Change here for Trusting the wrong side</b></a> Cookies and addresses are full of Base64. Decode it, change it, encode it again</p>
+
+<div class="watch"><a href="https://www.youtube.com/watch?v=aUdKd0IFl34" data-yt="aUdKd0IFl34"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9l19 11-19 11z"/></svg><span><b>Base64 Encoding</b><small>schenken, 4:12, 175,000 views</small></span></a><p>One example, done by hand</p></div></section><section class="stop" id="caesar"><h2>Caesar</h2><p>Julius Caesar moved every letter three places along the alphabet. The number of places is the key.</p>
+<figure class="film"><video controls muted playsinline preload="none" poster="films/Caesar.webp" width="1280" height="720" aria-label="Two alphabets, a silent film"><source src="films/Caesar.mp4" type="video/mp4"></video><figcaption><b>Two alphabets</b><details><summary>Read it instead</summary><p>Two alphabets, like two trains side by side. Move the lower one three places. That number is the key. Read down: every letter gets a new one. Somebody catches a longer message, and doesn&#x27;t know the key. So they count. Which letter comes most often? In English, e is the busiest letter. Here it is h. From e to h is three steps. The key is out.</p></details></figcaption></figure>
+
+<p>Turn it yourself. Can you read the message?</p>
+<div class="demo" data-demo="caesar"><noscript>This small tool needs JavaScript.</noscript></div>
+
+<p>There are two ways in without the key. The lazy one: only 25 shifts exist, so try them all. The clever one: count the letters. In English <strong>e</strong> is the most common, and moving the alphabet doesn't hide that.</p>
+<div class="term"><div><span>~/session/15-codes/b</span><button type="button" data-copy="cd ~/session/15-codes/b
+cat caesar.txt
+tr &#x27;h-za-g&#x27; &#x27;a-z&#x27; &lt; caesar.txt">Copy</button></div><pre tabindex="0"><code><span class="cmd">cat caesar.txt</span>
+<span class="out">aol whyjls pz bukly aol aopyk ilujo</span>
+<span class="cmd">tr &#x27;h-za-g&#x27; &#x27;a-z&#x27; &lt; caesar.txt</span>
+<span class="out">the parcel is under the third bench</span></code></pre></div>
+
+<p><code>tr</code> takes two lists and swaps the first letter of one for the first letter of the other, and so on. <strong>ROT13</strong> is Caesar with 13. The alphabet has 26 letters, so doing it twice brings you home, and one command both locks and opens: <code>tr 'A-Za-z' 'N-ZA-Mn-za-m'</code>.</p>
+<details class="ask"><summary>Mirror codes swap a with z, b with y, and so on. Which <code>tr</code> undoes that?</summary><p><code>tr 'a-z' 'zyxwvutsrqponmlkjihgfedcba'</code>. The same command does both directions, like ROT13.</p></details>
+
+<div class="watch"><a href="https://www.youtube.com/watch?v=sMOZf4GN3oc" data-yt="sMOZf4GN3oc"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9l19 11-19 11z"/></svg><span><b>The Caesar cipher</b><small>Khan Academy, 2:36, 851,000 views</small></span></a><p>Caesar, and why counting letters beats him</p></div></section><section class="stop" id="vigenere"><h2>A word as the key</h2><p>If one shift is too easy, use several. In the <strong>Vigenère</strong> cipher the key is a word, and each of its letters is a shift: A is 0, B is 1, C is 2.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>m</th>
+<th>e</th>
+<th>e</th>
+<th>t</th>
+<th>m</th>
+<th>e</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Key</td>
+<td>C</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>A</td>
+<td>B</td>
+</tr>
+<tr>
+<td>Shift</td>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Code</td>
+<td>o</td>
+<td>e</td>
+<td>f</td>
+<td>v</td>
+<td>m</td>
+<td>f</td>
+</tr>
+</tbody>
+</table></div>
+<p>Look at the two e's in <em>meet</em>. One stayed e, the other became f. So counting letters doesn't work any more, and for three hundred years people called this cipher unbreakable.</p>
+<p>It isn't. The key repeats. With key length three, every third letter was moved by the same amount, so letters 1, 4, 7 and so on are a plain Caesar. Find the length, cut the text into that many piles, and break each pile by counting.</p>
+<details class="ask"><summary>Decode <code>ncqt</code> with the key CAB.</summary><p>Go back 2, 0, 1, 2: <code>l</code>, <code>c</code>, <code>p</code>, <code>r</code>. That isn't a word, and that's a lesson too: if it comes out as noise, you have the wrong key or the wrong cipher.</p></details>
+
+<div class="watch"><a href="https://www.youtube.com/watch?v=SkJcmCaHqS0" data-yt="SkJcmCaHqS0"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9l19 11-19 11z"/></svg><span><b>Vigenere CIpher</b><small>Udacity, 2:02, 708,000 views</small></span></a><p>Two minutes, one example</p></div></section><section class="stop" id="pad"><h2>XOR and the perfect code</h2><p>There is one code nobody can break. Not with a faster computer, not ever. It needs a random key as long as the message, and it uses the simplest question a computer can ask: <strong>are these two different?</strong> That question is called XOR.</p>
+<figure class="film"><video controls muted playsinline preload="none" poster="films/Pad.webp" width="1280" height="720" aria-label="One key, used twice, a silent film"><source src="films/Pad.mp4" type="video/mp4"></video><figcaption><b>One key, used twice</b><details><summary>Read it instead</summary><p>A message in switches, and a key: random switches, just as many. XOR asks one question per column: are the two different? Do it again with the same key, and the message is back. With a random key, used one time, nobody can ever break this. Now the mistake: a second message with the same key. Mix the two locked ones with each other. The key falls out. What is left is one message on top of the other. Guess one, read both.</p></details></figcaption></figure>
+
+<p>XOR with the key locks. XOR with the same key again opens. In your machine:</p>
+<div class="term"><div><span>~/session/15-codes/d</span><button type="button" data-copy="cd ~/session/15-codes/d
+python3 xor.py first.bin key.bin
+python3 xor.py first.bin second.bin">Copy</button></div><pre tabindex="0"><code><span class="cmd">python3 xor.py first.bin key.bin</span>
+<span class="out">the boat leaves at nine tonight</span>
+<span class="cmd">python3 xor.py first.bin second.bin</span>
+<span class="out">…</span></code></pre></div>
+
+<p>The second line used no key at all. Two messages locked with one key, mixed with each other, and the key disappears. Guess a piece of one message and the matching piece of the other falls out.</p>
+<p>It really happened. During the Second World War, some Soviet key pages were printed twice. American codebreakers noticed, and in a project called Venona they worked on those messages until 1980.</p>
+<details class="ask"><summary>A file was XORed with one single byte. How do you break it?</summary><p>Try all 256. Only one of them gives readable text. A short key is just a small Caesar wheel.</p></details>
+
+<div class="watch"><a href="https://www.youtube.com/watch?v=FlIG3TvQCBQ" data-yt="FlIG3TvQCBQ"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9l19 11-19 11z"/></svg><span><b>The one-time pad</b><small>Khan Academy, 2:56, 534,000 views</small></span></a><p>Why the one-time pad is perfect, in three minutes</p></div>
+
+<div class="watch"><a href="https://www.youtube.com/watch?v=VPw9vPN-3ac" data-yt="VPw9vPN-3ac"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9l19 11-19 11z"/></svg><span><b>XOR &amp; the Half Adder</b><small>Computerphile, 9:31, 266,000 views</small></span></a><p>XOR drawn as a circuit</p></div></section><section class="stop" id="hash"><h2>Fingerprints</h2><p>A <strong>hash</strong> is not a code for a message. Nothing can be read back out of it. It's a fingerprint: the same text always gives the same one, and a tiny change gives a completely different one.</p>
+<figure class="film"><video controls muted playsinline preload="none" poster="films/Hash.webp" width="1280" height="720" aria-label="Fingerprints and salt, a silent film"><source src="films/Hash.mp4" type="video/mp4"></video><figcaption><b>Fingerprints and salt</b><details><summary>Read it instead</summary><p>A hash turns any text into a fingerprint of fixed length. Change one letter, and everything changes. There is no way back through the machine. Not even with a key. Websites keep hashes, not passwords. Look at this stolen list. Two are the same. So those two have the same password. The cure is salt: a few random letters for each person, mixed in first. Same password, different fingerprints. The list tells nothing now.</p></details></figcaption></figure>
+
+<p>Type something, then change one letter:</p>
+<div class="demo" data-demo="hash"><noscript>This small tool needs JavaScript.</noscript></div>
+
+<p>What is it good for? Checking that two things are equal without looking at them. A download arrived whole. A file wasn't changed. And a password is right: a good website never stores your password, only its hash.</p>
+<p>So how do people break stolen hashes? Not backwards. Forwards: guess a word, hash it, compare.</p>
+<div class="term"><div><span>~/session/15-codes/c</span><button type="button" data-copy="cd ~/session/15-codes/c
+echo -n kite | md5sum | cut -c1-32
+grep 4781ac9273d3335229ca90e8e00a1c71 stolen-list.txt">Copy</button></div><pre tabindex="0"><code><span class="cmd">echo -n kite | md5sum | cut -c1-32</span>
+<span class="out">4781ac9273d3335229ca90e8e00a1c71</span>
+<span class="cmd">grep 4781ac9273d3335229ca90e8e00a1c71 stolen-list.txt</span>
+<span class="out">asha 4781ac9273d3335229ca90e8e00a1c71</span>
+<span class="out">kabir 4781ac9273d3335229ca90e8e00a1c71</span></code></pre></div>
+
+<p>One guess, two people. <strong>Salt</strong>, a few random letters per person, stops that: now each guess has to be made again for everybody. And because MD5 and SHA-256 are built to be fast, real websites use slow ones made for passwords, such as Argon2id. For you, the lesson is shorter: a long password you use in only one place.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Encoding</th>
+<th>Encryption</th>
+<th>Hash</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>For example</td>
+<td>Base64, hex</td>
+<td>Caesar, AES</td>
+<td>MD5, SHA-256</td>
+</tr>
+<tr>
+<td>Turn it back?</td>
+<td>anybody can</td>
+<td>only with the key</td>
+<td>nobody can</td>
+</tr>
+<tr>
+<td>What it's for</td>
+<td>carrying data safely</td>
+<td>keeping a secret</td>
+<td>comparing</td>
+</tr>
+<tr>
+<td>How it's beaten</td>
+<td>just decode it</td>
+<td>the key, or a mistake with it</td>
+<td>guess and compare</td>
+</tr>
+</tbody>
+</table></div>
+<details class="ask"><summary>You see 32 signs, all 0-9 and a-f. What is it probably?</summary><p>An MD5 hash: 128 bits, 32 hex signs. 64 signs would be SHA-256.</p></details>
+
+<div class="watch"><a href="https://www.youtube.com/watch?v=8ZtInClXe1Q" data-yt="8ZtInClXe1Q"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9l19 11-19 11z"/></svg><span><b>How NOT to Store Passwords!</b><small>Computerphile, 9:24, 2.4 million views</small></span></a><p>Tom Scott gets angrier at every bad way to store a password</p></div>
+
+<div class="watch"><a href="https://www.youtube.com/watch?v=b4b8ktEV4Bg" data-yt="b4b8ktEV4Bg"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9l19 11-19 11z"/></svg><span><b>Hashing Algorithms and Security</b><small>Computerphile, 8:12, 1.7 million views</small></span></a><p>What makes a hash a good one</p></div></section><p class="next line-files"><a href="files.html">Next: The Files line</a></p></div></div></main>
+<footer class="foot"><section><h2>Sources for this page</h2><ul><li><a href="https://www.rfc-editor.org/rfc/rfc4648">RFC 4648: Base64 and its relatives</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc20">RFC 20: ASCII</a></li><li><a href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final">NIST FIPS 180-4: the SHA-2 hashes</a></li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP: Password Storage Cheat Sheet</a></li><li><a href="https://en.wikipedia.org/wiki/Vigen%C3%A8re_cipher">Vigenère cipher</a></li><li><a href="https://en.wikipedia.org/wiki/Venona_project">The Venona project</a></li></ul></section><section><h2>Videos on this page</h2><ul><li><a href="https://www.youtube.com/watch?v=H4l42nbYmrU">ASCII Code and Binary</a>, The Organic Chemistry Tutor</li><li><a href="https://www.youtube.com/watch?v=aUdKd0IFl34">Base64 Encoding</a>, schenken</li><li><a href="https://www.youtube.com/watch?v=sMOZf4GN3oc">The Caesar cipher</a>, Khan Academy</li><li><a href="https://www.youtube.com/watch?v=SkJcmCaHqS0">Vigenere CIpher</a>, Udacity</li><li><a href="https://www.youtube.com/watch?v=FlIG3TvQCBQ">The one-time pad</a>, Khan Academy</li><li><a href="https://www.youtube.com/watch?v=VPw9vPN-3ac">XOR &amp; the Half Adder</a>, Computerphile</li><li><a href="https://www.youtube.com/watch?v=8ZtInClXe1Q">How NOT to Store Passwords!</a>, Computerphile</li><li><a href="https://www.youtube.com/watch?v=b4b8ktEV4Bg">Hashing Algorithms and Security</a>, Computerphile</li></ul><p>They belong to their makers and play from YouTube. View counts are from December 2026.</p></section><section><h2>About these notes</h2><p>Words, drawings, films and exercises were made for this site. The files and the practice machine are on <a href="https://github.com/23f2005639/mind-the-shell">GitHub</a>.
+The typefaces are Barlow and Atkinson Hyperlegible, both free under the <a href="fonts/OFL-Atkinson.txt">Open Font License</a>. All people in the exercises are made up.</p>
+<p>Only try these things on machines that are yours, or where the owner said yes.</p></section></footer>
+</body>
+</html>

@@ -1,0 +1,158 @@
+{
+ "linux": [
+  [
+   "GNU Coreutils manual: ls, cat, cut, sort, uniq, stat and friends",
+   "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+  ],
+  [
+   "GNU Bash manual",
+   "https://www.gnu.org/software/bash/manual/bash.html"
+  ],
+  [
+   "GNU Grep manual",
+   "https://www.gnu.org/software/grep/manual/grep.html"
+  ],
+  [
+   "Linux manual pages: signal(7)",
+   "https://man7.org/linux/man-pages/man7/signal.7.html"
+  ],
+  [
+   "Linux manual pages: proc(5)",
+   "https://man7.org/linux/man-pages/man5/proc.5.html"
+  ],
+  [
+   "OpenSSH manual pages",
+   "https://www.openssh.com/manual.html"
+  ],
+  [
+   "Dennis Ritchie: The Evolution of the Unix Time-sharing System",
+   "https://pdos.csail.mit.edu/6.828/2005/readings/ritchie79evolution.html"
+  ]
+ ],
+ "codes": [
+  [
+   "RFC 4648: Base64 and its relatives",
+   "https://www.rfc-editor.org/rfc/rfc4648"
+  ],
+  [
+   "RFC 20: ASCII",
+   "https://www.rfc-editor.org/rfc/rfc20"
+  ],
+  [
+   "NIST FIPS 180-4: the SHA-2 hashes",
+   "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+  ],
+  [
+   "OWASP: Password Storage Cheat Sheet",
+   "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+  ],
+  [
+   "Vigenère cipher",
+   "https://en.wikipedia.org/wiki/Vigen%C3%A8re_cipher"
+  ],
+  [
+   "The Venona project",
+   "https://en.wikipedia.org/wiki/Venona_project"
+  ]
+ ],
+ "files": [
+  [
+   "List of file signatures",
+   "https://en.wikipedia.org/wiki/List_of_file_signatures"
+  ],
+  [
+   "The file command",
+   "https://www.darwinsys.com/file/"
+  ],
+  [
+   "GNU Binutils: strings",
+   "https://sourceware.org/binutils/docs/binutils/strings.html"
+  ],
+  [
+   "GNU Diffutils manual",
+   "https://www.gnu.org/software/diffutils/manual/"
+  ],
+  [
+   "PNG specification",
+   "https://www.w3.org/TR/png-3/"
+  ]
+ ],
+ "web": [
+  [
+   "MDN: Overview of HTTP",
+   "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+  ],
+  [
+   "MDN: Using HTTP cookies",
+   "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies"
+  ],
+  [
+   "OWASP Top 10, 2025",
+   "https://owasp.org/Top10/2025/0x00_2025-Introduction/"
+  ],
+  [
+   "PortSwigger: SQL injection",
+   "https://portswigger.net/web-security/sql-injection"
+  ],
+  [
+   "PortSwigger: OS command injection",
+   "https://portswigger.net/web-security/os-command-injection"
+  ],
+  [
+   "PortSwigger: Path traversal",
+   "https://portswigger.net/web-security/file-path-traversal"
+  ],
+  [
+   "PortSwigger: Cross-site scripting",
+   "https://portswigger.net/web-security/cross-site-scripting"
+  ],
+  [
+   "OWASP: Top 10 for LLM applications",
+   "https://genai.owasp.org/llm-top-10/"
+  ],
+  [
+   "RFC 9116: security.txt",
+   "https://www.rfc-editor.org/rfc/rfc9116"
+  ]
+ ],
+ "detective": [
+  [
+   "Bellingcat's Online Investigation Toolkit",
+   "https://bellingcat.gitbook.io/toolkit"
+  ],
+  [
+   "Internet Archive: Wayback Machine",
+   "https://web.archive.org"
+  ],
+  [
+   "ExifTool",
+   "https://exiftool.org"
+  ],
+  [
+   "IANA time zone database",
+   "https://www.iana.org/time-zones"
+  ],
+  [
+   "Google: Refine your searches",
+   "https://support.google.com/websearch/answer/2466433"
+  ]
+ ],
+ "setup": [
+  [
+   "Microsoft: Install WSL",
+   "https://learn.microsoft.com/en-us/windows/wsl/install"
+  ],
+  [
+   "Docker: WSL 2 backend on Windows",
+   "https://docs.docker.com/desktop/features/wsl/"
+  ],
+  [
+   "Docker Desktop for Mac",
+   "https://docs.docker.com/desktop/setup/install/mac-install/"
+  ],
+  [
+   "Docker Engine on Linux",
+   "https://docs.docker.com/engine/install/"
+  ]
+ ]
+}

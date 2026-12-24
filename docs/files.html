@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Files line, Mind the Shell</title>
+<meta name="description" content="A file knows more than it shows. What it really is, what was glued to its end, what changed since yesterday, and at what time, by whose clock.">
+<meta property="og:title" content="The Files line, Mind the Shell">
+<meta property="og:description" content="A file knows more than it shows. What it really is, what was glued to its end, what changed since yesterday, and at what time, by whose clock.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://23f2005639.github.io/mind-the-shell/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10203c">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/Barlow.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="notes.js" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to the notes</a>
+<header class="top"><a class="name" href="./">Mind the Shell</a><nav aria-label="Lines"><a class="line-linux" href="linux.html">Linux</a><a class="line-codes" href="codes.html">Codes</a><a class="line-files" href="files.html" aria-current=page>Files</a><a class="line-web" href="web.html">Web</a><a class="line-detective" href="detective.html">Detective</a><a href="setup.html">Get the machine</a></nav></header>
+<main id="main"><div class="head line-files"><h1>The Files line</h1><p>A file knows more than it shows. What it really is, what was glued to its end, what changed since yesterday, and at what time, by whose clock.</p></div><div class="ride line-files"><nav class="rail" aria-label="Stations"><ol><li><a href="#magic">Names lie, bytes don&#x27;t</a></li><li><a href="#strings">Words between the noise</a></li><li><a href="#diff">Spot the difference</a></li><li><a href="#clocks">Two clocks, one truth</a></li></ol></nav><div class="stops"><section class="stop" id="magic"><h2>Names lie, bytes don&#x27;t</h2><p>The ending of a file name is a sticker. Rename <code>cat.png</code> to <code>essay.pdf</code> and nothing inside changes. The truth is in the first few bytes, and people really call them <strong>magic bytes</strong>.</p>
+<figure class="film"><video controls muted playsinline preload="none" poster="films/Magic.webp" width="1280" height="720" aria-label="The first bytes, a silent film"><source src="films/Magic.mp4" type="video/mp4"></video><figcaption><b>The first bytes</b><details><summary>Read it instead</summary><p>Three files. The names say: a text, a PDF, a song. But a name is only a sticker. Anybody can write a new one. So look inside, at the very first bytes. Most kinds of file start with their own mark, the magic bytes. The file command reads that mark, not the sticker.</p></details></figcaption></figure>
+
+<div class="term"><div><span>~/session/16-files-that-talk/a</span><button type="button" data-copy="cd ~/session/16-files-that-talk/a
+file holiday.txt sunset.jpg song.doc
+head -c 4 holiday.txt | xxd -p
+zcat &lt; poem.mp3">Copy</button></div><pre tabindex="0"><code><span class="cmd">file holiday.txt sunset.jpg song.doc</span>
+<span class="out">holiday.txt: PNG image data, 960 x 640, 8-bit colormap, non-interlaced</span>
+<span class="out">sunset.jpg:  ASCII text</span>
+<span class="out">song.doc:    PDF document, version 1.4</span>
+<span class="cmd">head -c 4 holiday.txt | xxd -p</span>
+<span class="out">89504e47</span>
+<span class="cmd">zcat &lt; poem.mp3</span>
+<span class="out">I was folded small.</span></code></pre></div>
+
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>First bytes</th>
+<th>In letters</th>
+<th>It is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>89 50 4e 47</code></td>
+<td><code>.PNG</code></td>
+<td>a PNG picture</td>
+</tr>
+<tr>
+<td><code>ff d8 ff</code></td>
+<td></td>
+<td>a JPEG photo</td>
+</tr>
+<tr>
+<td><code>25 50 44 46</code></td>
+<td><code>%PDF</code></td>
+<td>a PDF</td>
+</tr>
+<tr>
+<td><code>50 4b 03 04</code></td>
+<td><code>PK</code></td>
+<td>a ZIP, and also Word files and Android apps</td>
+</tr>
+<tr>
+<td><code>1f 8b</code></td>
+<td></td>
+<td>gzip</td>
+</tr>
+<tr>
+<td><code>7f 45 4c 46</code></td>
+<td><code>.ELF</code></td>
+<td>a Linux program</td>
+</tr>
+</tbody>
+</table></div>
+<p>In <code>xxd</code>'s output, the left column is the position, the middle is the bytes in hex, and the right shows the same bytes as letters, with a dot where there is no letter.</p>
+<details class="ask"><summary>You unzip a Word document. Does that work?</summary><p>Yes. A <code>.docx</code> starts with <code>PK</code>: it's a ZIP with text and pictures inside. Try <code>unzip -l essay.docx</code>.</p></details>
+
+<p class="change line-detective"><a href="detective.html#photos"><b>Change here for What a photo carries</b></a> Photos carry notes about where and when they were taken</p></section><section class="stop" id="strings"><h2>Words between the noise</h2><p>A program is mostly bytes that mean nothing to you. But its messages are in there, in plain letters. <code>strings</code> prints every run of four or more readable ones:</p>
+<div class="term"><div><span>~/session/16-files-that-talk/b</span><button type="button" data-copy="cd ~/session/16-files-that-talk/b
+strings kettle.bin | grep key">Copy</button></div><pre tabindex="0"><code><span class="cmd">strings kettle.bin | grep key</span>
+<span class="out">note to myself: the spare key is under the blue pot</span></code></pre></div>
+
+<p>That's why a password written into a program is not hidden, no matter how it was built.</p>
+<p>Pictures have an end mark, and viewers stop reading there. So whatever is glued on behind it stays invisible, and the picture still opens:</p>
+<div class="term"><div><span>~/session/16-files-that-talk/b</span><button type="button" data-copy="cd ~/session/16-files-that-talk/b
+file postcard.png
+tail -c 54 postcard.png">Copy</button></div><pre tabindex="0"><code><span class="cmd">file postcard.png</span>
+<span class="out">postcard.png: PNG image data, 960 x 640, 8-bit colormap, non-interlaced</span>
+<span class="cmd">tail -c 54 postcard.png</span>
+<span class="out"></span>
+<span class="out">This line was glued on after the end of the picture.</span></code></pre></div>
+
+<details class="ask"><summary>A tiny drawing of three colours is 40 MB big. What do you think, and what do you type?</summary><p>Something else is in there. <code>strings file | tail</code>, and <code>binwalk file</code> if you have it: it searches for other files' magic bytes in the middle.</p></details>
+
+<div class="watch"><a href="https://www.youtube.com/watch?v=TWEXCYQKyDc" data-yt="TWEXCYQKyDc"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9l19 11-19 11z"/></svg><span><b>Secrets Hidden in Images (Steganography)</b><small>Computerphile, 13:13, 1.4 million views</small></span></a><p>A cleverer way to hide: inside the colours themselves</p></div></section><section class="stop" id="diff"><h2>Spot the difference</h2><p>Two files of eighty lines, one line changed. Don't look. Let <code>diff</code> look.</p>
+<div class="term"><div><span>~/session/16-files-that-talk/b</span><button type="button" data-copy="cd ~/session/16-files-that-talk/b
+diff monday.txt tuesday.txt">Copy</button></div><pre tabindex="0"><code><span class="cmd">diff monday.txt tuesday.txt</span>
+<span class="out">42c42</span>
+<span class="out">&lt; shelf 42  ok</span>
+<span class="out">---</span>
+<span class="out">&gt; shelf 42  one book missing</span></code></pre></div>
+
+<p><code>&lt;</code> is the first file, <code>&gt;</code> the second, and <code>42c42</code> says: line 42 <strong>c</strong>hanged. <code>a</code> means added, <code>d</code> deleted. No output at all means they are the same.</p>
+<p>For files that aren't text, or for a thousand of them, compare fingerprints: <code>sha256sum *</code> and look for the odd one out.</p>
+<details class="ask"><summary>Two files have the same size and the same date. Are they equal?</summary><p>You can't know. Dates can be set by hand (<code>touch -d</code>). <code>diff</code> or a hash will tell you.</p></details></section><section class="stop" id="clocks"><h2>Two clocks, one truth</h2><p>Machines write diaries, called <strong>logs</strong>. Every line has a time, and every time comes from that machine's own clock. Clocks are wrong more often than people think.</p>
+<figure class="film"><video controls muted playsinline preload="none" poster="films/Clocks.webp" width="1280" height="720" aria-label="One bell, two clocks, a silent film"><source src="films/Clocks.mp4" type="video/mp4"></video><figcaption><b>One bell, two clocks</b><details><summary>Read it instead</summary><p>Two machines wrote down the same afternoon. Both heard one bell, but at different times. Their clocks disagree. There was only one bell. So slide them until the bells meet. Now ask again: when the side door opened, where was the bicycle? 14:19 there is 14:24 here. The bicycle was out.</p></details></figcaption></figure>
+
+<p>The recipe:</p>
+<ol>
+<li>Find one event that both machines saw.</li>
+<li>The difference between the two times is how far apart the clocks are.</li>
+<li>Move <em>all</em> times of one diary by that much. Now you can compare.</li>
+</ol>
+<div class="term"><div><span>~/session/16-files-that-talk/c</span><button type="button" data-copy="cd ~/session/16-files-that-talk/c
+grep bell *.txt
+date -d &#x27;14:19 5 minutes&#x27; +%H:%M">Copy</button></div><pre tabindex="0"><code><span class="cmd">grep bell *.txt</span>
+<span class="out">gate-clock.txt:14:11  bell rang</span>
+<span class="out">library-clock.txt:14:06  bell rang</span>
+<span class="out">…</span>
+<span class="cmd">date -d &#x27;14:19 5 minutes&#x27; +%H:%M</span>
+<span class="out">14:24</span></code></pre></div>
+
+<p>A <strong>slow</strong> clock shows too little, so you add. A fast clock shows too much, so you take away. Draw it. Everybody gets this wrong in their head.</p>
+<details class="ask"><summary>The door's clock is 10 minutes slow and writes 14:00. The gate's clock is 3 minutes slow. What did the gate show at that moment?</summary><p>The true time was 14:10. The gate shows 3 less: 14:07. With two wrong clocks, always go through the right time.</p></details>
+
+<p class="change line-detective"><a href="detective.html#zones"><b>Change here for Whose clock is that?</b></a> The same thinking, for the whole planet</p></section><p class="next line-web"><a href="web.html">Next: The Web line</a></p></div></div></main>
+<footer class="foot"><section><h2>Sources for this page</h2><ul><li><a href="https://en.wikipedia.org/wiki/List_of_file_signatures">List of file signatures</a></li><li><a href="https://www.darwinsys.com/file/">The file command</a></li><li><a href="https://sourceware.org/binutils/docs/binutils/strings.html">GNU Binutils: strings</a></li><li><a href="https://www.gnu.org/software/diffutils/manual/">GNU Diffutils manual</a></li><li><a href="https://www.w3.org/TR/png-3/">PNG specification</a></li></ul></section><section><h2>Videos on this page</h2><ul><li><a href="https://www.youtube.com/watch?v=TWEXCYQKyDc">Secrets Hidden in Images (Steganography)</a>, Computerphile</li></ul><p>They belong to their makers and play from YouTube. View counts are from December 2026.</p></section><section><h2>About these notes</h2><p>Words, drawings, films and exercises were made for this site. The files and the practice machine are on <a href="https://github.com/23f2005639/mind-the-shell">GitHub</a>.
+The typefaces are Barlow and Atkinson Hyperlegible, both free under the <a href="fonts/OFL-Atkinson.txt">Open Font License</a>. All people in the exercises are made up.</p>
+<p>Only try these things on machines that are yours, or where the owner said yes.</p></section></footer>
+</body>
+</html>

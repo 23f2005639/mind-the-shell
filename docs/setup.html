@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get your own machine, Mind the Shell</title>
+<meta name="description" content="A small Linux computer inside your computer, with every exercise from these notes in it and the Night Canteen next door. It is free, takes about fifteen minutes the first time, and nothing you do in it can hurt your laptop.">
+<meta property="og:title" content="Get your own machine, Mind the Shell">
+<meta property="og:description" content="A small Linux computer inside your computer, with every exercise from these notes in it and the Night Canteen next door. It is free, takes about fifteen minutes the first time, and nothing you do in it can hurt your laptop.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://23f2005639.github.io/mind-the-shell/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10203c">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/Barlow.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="notes.js" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to the notes</a>
+<header class="top"><a class="name" href="./">Mind the Shell</a><nav aria-label="Lines"><a class="line-linux" href="linux.html">Linux</a><a class="line-codes" href="codes.html">Codes</a><a class="line-files" href="files.html">Files</a><a class="line-web" href="web.html">Web</a><a class="line-detective" href="detective.html">Detective</a><a href="setup.html" aria-current=page>Get the machine</a></nav></header>
+<main id="main"><div class="head line-setup"><h1>Get your own machine</h1><p>A small Linux computer inside your computer, with every exercise from these notes in it and the Night Canteen next door. It is free, takes about fifteen minutes the first time, and nothing you do in it can hurt your laptop.</p></div><div class="ride line-setup"><nav class="rail" aria-label="Stations"><ol><li><a href="#plan">What you are about to do</a></li><li><a href="#windows">Windows 10 and 11</a></li><li><a href="#mac">Mac</a></li><li><a href="#linux">Linux</a></li><li><a href="#first">The first five minutes</a></li><li><a href="#trouble">When it doesn&#x27;t work</a></li></ol></nav><div class="stops"><section class="stop" id="plan"><h2>What you are about to do</h2><p>The machine is a <strong>container</strong>: a sealed box with a complete Ubuntu Linux inside. A free program called <strong>Docker</strong> runs the box. So there are only three steps, and only the first is different for each system:</p>
+<ol>
+<li>Install Docker.</li>
+<li>Download the box's building plan from GitHub.</li>
+<li>Type <code>./start.sh</code>.</li>
+</ol>
+<p>You need about 2 GB of free disk space, 4 GB of memory and an internet connection for the first start. After that it works offline.</p>
+<p>Pick your system: <a href="#windows">Windows</a>, <a href="#mac">Mac</a> or <a href="#linux">Linux</a>.</p></section><section class="stop" id="windows"><h2>Windows 10 and 11</h2><p>Windows can run a real Linux beside itself. This is called <strong>WSL</strong>, it comes from Microsoft, and it's the best thing that ever happened to Windows.</p>
+<p><strong>1. Switch it on.</strong> Open the Start menu, type <code>PowerShell</code>, right-click it, choose <em>Run as administrator</em>, and type:</p>
+<div class="term"><div><span></span><button type="button" data-copy="wsl --install">Copy</button></div><pre tabindex="0"><code><span class="cmd">wsl --install</span></code></pre></div>
+
+<p>Restart the computer when it asks you to.</p>
+<p><strong>2. Open Ubuntu.</strong> After the restart, open <em>Ubuntu</em> from the Start menu. The first time takes a minute. It asks for a user name (small letters, no spaces) and a password. The password doesn't show while you type. That's normal. Remember it.</p>
+<p><strong>3. Install Docker, in the Ubuntu window:</strong></p>
+<div class="term"><div><span></span><button type="button" data-copy="sudo apt update
+sudo apt install -y docker.io docker-buildx git
+sudo usermod -aG docker $USER
+sudo service docker start">Copy</button></div><pre tabindex="0"><code><span class="cmd">sudo apt update</span>
+<span class="cmd">sudo apt install -y docker.io docker-buildx git</span>
+<span class="cmd">sudo usermod -aG docker $USER</span>
+<span class="cmd">sudo service docker start</span></code></pre></div>
+
+<p><code>sudo</code> means "as the boss of this machine", so it asks for the password you just made. The third line allows you to use Docker. It counts from the next window on, so <strong>close Ubuntu and open it again</strong>.</p>
+<p><strong>4. Get the machine and start it:</strong></p>
+<div class="term"><div><span></span><button type="button" data-copy="git clone https://github.com/23f2005639/mind-the-shell.git
+cd mind-the-shell
+./start.sh">Copy</button></div><pre tabindex="0"><code><span class="cmd">git clone https://github.com/23f2005639/mind-the-shell.git</span>
+<span class="cmd">cd mind-the-shell</span>
+<span class="cmd">./start.sh</span></code></pre></div>
+
+<p>Now go on to <a href="#first">the first five minutes</a>.</p>
+<details class="ask"><summary>I already have Docker Desktop on Windows.</summary><p>Then leave out step 3. Open Docker Desktop, go to Settings, Resources, WSL integration, and switch on Ubuntu. Don't install both: they get in each other's way.</p></details>
+
+<div class="watch"><a href="https://www.youtube.com/watch?v=vxTW22y8zV8" data-yt="vxTW22y8zV8"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9l19 11-19 11z"/></svg><span><b>Linux on Windows......Windows on Linux</b><small>NetworkChuck, 23:53, 1.2 million views</small></span></a><p>WSL, installed in two minutes, then twenty minutes of what else it can do</p></div></section><section class="stop" id="mac"><h2>Mac</h2><p><strong>1. Install Docker Desktop.</strong> Click the Apple menu, <em>About This Mac</em>, and look at the chip: <em>Apple M</em>-something, or <em>Intel</em>. Download <a href="https://docs.docker.com/desktop/setup/install/mac-install/">Docker Desktop for Mac</a> for that chip, drag it into Applications, open it, and accept the terms. Wait until it says that the engine is running.</p>
+<p><strong>2. Open the Terminal.</strong> Press <code>Cmd</code>+<code>Space</code>, type <code>Terminal</code>, press Enter.</p>
+<p><strong>3. Get the machine and start it:</strong></p>
+<div class="term"><div><span></span><button type="button" data-copy="git clone https://github.com/23f2005639/mind-the-shell.git
+cd mind-the-shell
+./start.sh">Copy</button></div><pre tabindex="0"><code><span class="cmd">git clone https://github.com/23f2005639/mind-the-shell.git</span>
+<span class="cmd">cd mind-the-shell</span>
+<span class="cmd">./start.sh</span></code></pre></div>
+
+<p>If your Mac says it needs the <em>command line developer tools</em> for <code>git</code>, click Install, wait, and type the lines again.</p>
+<p>Next time, open Docker Desktop first.</p></section><section class="stop" id="linux"><h2>Linux</h2><p>You're nearly there already. On <strong>Ubuntu, Mint or Debian</strong>:</p>
+<div class="term"><div><span></span><button type="button" data-copy="sudo apt update
+sudo apt install -y docker.io docker-buildx git">Copy</button></div><pre tabindex="0"><code><span class="cmd">sudo apt update</span>
+<span class="cmd">sudo apt install -y docker.io docker-buildx git</span></code></pre></div>
+
+<p>On <strong>Fedora</strong>: <code>sudo dnf install -y moby-engine docker-buildx git</code>. On <strong>Arch</strong>: <code>sudo pacman -S docker docker-buildx git</code>.</p>
+<p>Then, on all of them:</p>
+<div class="term"><div><span></span><button type="button" data-copy="sudo systemctl enable --now docker
+sudo usermod -aG docker $USER">Copy</button></div><pre tabindex="0"><code><span class="cmd">sudo systemctl enable --now docker</span>
+<span class="cmd">sudo usermod -aG docker $USER</span></code></pre></div>
+
+<p>Log out of your desktop and in again, so that the second line counts. Then:</p>
+<div class="term"><div><span></span><button type="button" data-copy="git clone https://github.com/23f2005639/mind-the-shell.git
+cd mind-the-shell
+./start.sh">Copy</button></div><pre tabindex="0"><code><span class="cmd">git clone https://github.com/23f2005639/mind-the-shell.git</span>
+<span class="cmd">cd mind-the-shell</span>
+<span class="cmd">./start.sh</span></code></pre></div></section><section class="stop" id="first"><h2>The first five minutes</h2><p>The first start builds the machine, which takes a few minutes. Then the prompt changes to <code>student@practice</code>. You're inside.</p>
+<div class="term"><div><span></span><button type="button" data-copy="ls
+cat welcome.txt">Copy</button></div><pre tabindex="0"><code><span class="cmd">ls</span>
+<span class="out">college</span>
+<span class="out">downloads</span>
+<span class="out">hunt</span>
+<span class="out">library</span>
+<span class="out">session</span>
+<span class="out">welcome.txt</span>
+<span class="cmd">cat welcome.txt</span>
+<span class="out">Welcome! You just opened a file on a Linux machine.</span>
+<span class="out">This whole machine is yours. Nobody else is using it.</span></code></pre></div>
+
+<p>Open <strong>http://localhost:8080</strong> in your normal browser. That's the Night Canteen, for <a href="web.html">the Web line</a>.</p>
+<p>Every topic has a folder in <code>~/session</code>, and each has a <code>try.txt</code> with small tasks. Whenever a block in the notes has a folder name on top, that's where to stand:</p>
+<div class="term"><div><span></span><button type="button" data-copy="cd ~/session/09-pipes/a
+cat try.txt">Copy</button></div><pre tabindex="0"><code><span class="cmd">cd ~/session/09-pipes/a</span>
+<span class="cmd">cat try.txt</span></code></pre></div>
+
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>You want</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>to leave</td>
+<td><code>exit</code></td>
+</tr>
+<tr>
+<td>to come back</td>
+<td><code>./start.sh</code></td>
+</tr>
+<tr>
+<td>fresh files, because you broke something</td>
+<td><code>reset-files</code> (inside)</td>
+</tr>
+<tr>
+<td>a completely new machine</td>
+<td><code>./start.sh fresh</code></td>
+</tr>
+<tr>
+<td>to switch it off</td>
+<td><code>./start.sh stop</code></td>
+</tr>
+<tr>
+<td>to delete it all</td>
+<td><code>./start.sh remove</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>And when you've had enough of lessons: <code>cd ~/hunt</code>, then <code>cat start-here.txt</code>. Somebody stole a samosa.</p></section><section class="stop" id="trouble"><h2>When it doesn&#x27;t work</h2><div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>It says</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>permission denied</code> and <code>docker.sock</code></td>
+<td><code>sudo usermod -aG docker $USER</code>, then close the window and open a new one. On Linux: log out and in.</td>
+</tr>
+<tr>
+<td>Docker isn't running</td>
+<td>Mac: open Docker Desktop. Windows and Linux: <code>sudo service docker start</code>.</td>
+</tr>
+<tr>
+<td><code>port is already allocated</code></td>
+<td>Another program uses that door. Take others: <code>WEB=8090 SSH=2230 ./start.sh</code></td>
+</tr>
+<tr>
+<td><code>0x80370102</code>, or something about virtualization</td>
+<td>Your computer's virtualization is switched off. Restart into the BIOS (often <code>F2</code> or <code>Del</code>) and switch on <em>Virtualization</em>, <em>VT-x</em> or <em>SVM</em>.</td>
+</tr>
+<tr>
+<td><code>wsl --install</code> only prints help</td>
+<td>WSL is there already. Type <code>wsl --install -d Ubuntu</code>.</td>
+</tr>
+<tr>
+<td>Stuck at 0.0%</td>
+<td><code>wsl --install --web-download -d Ubuntu</code></td>
+</tr>
+<tr>
+<td><code>./start.sh: not found</code></td>
+<td>You're in the wrong folder: <code>cd ~/mind-the-shell</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Your laptop can't run it?</strong> The small tools in these notes work in every browser, also on a phone. For real Linux with nothing to install but <code>ssh</code>, play <a href="https://overthewire.org/wargames/bandit/">OverTheWire Bandit</a>. And if your teacher opens a shared machine, you get an address, a door number and a password. Then <a href="linux.html#ssh">one line</a> is all you need.</p>
+<p class="mind">Mind the gap: the Night Canteen is broken on purpose. <code>start.sh</code> makes sure only your own computer can reach it. Leave it that way, and don't put it on the internet.</p></section><p class="next"><a href="./">Back to the map</a></p></div></div></main>
+<footer class="foot"><section><h2>Sources for this page</h2><ul><li><a href="https://learn.microsoft.com/en-us/windows/wsl/install">Microsoft: Install WSL</a></li><li><a href="https://docs.docker.com/desktop/features/wsl/">Docker: WSL 2 backend on Windows</a></li><li><a href="https://docs.docker.com/desktop/setup/install/mac-install/">Docker Desktop for Mac</a></li><li><a href="https://docs.docker.com/engine/install/">Docker Engine on Linux</a></li></ul></section><section><h2>Videos on this page</h2><ul><li><a href="https://www.youtube.com/watch?v=vxTW22y8zV8">Linux on Windows......Windows on Linux</a>, NetworkChuck</li></ul><p>They belong to their makers and play from YouTube. View counts are from December 2026.</p></section><section><h2>About these notes</h2><p>Words, drawings, films and exercises were made for this site. The files and the practice machine are on <a href="https://github.com/23f2005639/mind-the-shell">GitHub</a>.
+The typefaces are Barlow and Atkinson Hyperlegible, both free under the <a href="fonts/OFL-Atkinson.txt">Open Font License</a>. All people in the exercises are made up.</p>
+<p>Only try these things on machines that are yours, or where the owner said yes.</p></section></footer>
+</body>
+</html>
