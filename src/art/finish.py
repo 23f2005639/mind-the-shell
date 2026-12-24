@@ -1,5 +1,5 @@
 """Puts Doom (out/hero, side, back, close: from doom.py) into the castle's rooms (out/places) and writes docs/art/.
-finish.py [hero rooms glass]     without a name: everything. FIRE=folder with fire-tall, fire-flame, smoke-white, smoke-thin.png (public-domain photos from rawpixel)"""
+finish.py [hero rooms]     without a name: everything. FIRE=folder with fire-tall, fire-flame, smoke-white, smoke-thin.png (public-domain photos from rawpixel)"""
 import math
 import os
 import subprocess
@@ -164,19 +164,3 @@ if want("rooms"):
         if tall:
             a = stand(a, *tall)
         save(f"{name}-tall", develop(glow(a * 1.12, .7, .3), edge=.3), 80)
-
-if want("glass"):
-    def panes(w, h, n, seed, lead):
-        """Stained glass that can be laid side by side: uneven panes, lead between them, light behind"""
-        r = np.random.default_rng(seed)
-        p, c = r.random((n, 2)) * (w, h), r.random(n)
-        y, x = np.mgrid[0:h, 0:w].astype(np.float32)
-        d = np.stack([np.hypot(np.minimum(np.abs(x - px), w - np.abs(x - px)), (y - py) * 1.25) for px, py in p])
-        o = np.sort(d, 0)
-        who, seam = d.argmin(0), smooth(o[1] - o[0], lead * .5, lead * 1.4)
-        hue = np.array([(.10, .42, .12), (.06, .30, .10), (.16, .60, .20), (.10, .62, .78), (.08, .45, .62), (.05, .20, .07), (.30, .55, .20)], np.float32)[(c * 7).astype(int)]
-        light = .55 + .75 * clouds(h, w, 9, seed + 1, 4)
-        g = hue[who] * (light * (.75 + .5 * r.random(n)[who]))[..., None] * seam[..., None]
-        return (np.clip(g, 0, 1) ** (1 / 2.2) * 255).astype(np.uint8)
-    save("glass", panes(1600, 60, 64, 4, 5.5), 84)
-    save("pane", (panes(520, 130, 26, 9, 2.4) * .34).astype(np.uint8), 80)

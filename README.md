@@ -52,7 +52,7 @@ To change a film, edit its words in `src/films/lines.json` or its scene in `src/
 and `src/films/make.sh Kitchen`. The top of `make.sh` says what it needs.
 
 The words, films and exercises are original. **The pictures of Doom on the front page are not ours and not free to reuse:** `docs/art/doom*.webp`,
-`story-doom.webp`, `close.webp`, `opening-*.mp4` and `docs/card.jpg` come from posters of Avengers: Doomsday, © Marvel Studios, some possibly fan edits.
+`story-doom.webp`, `close.webp`, `glass.webp`, `pane.webp`, `opening-*.mp4` and `docs/card.jpg` come from posters of Avengers: Doomsday, © Marvel Studios, some possibly fan edits.
 These are free study notes by students, not affiliated with or endorsed by Marvel, Disney or Google. If anyone with the rights asks, the pictures come down
 (`src/art/film_doom.sh` says how). Planet maps: Solar System Scope, CC BY 4.0, based on NASA data. Opening sound: Holst, Mars, United States Air Force Band,
 and thunder by stephan (pdsounds.org), both public domain. The photos of the real cases come from Wikimedia Commons; author and
