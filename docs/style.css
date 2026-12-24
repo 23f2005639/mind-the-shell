@@ -121,3 +121,4 @@ td code{overflow-wrap:normal!important}
 .edu{border-top:6px solid var(--ember);padding-top:.8rem}
 @media (max-width:32rem){.hero{min-height:calc(100svh - 6rem)}.hero img,.hero video{object-position:74% 30%}.hero::after{background:linear-gradient(0deg,var(--tile) 6%,rgba(26,17,30,.82) 48%,rgba(26,17,30,0) 82%)}.photo img{height:12rem}.head .art{opacity:.55}}
 @media (prefers-reduced-motion:reduce){.hero video{display:none}}
+@media (max-width:32rem){.bar{flex-wrap:wrap;gap:.3rem .8rem}.bar input{order:-1;flex:1 0 100%}.bar .left{margin-left:auto}}
