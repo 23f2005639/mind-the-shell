@@ -14,7 +14,8 @@ SRC = Path(__file__).parent
 SITE = SRC.parent / "docs"
 REPO = "https://github.com/23f2005639/mind-the-shell"
 LINES = {"linux": "Linux", "codes": "Codes", "files": "Files", "web": "Web", "detective": "Detective"}
-CAPTIONS = json.loads((SRC / "films/captions.json").read_text())
+SAID = {f: [l if isinstance(l, str) else l[0] for l in ls] for f, ls in json.loads((SRC / "films/lines.json").read_text()).items()}
+SECONDS = {f: t["length"] for f, t in json.loads((SRC / "films/times.json").read_text()).items()}
 VIDEOS = json.loads((SRC / "videos.json").read_text())   # id: [channel, title, minutes, views], read with yt-dlp on 24 December 2026
 PHOTOS = json.loads((SRC / "photos/photos.json").read_text())  # from src/photos/get.py: author, licence, page
 SOURCES = json.loads((SRC / "sources.json").read_text())  # page: [[name, address], ...]
@@ -23,7 +24,8 @@ FILM_NAMES = {"Enter": "What happens after Enter", "Tree": "Walking the tree", "
               "Trip": "There and back", "Quote": "The extra quote", "Climb": "Three times up", "Wall": "A note that runs", "Zones": "Five clocks", "Window": "The view from the window",
               "Kitchen": "The kitchen", "Caretaker": "The caretaker", "Hobby": "Just a hobby", "Vanish": "Ninety percent gone", "Courier": "The courier", "Drafts": "Never sent", "Queen": "The queen's letters",
               "Floppy": "Two lines he never saw", "Cents": "75 cents", "Web": "Vague but exciting", "Cards": "130 million cards", "Hero": "One million friends", "Search": "Who wrote first?", "Pool": "Beside the pool"}
-FILM_PHOTOS = {c[0]: re.findall(r'photo\("(\w+)"', c[1]) + re.findall(r"photos/film/(\w+)\.jpg", c[1]) for c in re.findall(r"^class (\w+)\(Film\):\n([\s\S]*?)(?=^class |^# ---|\Z)", (SRC / "films/films.py").read_text(), flags=re.M)}
+FILM_PHOTOS = {f: re.findall(r"\w+", pics) for line in LINES for f, pics in re.findall(r"^  (\w+): \{ (?:photos: \[(.*?)\], )?poster:", (SRC / f"films/{line}.js").read_text(), flags=re.M)}
+assert set(FILM_PHOTOS) == set(SAID) == set(SECONDS) == set(FILM_NAMES), "films, words and names disagree"
 inline = lambda s: re.sub(r"^<p>|</p>$", "", markdown.markdown(s.strip()))
 
 
@@ -43,9 +45,9 @@ def pages():
 
 def film(m):
     n = m[1]
-    said = " ".join(html.escape(s) for s in CAPTIONS[n])
+    said = " ".join(html.escape(s) for s in SAID[n])
     used = f' data-photos="{" ".join(FILM_PHOTOS[n])}"' if FILM_PHOTOS[n] else ""
-    return (f'<figure class="film"{used}><video controls muted playsinline preload="none" poster="films/{n}.webp" width="1280" height="720" aria-label="{FILM_NAMES[n]}, a silent film">'
+    return (f'<figure class="film"{used}><video controls playsinline preload="none" poster="films/{n}.webp" width="1920" height="1080" data-seconds="{SECONDS[n]:.0f}" aria-label="{FILM_NAMES[n]}, a film with a voice and captions">'
             f'<source src="films/{n}.mp4" type="video/mp4"></video><figcaption><b>{FILM_NAMES[n]}</b><details><summary>Read it instead</summary><p>{said}</p></details></figcaption></figure>')
 
 
@@ -148,7 +150,7 @@ def shell(name, title, about, main, cls=""):
 <main id="main">{main}</main>
 <footer class="foot">{refs}<section class="edu"><h2>For learning only</h2><p>The real cases are told to show how these things work and why they matter, from public reports named above. They praise nobody and accuse nobody of more than courts and
 the people themselves have said. Try the techniques only on machines that are yours, or where the owner said yes.</p></section>
-<section><h2>About these notes</h2><p>Words, drawings, films, exercises, the Null King and his city were made for this site. The files and the practice machine are on <a href="{REPO}">GitHub</a>.
+<section><h2>About these notes</h2><p>Words, drawings, films, exercises, the Null King and his city were made for this site. The voice in the films is a computer's: <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a>, free under the Apache licence. The files and the practice machine are on <a href="{REPO}">GitHub</a>.
 The typefaces are Barlow and Atkinson Hyperlegible, both free under the <a href="fonts/OFL-Atkinson.txt">Open Font License</a>. All people in the exercises are made up.</p>
 </section></footer>
 </body>

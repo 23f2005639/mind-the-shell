@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><title>film</title>
+<style>
+@font-face{font-family:Sign;src:url(/fonts/Barlow.woff2);font-weight:700}
+@font-face{font-family:Text;src:url(/fonts/Next.woff2);font-weight:200 800}
+@font-face{font-family:Mono;src:url(/fonts/Mono.woff2);font-weight:200 800}
+html,body{margin:0;background:#000;overflow:hidden}canvas{position:absolute;inset:0;width:1920px;height:1080px}
+#hud,#cap{position:absolute;left:0;top:0;width:1920px;height:1080px;color:#f3e9dc}
+#hud{z-index:2}#cap{z-index:1;top:auto;bottom:0;height:300px;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(0deg,rgba(10,5,13,.93) 0,rgba(10,5,13,.78) 42%,rgba(10,5,13,0))}
+#cap p{margin:0 0 58px;max-width:1560px;text-align:center;text-wrap:balance;font:600 52px/1.22 Text;letter-spacing:-.005em;text-shadow:0 2px 10px #0a050d}
+#cap span{color:#a595a4}#cap span.on{color:#fff6ea}
+.tag{position:absolute;left:0;top:0;opacity:0;white-space:pre;text-align:center;font:700 48px/1.12 Sign;color:var(--c,#f3e9dc);text-shadow:0 0 14px #120b15,0 2px 6px #120b15,0 0 3px #120b15}
+.tag.quiet{font:600 40px/1.15 Text;color:var(--c,#d9c9d2)}.tag.mono{font:650 42px/1.2 Mono}
+</style>
+<div id="hud"></div><div id="cap"><p></p></div>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+const name = new URLSearchParams(location.search).get("film"), get = f => fetch(f).then(r => r.json());
+const [times, lines] = await Promise.all([get("/times.json"), get("/lines.json")]);
+await Promise.all(["700 40px Sign", "600 40px Text", "600 40px Mono", "650 40px Mono"].map(f => document.fonts.load(f)));
+const S = await import("/stage.js"), K = await import("/kit.js"), { films } = await import("/films.js");
+const film = films[name], time = times[name];
+await Promise.all((film.photos || []).map(K.loadPicture));
+const plain = w => w.toLowerCase().replace(/[^a-z0-9]/g, "");
+// L(2) is when line 2 starts, L(2, "cook") when that word is spoken, L(2, 1) when the line ends
+const L = (i, word) => { const l = time.lines[i]; if (word === undefined) return l.start; if (word === 1) return l.end; const w = l.words.find(w => plain(w[0]) === plain(word)); if (!w) throw new Error(`${name}: line ${i} never says "${word}": ${l.words.map(w => w[0]).join(" ")}`); return w[1]; };
+if (film.poster > time.length - .7) throw new Error(name + ": the poster lies after the end");
+film.play({ L, end: time.length });
+const p = document.querySelector("#cap p"); let shown;
+// the caption lights up with the voice: by share of the letters, because "14:19" is one word on paper and two in the ear
+function caption(t) {
+  let i = -1; time.lines.forEach((l, k) => { if (t >= l.start - .25) i = k; });
+  if (i !== shown) { shown = i; const text = i < 0 ? "" : [lines[name][i]].flat()[0]; p.innerHTML = ""; for (const w of text.split(" ").filter(Boolean)) { const s = document.createElement("span"); s.textContent = w; p.append(s, " "); } }
+  if (i < 0) { p.style.opacity = 0; return; }
+  const l = time.lines[i], spans = [...p.children], total = l.words.reduce((a, w) => a + w[0].length, 0), letters = spans.reduce((a, s) => a + s.textContent.length, 0);
+  let said = 0; for (const w of l.words) said += w[0].length * Math.min(1, Math.max(0, (t + .08 - w[1]) / (w[2] - w[1]))); let run = 0; for (const s of spans) { s.className = run / letters < said / total - .001 || t > l.end ? "on" : ""; run += s.textContent.length; }
+  p.style.opacity = Math.min(1, Math.max(0, (t - l.start + .25) / .2)) * (i === time.lines.length - 1 ? 1 - Math.min(1, Math.max(0, (t - time.length + .7) / .4)) : 1);
+}
+window.gpu = S.gpu();
+window.show = (t, n) => { S.fade.k = Math.min(1, t / .5) * Math.min(1, Math.max(0, (time.length - t) / .6)); S.draw(t, n); K.tags.forEach(f => f(t)); caption(t); };
+window.long = time.length; window.poster = film.poster; window.ready = true;
+</script>

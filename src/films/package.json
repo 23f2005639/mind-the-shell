@@ -1,0 +1,1 @@
+{"name":"films","private":true,"type":"module","dependencies":{"playwright":"^1.66.1","three":"^0.180.0"}}

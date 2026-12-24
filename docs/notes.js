@@ -26,13 +26,17 @@ document.addEventListener("click", async e => {
 $$(".film").forEach(f => {
   const v = f.querySelector("video"), bar = document.createElement("div");
   bar.className = "bar";
-  bar.innerHTML = `<button type="button">Play the film</button><input type="range" min="0" max="1000" value="0" aria-label="Position in the film">`;
+  const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`, clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  const loud = icon("M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.7 5.8a9 9 0 0 1 0 12.4"), quiet = icon("M4 9v6h4l5 4V5L8 9zM16.5 9.5l5 5M21.5 9.5l-5 5");
+  bar.innerHTML = `<button type="button">Play the film</button><input type="range" min="0" max="1000" value="0" aria-label="Position in the film"><span class="left">${clock(v.dataset.seconds)}</span><button type="button" class="small" aria-label="Sound" aria-pressed="true">${loud}</button><button type="button" class="small" aria-label="Full screen">${icon("M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5")}</button>`;
   v.after(bar);
   v.controls = false;
-  const [b, r] = bar.children, go = () => v.paused ? v.play() : v.pause();
+  const [b, r, left, sound, full] = bar.children, go = () => v.paused ? v.play() : v.pause();
   b.onclick = v.onclick = go;
   r.oninput = () => { if (v.duration) v.currentTime = r.value / 1000 * v.duration; };
-  v.ontimeupdate = () => { r.value = v.currentTime / v.duration * 1000 || 0; };
+  v.ontimeupdate = () => { r.value = v.currentTime / v.duration * 1000 || 0; left.textContent = clock((v.duration || v.dataset.seconds) - v.currentTime); };
+  sound.onclick = () => { const off = !v.muted; $$(".film").forEach(o => { o.querySelector("video").muted = off; const s = o.querySelector("[aria-label=Sound]"); s.innerHTML = off ? quiet : loud; s.setAttribute("aria-pressed", !off); }); };
+  full.onclick = () => (v.requestFullscreen || v.webkitEnterFullscreen)?.call(v);
   v.onplay = () => { b.textContent = "Pause"; $$(".film video").forEach(o => o !== v && o.pause()); };
   v.onpause = () => { b.textContent = v.ended ? "Play it again" : "Go on"; };
   v.onerror = v.querySelector("source").onerror = () => { b.textContent = "The film did not load"; };

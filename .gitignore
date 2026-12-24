@@ -3,3 +3,4 @@ __pycache__/
 *.storyboard.png
 node_modules/
 src/art/out/
+src/films/out/
