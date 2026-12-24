@@ -1,11 +1,76 @@
-<div class="hero"><picture><source media="(max-width:60rem)" srcset="art/king-small.webp"><img src="art/king.webp" width="1920" height="1080" alt="The Null King: a tall cloak and an empty iron collar above a dark city, and over it a burning zero, crossed out" fetchpriority="high"></picture>
-<video data-src="art/king.mp4" muted loop playsinline aria-hidden="true" tabindex="-1"></video>
-<div><h1>Mind the Shell</h1>
-<p>The Null King has closed the city. He has no face, he explains nothing, and he likes it best when people are afraid of a black window.</p>
-<p>Five lines still run past his gates. Get on without knowing anything, not even what Linux is. Get off able to read his machines, his codes and his lies.</p>
-<p class="go"><a class="btn" href="linux.html">Start from zero</a> <a href="setup.html">Get your own machine</a></p></div></div>
+<div class="opening" id="opening" aria-hidden="true" hidden><video muted playsinline preload="auto"></video><p>Click to enter</p></div>
+<script>
+(o => {  // the opening film, once per visitor; runs before the first paint, so the page never shows first
+  let old; try { old = localStorage.opened; localStorage.opened = 1; } catch { old = 1; }
+  if (old && !/[?&]opening/.test(location.search) || matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData) return o.remove();
+  o.hidden = false;
+  const film = o.firstChild, sound = new Audio("art/opening.mp3"), go = () => o.classList.add("go"), skip = () => { sound.pause(); go(); };
+  sound.volume = .7;
+  film.src = `art/opening-${innerWidth < innerHeight * .8 ? "tall" : "wide"}.mp4`;
+  const watch = () => film.currentTime > 3.2 ? go() : requestAnimationFrame(watch);  // 3.2 s: his pupil fills the screen, and the page opens inside it
+  const roll = () => {
+    o.classList.remove("knock"); o.onclick = skip;
+    film.play().then(watch, skip);
+    setTimeout(() => film.currentTime || skip(), 3500);  // a film that never arrives must not keep people from the page
+    setTimeout(go, 9000);
+  };
+  film.onplaying = () => { sound.currentTime = film.currentTime; };
+  sound.play().then(roll, e => {  // a browser may refuse sound until the first click: ask for it, and after 5 s start without sound
+    if (e.name !== "NotAllowedError") return roll();
+    o.classList.add("knock");
+    const enter = () => { clearTimeout(wait); removeEventListener("keydown", enter); sound.play().catch(() => {}); roll(); };
+    const wait = setTimeout(() => { removeEventListener("keydown", enter); roll(); }, 5000);
+    o.onclick = enter; addEventListener("keydown", enter);
+  });
+  o.addEventListener("animationend", e => e.animationName === "o-open" && e.target === o && o.remove());
+})(document.getElementById("opening"));
+</script>
+
+<section class="hero" data-depth="pin"><div class="stage">
+  <img class="layer hall" src="art/hall.webp" srcset="art/hall-small.webp 1200w, art/hall.webp 2400w" sizes="110vw" width="2400" height="1350" alt="" fetchpriority="high">
+  <img class="layer mist" src="art/mist.webp" alt="">
+  <h1>Doomverse</h1>
+  <img class="layer doom" src="art/doom.webp" srcset="art/doom-small.webp 800w, art/doom.webp 1300w" sizes="max(68vw, 78vh)" width="1300" height="1110" alt="Doctor Doom in a steel mask and a dark green hood, in the hall of his castle" fetchpriority="high">
+  <div class="layer lamp"></div>
+  <canvas class="layer" id="embers" aria-hidden="true"></canvas>
+  <div class="layer shade"></div>
+  <div class="words">
+    <p class="who">Mind the Shell, free notes for complete beginners</p>
+    <p class="say">Doom rules every machine and explains nothing. These notes explain everything.</p>
+    <p class="go"><a class="btn" href="linux.html">Start from zero</a> <a class="btn quiet" href="setup.html">Get your own machine</a></p>
+  </div>
+</div></section>
+
+<section class="film" data-depth="pin"><div class="stage">
+  <div class="shot" style="--i:0"><div class="pic"><img src="art/story-doom.webp" width="2000" height="1035" alt="" loading="lazy"></div><div class="in"><h2>What happened</h2><p>Doom broke the thing that kept the universes apart. Then he took every computer, and told nobody how they work.</p></div></div>
+  <div class="shot" style="--i:1; --dim:.5"><div class="pic"><img src="art/world-earth.webp" width="1920" height="1080" alt="" loading="lazy"></div><div class="in"><h2>One Earth, one you</h2><p>You know nothing about Linux yet. That is exactly where these notes begin.</p></div></div>
+  <div class="shot" style="--i:2"><div class="pic"><img src="art/world-incursion.webp" width="1920" height="1080" alt="" loading="lazy"></div><div class="in"><h2>Worlds collide</h2><p>Linux, codes, files, websites, detective work. The true stories happen where two of them crash into each other.</p></div></div>
+  <div class="shot" style="--i:3; --dim:.5"><div class="pic"><img src="art/world-survivor.webp" width="1920" height="1080" alt="" loading="lazy"></div><div class="in"><h2>The curious survive</h2><p>75 missing cents led to a spy. One good question found a man three agencies were looking for.</p></div></div>
+  <div class="shot" style="--i:4; --dim:.5"><div class="pic"><img src="art/world-battleworld.webp" width="1920" height="1080" alt="" loading="lazy"></div><div class="in"><h2>Doom built his world</h2><p>Five lands, put together from the pieces. Learn them one by one, and you can read everything he made.</p></div></div>
+  <div class="bar" aria-hidden="true"></div>
+</div></section>
+
+<section class="wide"><h2>The five lands</h2></section>
+<div class="realms" data-depth>
+  <a class="line-linux" href="linux.html"><img src="art/linux-tall.webp" width="1000" height="1500" alt="" loading="lazy"><div class="text"><h3>Linux</h3><p>What a computer is, who is in charge of it, and how to talk to it.</p><p class="tag">{{n linux}} lessons, start here</p></div></a>
+  <a class="line-codes" href="codes.html"><img src="art/codes-tall.webp" width="1000" height="1500" alt="" loading="lazy"><div class="text"><h3>Codes</h3><p>How people hide messages, and how other people read them anyway.</p><p class="tag">{{n codes}} lessons</p></div></a>
+  <a class="line-files" href="files.html"><img src="art/files-tall.webp" width="1000" height="1500" alt="" loading="lazy"><div class="text"><h3>Files</h3><p>What a file really is, and what it remembers after you delete it.</p><p class="tag">{{n files}} lessons</p></div></a>
+  <a class="line-web" href="web.html"><img src="art/web-tall.webp" width="1000" height="1500" alt="" loading="lazy"><div class="text"><h3>Web</h3><p>How websites work, and what happens when they trust the wrong side.</p><p class="tag">{{n web}} lessons</p></div></a>
+  <a class="line-detective" href="detective.html"><img src="art/detective-tall.webp" width="1000" height="1500" alt="" loading="lazy"><div class="text"><h3>Detective</h3><p>Finding things out with nothing but what everybody can see.</p><p class="tag">{{n detective}} lessons</p></div></a>
+</div>
+
+<section class="wide"><h2>The way through</h2><p class="story">Take the Linux line first, everything else uses it. A big ring is an interchange: the same idea turns up on two lines. Press a name to go there.</p></section>
 <div class="mapbox" tabindex="0" role="region" aria-label="The map, scrolls sideways on small screens">{{map}}</div>
-<div class="howto"><h2>How to ride</h2>
-<p>These are study notes for complete beginners. Take the Linux line first, from <a href="linux.html#computer">what is a computer</a>. Everything else uses it. The big rings are interchanges: the same idea turns up on two lines, and seeing it twice makes it stick.</p>
-<p>Every line begins with why the thing exists, and has true stories on the way: a queen, a spy, a film studio, a man with no internet. Watch the short films, then type it yourself. Typing is the part that teaches.</p></div>
+
+<section class="scene last" data-depth>
+  <img class="layer fill" src="art/close.webp" width="2200" height="946" alt="" loading="lazy">
+  <div class="layer lamp"></div>
+  <div class="in">
+    <h2>Doom does not explain.</h2>
+    <p>Every line here begins with why the thing exists, and has true stories on the way: a queen, a spy, a film studio, a man with no internet. Watch the short films, then type it yourself. Typing is the part that teaches.</p>
+    <p class="go"><a class="btn" href="linux.html#computer">First lesson: what is a computer?</a></p>
+  </div>
+</section>
+
+<section class="wide"><h2>All {{n all}} lessons</h2></section>
 <div class="lists">{{lists}}</div>

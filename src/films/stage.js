@@ -1,9 +1,9 @@
-// The stage: a table in the closed city at night, seen through a long lens. Every frame is the average of many renders with the lights, the lens
+// The stage: a stone table in Doom's castle at night, seen through a long lens. Every frame is the average of many renders with the lights, the lens
 // and the clock moved a little, which gives soft shadows, depth and motion blur that a single render cannot.
 import * as THREE from "three";
 
-export const C = { night: "#120b15", plum: "#38233f", deep: "#22152a", lilac: "#6d4d7c", bone: "#f3e9dc", sun: "#ffc64d", ember: "#ff5a2b", mint: "#6fe0b0", red: "#ff4b3e",
-  linux: "#ff9a1f", codes: "#ff5c86", files: "#2cc7a4", web: "#6ba1ff", detective: "#b594ff", steel: "#8f8a9a", brass: "#d9a441" };
+export const C = { night: "#0c1410", plum: "#273b32", deep: "#182720", lilac: "#547566", bone: "#f3e9dc", sun: "#ffc64d", ember: "#ff5a2b", mint: "#6fe0b0", red: "#ff4b3e",
+  linux: "#ff9a1f", codes: "#f4616e", files: "#2cc7a4", web: "#6ba1ff", detective: "#b594ff", steel: "#8c9892", brass: "#d9a441" };
 export const W = 1920, H = 1080;
 
 /* ---------- motion: every value is a pure function of the time, so frames can be drawn in any order ---------- */
@@ -44,41 +44,30 @@ export const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(24, W / H, 1, 400);
 export const aniso = renderer.capabilities.getMaxAnisotropy();
 
-/* ---------- light: one warm lamp above the table, a burning sky behind it, a violet night around ---------- */
+/* ---------- light: one warm lamp above the table, the green window behind it, a cool night around ---------- */
 const lamp = new THREE.DirectionalLight("#ffe6c4", 1);
 lamp.castShadow = true; lamp.shadow.mapSize.set(2048, 2048); lamp.shadow.bias = -.0004; lamp.shadow.normalBias = .03;
 const sky = new THREE.DirectionalLight("#fff", 1);
 sky.castShadow = true; sky.shadow.mapSize.set(1024, 1024); sky.shadow.bias = -.0006; sky.shadow.normalBias = .05;
 for (const l of [lamp, sky]) { Object.assign(l.shadow.camera, { left: -15, right: 15, top: 13, bottom: -13, near: 1, far: 70 }); scene.add(l, l.target); }
-export const light = { lamp: 5.4, sky: 2.9, ember: .55, dim: 1 };
-const violet = new THREE.Color("#8d7bd0"), fire = new THREE.Color("#ff5a22"), cold = new THREE.Color("#4a3b86");
+export const light = { lamp: 5.4, sky: 2.9, ember: .32, dim: 1 };
+const violet = new THREE.Color("#a3b5ad"), fire = new THREE.Color("#6fe0a0"), cold = new THREE.Color("#4d625a");
 
-{ // what shiny things reflect: two soft boxes and the fire on the horizon
+{ // what shiny things reflect: two soft boxes, the window and two fire bowls
   const env = new THREE.Scene(), pm = new THREE.PMREMGenerator(renderer), glow = (c, k, w, h, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: 2 })); m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m); };
-  env.background = new THREE.Color("#0b0610");
-  glow("#ffe9cf", 9, 9, 3, -7, 9, 4); glow("#b9a6ff", 3, 4, 9, 13, 5, 3); glow("#ff6a2a", 2.6, 30, 2.2, 0, 1.6, -14); glow("#3a2455", 1.2, 40, 40, 0, 20, 0);
+  env.background = new THREE.Color("#070f0b");
+  glow("#ffe9cf", 9, 9, 3, -7, 9, 4); glow("#b9a6ff", 3, 4, 9, 13, 5, 3); glow("#58f09a", 2.2, 16, 4.5, 0, 3, -14); glow("#ff9a3a", 2.4, 3, 1.4, -13, 1.6, -8); glow("#ff9a3a", 2.4, 3, 1.4, 13, 1.6, -8); glow("#2b4e3e", 1.2, 40, 40, 0, 20, 0);
   scene.environment = pm.fromScene(env, .02).texture;
   scene.environmentIntensity = .62;
 }
 
-/* ---------- the city behind the table ---------- */
+/* ---------- the castle hall behind the table, already out of focus ---------- */
 {
-  const skyBall = new THREE.Mesh(new THREE.SphereGeometry(300, 48, 32), new THREE.ShaderMaterial({ side: 1, depthWrite: false,
-    vertexShader: "varying vec3 p; void main(){ p = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }",
-    fragmentShader: `varying vec3 p; void main(){ float h = p.y, side = exp(-pow(p.x*1.5, 2.));
-      vec3 c = mix(vec3(.55,.105,.035), vec3(.075,.016,.04), smoothstep(-.02,.3,h)); c = mix(c, vec3(.018,.009,.03), smoothstep(.2,.75,h)); c += vec3(1.0,.24,.05)*exp(-abs(h)*8.)*side*.85; c = mix(vec3(.03,.012,.03), c, smoothstep(-.34,-.14,h)); gl_FragColor = vec4(c*.34,1.); }` }));
-  scene.add(skyBall);
-  // painted once and already out of focus: rows of towers, lighter with distance, and a few lit windows
-  let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, c = document.createElement("canvas"); c.width = 4096; c.height = 1024; const g = c.getContext("2d");
-  for (const [far, base, tall, blur] of [["#6b1d12", 690, 420, 15], ["#40111a", 740, 380, 12], ["#200b19", 810, 340, 9]]) {
-    g.filter = `blur(${blur}px)`; g.fillStyle = far; let x = -60; while (x < 4160) { const w = 70 + rnd() * 150, h = tall * (.25 + rnd() ** 1.6) * (Math.abs(x - 2048) < 260 ? .55 : 1); g.fillRect(x, base - h * .6, w, 1100); x += w * (.75 + rnd() * .5); }
-    for (let i = 0; i < 46; i++) { const x = rnd() * 4096, y = base - rnd() * tall * .55 + 60, r = 5 + rnd() * 6, k = .16 + rnd() * .36, d = g.createRadialGradient(x, y, 0, x, y, r * 1.5); d.addColorStop(0, `rgba(255,190,105,${k})`); d.addColorStop(.62, `rgba(255,170,85,${k * .9})`); d.addColorStop(1, "rgba(255,150,70,0)"); g.filter = "none"; g.fillStyle = d; g.fillRect(x - 20, y - 20, 40, 40); g.filter = `blur(${blur}px)`; g.fillStyle = far; }
-  }
-  g.filter = "blur(5px)"; g.lineCap = "round"; for (const [w, k] of [[34, .16], [13, .95]]) { g.lineWidth = w; g.strokeStyle = `rgba(255,170,115,${k * .8})`; g.beginPath(); g.ellipse(2540, 562, 36, 50, 0, 0, 7); g.stroke(); g.beginPath(); g.moveTo(2486, 628); g.lineTo(2594, 496); g.stroke(); }
-  const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace;
-  const city = new THREE.Mesh(new THREE.CylinderGeometry(150, 150, 78, 64, 1, true, Math.PI - 1.35, 2.7), new THREE.MeshBasicMaterial({ map, transparent: true, side: 1, depthWrite: false })); map.wrapS = THREE.RepeatWrapping; map.repeat.x = -1; city.position.set(0, 2, 0); scene.add(city);
+  const dark = new THREE.Mesh(new THREE.SphereGeometry(300, 32, 24), new THREE.MeshBasicMaterial({ color: "#020604", side: 1, depthWrite: false })); scene.add(dark);
+  const map = await new THREE.TextureLoader().loadAsync("/hall.jpg"); map.colorSpace = THREE.SRGBColorSpace; map.wrapS = THREE.MirroredRepeatWrapping; map.repeat.x = -3; map.offset.x = 2;
+  const hall = new THREE.Mesh(new THREE.CylinderGeometry(150, 150, 78, 64, 1, true, Math.PI - 1.387, 2.774), new THREE.MeshBasicMaterial({ map, side: 1, depthWrite: false })); hall.position.set(0, -13, 0); scene.add(hall);
 }
-export const table = new THREE.Mesh(new THREE.CylinderGeometry(60, 60, 1.4, 160).translate(0, -.7, 47.5), new THREE.MeshStandardMaterial({ color: "#37253f", roughness: .42, metalness: 0 }));
+export const table = new THREE.Mesh(new THREE.CylinderGeometry(60, 60, 1.4, 160).translate(0, -.7, 47.5), new THREE.MeshStandardMaterial({ color: "#262b29", roughness: .42, metalness: 0 }));
 table.receiveShadow = true;
 { // fine grain keeps the table from looking like plastic
   const c = document.createElement("canvas"); c.width = c.height = 512; const g = c.getContext("2d"), d = g.createImageData(512, 512); let s = 3;

@@ -23,7 +23,7 @@ document.addEventListener("click", async e => {
 });
 
 // films: the play button and the slider stand under the picture, because the story is told at its lower edge
-$$(".film").forEach(f => {
+$$(".film-box").forEach(f => {
   const v = f.querySelector("video"), bar = document.createElement("div");
   bar.className = "bar";
   const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`, clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
@@ -35,19 +35,71 @@ $$(".film").forEach(f => {
   b.onclick = v.onclick = go;
   r.oninput = () => { if (v.duration) v.currentTime = r.value / 1000 * v.duration; };
   v.ontimeupdate = () => { r.value = v.currentTime / v.duration * 1000 || 0; left.textContent = clock((v.duration || v.dataset.seconds) - v.currentTime); };
-  sound.onclick = () => { const off = !v.muted; $$(".film").forEach(o => { o.querySelector("video").muted = off; const s = o.querySelector("[aria-label=Sound]"); s.innerHTML = off ? quiet : loud; s.setAttribute("aria-pressed", !off); }); };
+  sound.onclick = () => { const off = !v.muted; $$(".film-box").forEach(o => { o.querySelector("video").muted = off; const s = o.querySelector("[aria-label=Sound]"); s.innerHTML = off ? quiet : loud; s.setAttribute("aria-pressed", !off); }); };
   full.onclick = () => (v.requestFullscreen || v.webkitEnterFullscreen)?.call(v);
-  v.onplay = () => { b.textContent = "Pause"; $$(".film video").forEach(o => o !== v && o.pause()); };
+  v.onplay = () => { b.textContent = "Pause"; $$(".film-box video").forEach(o => o !== v && o.pause()); };
   v.onpause = () => { b.textContent = v.ended ? "Play it again" : "Go on"; };
   v.onerror = v.querySelector("source").onerror = () => { b.textContent = "The film did not load"; };
 });
 
-// the king's sign turns only while you look at it, and never for people who asked for less motion or save data
-const king = document.querySelector(".hero video");
-if (king && !matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData) {
-  king.style.opacity = 0;
-  king.oncanplay = () => { king.style.opacity = 1; };
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) { king.src ||= king.dataset.src; king.play().catch(() => {}); } else king.pause(); }).observe(king);
+// the header's stained glass: a light stands on the page you are on, and glides to the link you point at
+{
+  const nav = document.querySelector(".top"), light = document.createElement("i"), home = nav.querySelector("[aria-current]") || nav.querySelector(".name");
+  light.className = "light on";
+  const put = (x, w) => { light.style.setProperty("--lx", x + "px"); light.style.setProperty("--lw", w + "px"); }, shine = a => { const r = a.getBoundingClientRect(); if (r.width) put(r.left, r.width); return r; };
+  put(...(sessionStorage.light || "0,0").split(",")); nav.append(light); light.offsetWidth;  // drawn at the old place first
+  const settle = () => { const r = shine(home); sessionStorage.light = [r.left, r.width]; };
+  settle(); document.fonts.ready.then(settle); addEventListener("resize", settle); nav.querySelector("nav").addEventListener("scroll", settle, { passive: true });
+  for (const on of ["pointerover", "focusin"]) nav.addEventListener(on, e => { const a = e.target.closest("a"); if (a) shine(a); });
+  for (const off of ["pointerleave", "focusout"]) nav.addEventListener(off, settle);
+  const down = () => nav.classList.toggle("down", scrollY > 60); down(); addEventListener("scroll", down, { passive: true });
+}
+
+// depth: writes --p (how far a scene has scrolled, 0 to 1), --mx and --my (the mouse, -1 to 1); style.css turns them into movement.
+// It sleeps when nothing moves, and never starts for people who turned animations off
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const scenes = $$("[data-depth]").map(el => ({ el, now: null })), mouse = { x: 0, y: 0, nowX: 0, nowY: 0 }, clamp = v => Math.min(1, Math.max(0, v)), bar = document.querySelector(".top");
+  let running = false;
+  const frame = () => {
+    let moving = false;
+    const ease = (from, to) => { const next = from + (to - from) * .16; if (Math.abs(to - next) < .0005) return to; moving = true; return next; };
+    const top = bar.offsetHeight, h = innerHeight;
+    for (const s of scenes) {
+      const r = s.el.getBoundingClientRect();
+      if (r.bottom < -h / 2 || r.top > h * 1.5) { s.now = null; continue; }
+      const to = clamp(s.el.dataset.depth === "pin" ? (top - r.top) / (r.height - h + top) : (h - r.top) / (h + r.height));
+      s.now = s.now === null ? to : ease(s.now, to);
+      s.el.style.setProperty("--p", s.now.toFixed(4));
+    }
+    mouse.nowX = ease(mouse.nowX, mouse.x); mouse.nowY = ease(mouse.nowY, mouse.y);
+    for (const s of scenes) if (s.now !== null) { s.el.style.setProperty("--mx", mouse.nowX.toFixed(3)); s.el.style.setProperty("--my", mouse.nowY.toFixed(3)); }
+    running = moving;
+    if (moving) requestAnimationFrame(frame);
+  };
+  const wake = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
+  addEventListener("scroll", wake, { passive: true }); addEventListener("resize", wake);
+  if (matchMedia("(hover: hover)").matches) addEventListener("pointermove", e => { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1; wake(); }, { passive: true });
+  wake();
+  if (document.querySelector(".film") && !navigator.connection?.saveData) addEventListener("scroll", () => import("./worlds.js").catch(() => {}), { once: true, passive: true });  // the live planets
+
+  const canvas = document.getElementById("embers");  // embers rise past him and drift away from the mouse
+  if (canvas) {
+    const ctx = canvas.getContext("2d"), any = Math.random;
+    const embers = Array.from({ length: 60 }, () => ({ x: any(), y: any(), up: .0005 + any() * .0012, side: (any() - .5) * .0004, size: .8 + any() * 2.2, glow: .35 + any() * .6, ink: any() > .4 ? "#EBDE6B" : "#7DC998" }));
+    let seen = false;
+    const burn = () => {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } else ctx.clearRect(0, 0, w, h);
+      for (const e of embers) {
+        const dx = e.x - (mouse.nowX + 1) / 2, dy = e.y - (mouse.nowY + 1) / 2, near = Math.hypot(dx, dy) || 1;
+        if (near < .14) { e.x += dx / near * .0025; e.y += dy / near * .0025; }
+        e.x = (e.x + e.side + 1) % 1; e.y -= e.up; if (e.y < 0) { e.y = 1; e.x = any(); }
+        ctx.globalAlpha = e.glow * Math.min(1, e.y * 3); ctx.fillStyle = e.ink; ctx.beginPath(); ctx.arc(e.x * w, e.y * h, e.size, 0, 7); ctx.fill();
+      }
+      if (seen) requestAnimationFrame(burn);
+    };
+    new IntersectionObserver(([i]) => { const was = seen; seen = i.isIntersecting; if (seen && !was) burn(); }).observe(canvas);
+  }
 }
 
 // the rail shows where you are

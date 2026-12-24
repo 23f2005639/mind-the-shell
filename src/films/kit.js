@@ -70,7 +70,7 @@ const frame = (w, h, d, material, r) => box(w, h, d, material, r);
 export function terminal(w, h, rows, o = {}) {
   const lh = o.size || .34, fit = Math.floor((h - .3) / (lh * 1.45)), shown = t => rows.filter(r => t >= r[0]);
   return panel(w, h, (g, W, H, t) => {
-    g.fillStyle = o.back || "#150b1a"; g.fillRect(0, 0, W, H);
+    g.fillStyle = o.back || "#0d1813"; g.fillRect(0, 0, W, H);
     const now = shown(t), from = Math.max(0, now.length - fit);
     now.slice(from).forEach(([at, text, color, typed], i) => {
       const s = typed ? text.slice(0, Math.max(typed === true ? 0 : typed, Math.floor((t - at) * 17))) : text, y = .22 + lh * .85 + i * lh * 1.45, x = .25;
@@ -80,25 +80,25 @@ export function terminal(w, h, rows, o = {}) {
   }, { key: t => Math.floor(t * 2) + "|" + shown(t).length + "|" + shown(t).slice(-2).map(r => r[3] ? Math.min(r[1].length, Math.floor((t - r[0]) * 17)) : 0).join(), glow: 1.25, ...o });
 }
 export function monitor(face, o = {}) {                     // face: a panel, words, or nothing
-  const w = (face?.w || o.w) + .3, h = (face?.h || o.h) + .3, g = group(), body = group(frame(w, h, .26, enamel(o.color || C.plum), .1), box(w - .2, h - .2, .02, mat("#0c0610", { rough: .25 }), .01, 0, .1, .125));
+  const w = (face?.w || o.w) + .3, h = (face?.h || o.h) + .3, g = group(), body = group(frame(w, h, .26, enamel(o.color || C.plum), .1), box(w - .2, h - .2, .02, mat("#070f0b", { rough: .25 }), .01, 0, .1, .125));
   if (face) { face.position.set(0, h / 2, .142); body.add(face); }
   const lift = o.lift ?? .55; body.position.y = lift; body.rotation.x = o.tilt ?? -.06; g.add(body);
   if (lift) g.add(rod(.12, lift + .3, metal(), 0, 0, -.1), rod(.7, .08, metal(), 0, 0, -.05)); g.body = body; g.tall = lift + h; return g;
 }
 export function laptop(face, o = {}) {
-  const w = (face?.w || 3) + .24, h = (face?.h || 2) + .24, g = group(box(w, .13, w * .64, metal(o.color || "#a79fb3", { rough: .42 }), .06, 0, 0, w * .32));
-  const n = 12, rows = 4, keys = new THREE.InstancedMesh(once("lk" + w, () => new RoundedBoxGeometry(w * .9 / n * .84, .05, w * .3 / rows * .8, 2, .02)), mat("#251a2d", { rough: .6 }), n * rows), m = new THREE.Matrix4();
-  for (let i = 0; i < n * rows; i++) keys.setMatrixAt(i, m.makeTranslation((i % n - (n - 1) / 2) * w * .9 / n, .14, w * .12 + (Math.floor(i / n)) * w * .3 / rows)); keys.receiveShadow = true; g.add(keys, box(w * .3, .01, w * .14, mat("#8d8599", { rough: .35, metal: .6 }), .005, 0, .128, w * .54));
-  const lid = group(box(w, h, .09, metal(o.color || "#a79fb3", { rough: .42 }), .05), box(w - .08, h - .08, .01, mat("#0c0610", { rough: .2 }), .004, 0, .04, .045)); if (face) { face.position.set(0, h / 2, .056); lid.add(face); }
+  const w = (face?.w || 3) + .24, h = (face?.h || 2) + .24, g = group(box(w, .13, w * .64, metal(o.color || "#a2b0a9", { rough: .42 }), .06, 0, 0, w * .32));
+  const n = 12, rows = 4, keys = new THREE.InstancedMesh(once("lk" + w, () => new RoundedBoxGeometry(w * .9 / n * .84, .05, w * .3 / rows * .8, 2, .02)), mat("#1d2a24", { rough: .6 }), n * rows), m = new THREE.Matrix4();
+  for (let i = 0; i < n * rows; i++) keys.setMatrixAt(i, m.makeTranslation((i % n - (n - 1) / 2) * w * .9 / n, .14, w * .12 + (Math.floor(i / n)) * w * .3 / rows)); keys.receiveShadow = true; g.add(keys, box(w * .3, .01, w * .14, mat("#88968f", { rough: .35, metal: .6 }), .005, 0, .128, w * .54));
+  const lid = group(box(w, h, .09, metal(o.color || "#a2b0a9", { rough: .42 }), .05), box(w - .08, h - .08, .01, mat("#070f0b", { rough: .2 }), .004, 0, .04, .045)); if (face) { face.position.set(0, h / 2, .056); lid.add(face); }
   lid.position.set(0, .1, .02); lid.rotation.x = o.open ?? -.2; g.add(lid); g.lid = lid; g.tall = h; return g;
 }
-export function phone(face, o = {}) { const w = (face?.w || 1.2) + .16, h = (face?.h || 2.3) + .2, g = group(box(w, h, .14, metal(o.color || "#3a2a44", { rough: .35 }), .12), box(w - .08, h - .08, .01, mat("#0c0610", { rough: .2 }), .004, 0, .04, .07)); if (face) { face.position.set(0, h / 2, .08); g.add(face); } g.tall = h; return g; }
+export function phone(face, o = {}) { const w = (face?.w || 1.2) + .16, h = (face?.h || 2.3) + .2, g = group(box(w, h, .14, metal(o.color || "#2e4038", { rough: .35 }), .12), box(w - .08, h - .08, .01, mat("#070f0b", { rough: .2 }), .004, 0, .04, .07)); if (face) { face.position.set(0, h / 2, .08); g.add(face); } g.tall = h; return g; }
 export function rack(units = 6, o = {}) {                   // a server cabinet, with lamps that live
-  const w = o.w || 1.7, d = o.d || 1.5, uh = .44, h = units * uh + .3, g = group(box(w, h, d, mat(o.color || "#241629", { rough: .45, metal: .3 }), .07));
+  const w = o.w || 1.7, d = o.d || 1.5, uh = .44, h = units * uh + .3, g = group(box(w, h, d, mat(o.color || "#192620", { rough: .45, metal: .3 }), .07));
   const colors = [C.mint, C.sun, o.lamp || C.linux];
   for (let u = 0; u < units; u++) {
-    g.add(box(w - .22, uh - .08, .08, metal("#4b3b57", { rough: .45 }), .03, 0, .17 + u * uh, d / 2));
-    for (let k = 0; k < 7; k++) g.add(box(.05, uh * .42, .02, mat("#120a16"), .008, -.02 + k * .1, .17 + u * uh + .09, d / 2 + .035));
+    g.add(box(w - .22, uh - .08, .08, metal("#3f534a", { rough: .45 }), .03, 0, .17 + u * uh, d / 2));
+    for (let k = 0; k < 7; k++) g.add(box(.05, uh * .42, .02, mat("#0c1410"), .008, -.02 + k * .1, .17 + u * uh + .09, d / 2 + .035));
     for (let k = 0; k < 3; k++) { const l = hot(colors[(u + k) % 3], 2.4, true); g.add(solid(once("led", () => new THREE.SphereGeometry(.036, 12, 8)), l, -w / 2 + .26 + k * .13, .17 + u * uh + .18, d / 2 + .045)); const f = 1.3 + (u * 7 + k * 3) % 5 * .7, ph = u * 1.7 + k * 2.1; every(t => { l.emissiveIntensity = (g.dead ?? 0) > .5 ? 0 : k ? 1.4 + 1.8 * (Math.sin(t * f * 3 + ph) > 0) : 2.6; }); }
   }
   g.tall = h; g.w = w; return g;
@@ -118,7 +118,7 @@ const halves = (w, h, top) => once(["half", w, h, top].join(), () => { const p =
 const card = map => new THREE.MeshStandardMaterial({ map, roughness: .5, emissive: "#fff", emissiveMap: map, emissiveIntensity: .32 });
 // tile.flip(time, "x", {color, turns}) turns it to a new letter
 export function tile(ch, o = {}) {
-  const w = o.w || .8, h = o.h || 1.1, back = o.back || "#2d1b36", g = group(box(w + .08, h + .1, .2, mat(o.body || "#160c1b", { rough: .4 }), .05, 0, 0, -.06)), base = o.color || C.bone;
+  const w = o.w || .8, h = o.h || 1.1, back = o.back || "#1f3229", g = group(box(w + .08, h + .1, .2, mat(o.body || "#0e1914", { rough: .4 }), .05, 0, 0, -.06)), base = o.color || C.bone;
   const inner = group(); inner.position.set(0, h / 2 + .05, .045); g.add(inner);
   const mk = (top, z) => { const m = new THREE.Mesh(halves(w, h, top), card(glyph(ch, w, h, base, back))); m.position.z = z; m.receiveShadow = true; inner.add(m); return m; };
   const T = mk(true, 0), B = mk(false, 0), F = mk(true, .006), K = mk(false, .004); F.castShadow = true; K.rotation.x = Math.PI; const leaf = group(F, K); K.position.z = -.002; inner.add(leaf);
@@ -153,7 +153,7 @@ export function paper(w, h, draw, o = {}) {
   const g = group(box(w, h, .04, mat(o.color || "#f0e4d2", { rough: .85 }), .015)), t = canvas(w, h, (c, W, H) => { c.fillStyle = o.color || "#f0e4d2"; c.fillRect(0, 0, W, H); draw?.(c, W, H); }, Math.min(PX, 1600 / Math.max(w, h)));
   const f = new THREE.Mesh(new THREE.PlaneGeometry(w - .02, h - .02), new THREE.MeshStandardMaterial({ map: t, roughness: .85, emissive: "#fff", emissiveMap: t, emissiveIntensity: .12 })); f.position.set(0, h / 2, .023); f.receiveShadow = true; g.add(f); g.tall = h; g.w = w; return g;
 }
-export const scribble = (g, w, y0, y1, step = .2, color = "#8d7a86", seed = 3) => { g.fillStyle = color; let s = seed; for (let y = y0; y < y1; y += step) { s = s * 16807 % 2147483647; g.fillRect(.18, y, (w - .36) * (.55 + s % 45 / 100), step * .3); } };
+export const scribble = (g, w, y0, y1, step = .2, color = "#7d8a84", seed = 3) => { g.fillStyle = color; let s = seed; for (let y = y0; y < y1; y += step) { s = s * 16807 % 2147483647; g.fillRect(.18, y, (w - .36) * (.55 + s % 45 / 100), step * .3); } };
 export const files = {};                                     // pictures loaded before the film starts
 export const loadPicture = name => new Promise((ok, no) => { const i = new Image(); i.onload = () => { files[name] = i; ok(); }; i.onerror = () => no(new Error("no picture " + name)); i.src = `/photos/${name}.jpg`; });
 export function photo(name, h = 2.6, o = {}) {              // a real photograph in a frame, never changed
@@ -161,38 +161,38 @@ export function photo(name, h = 2.6, o = {}) {              // a real photograph
   const f = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, color: new THREE.Color(.92, .9, .88) })); f.position.set(0, h / 2 + .12, .064); g.add(f);
   const inner = group(...g.children); inner.rotation.x = o.lean ?? -.09; const all = group(inner, box(.5, .5, .06, metal(), .02, 0, 0, -.28)); all.w = w + .24; all.tall = h + .24; return all;
 }
-export function envelope(w = 1.3, color = C.bone) { const h = w * .64, g = group(box(w, h, .08, mat(color, { rough: .75 }), .025)), m = mat("#8a7480", { rough: .8 }); for (const s of [-1, 1]) { const b = box(w * .6, .022, .012, m, .004, s * w * .243, h * .68, .044); b.rotation.z = s * .56; g.add(b); } g.tall = h; g.w = w; return g; }
+export function envelope(w = 1.3, color = C.bone) { const h = w * .64, g = group(box(w, h, .08, mat(color, { rough: .75 }), .025)), m = mat("#778780", { rough: .8 }); for (const s of [-1, 1]) { const b = box(w * .6, .022, .012, m, .004, s * w * .243, h * .68, .044); b.rotation.z = s * .56; g.add(b); } g.tall = h; g.w = w; return g; }
 export function padlock(color = C.sun) { const g = group(box(.9, .75, .34, enamel(color), .1), rod(.09, .02, mat(C.night), 0, 0, 0)), s = solid(new THREE.TorusGeometry(.28, .07, 14, 40, Math.PI), metal(), 0, .95, 0); g.children[1].rotation.x = Math.PI / 2; g.children[1].position.set(0, .4, .165); const shackle = group(s, rod(.07, .4, metal(), -.28, .56, 0), rod(.07, .4, metal(), .28, .56, 0)); g.add(shackle); g.shackle = shackle; g.tall = 1.3; return g; }
 export function keyThing(color = C.brass) { const m = metal(color), g = group(solid(new THREE.TorusGeometry(.3, .08, 14, 40), m, 0, .38, 0)); const r = rod(.065, 1.2, m, .3, .38, 0); r.rotation.z = -Math.PI / 2; g.add(r, box(.1, .26, .09, m, .02, 1.2, .14), box(.1, .2, .09, m, .02, 1.4, .2)); return g; }
-export function usb(color = C.codes) { const g = group(box(.95, .24, .42, enamel(color), .07), box(.36, .17, .3, metal("#cfcad6"), .02, .62, .035)); return g; }
-export function floppy(color = "#2b2f55") { const g = group(box(2, 2, .1, mat(color, { rough: .5 }), .06), box(1.5, .95, .02, mat("#efe6da", { rough: .8 }), .01, 0, .08, .05), box(1, .62, .03, metal("#c9c4d0"), .02, .08, 1.36, .05), box(.24, .44, .02, mat("#15162a"), .01, .32, 1.45, .068)); g.tall = 2; return g; }
+export function usb(color = C.codes) { const g = group(box(.95, .24, .42, enamel(color), .07), box(.36, .17, .3, metal("#ccd4d0"), .02, .62, .035)); return g; }
+export function floppy(color = "#2b2f55") { const g = group(box(2, 2, .1, mat(color, { rough: .5 }), .06), box(1.5, .95, .02, mat("#efe6da", { rough: .8 }), .01, 0, .08, .05), box(1, .62, .03, metal("#c6ceca"), .02, .08, 1.36, .05), box(.24, .44, .02, mat("#15162a"), .01, .32, 1.45, .068)); g.tall = 2; return g; }
 export function disk(o = {}) {                               // an open hard disk; its plate spins
-  const g = group(box(2.7, .3, 2, metal("#5d4b69", { rough: .4 }), .1)), plate = group(rod(.86, .05, metal("#e4dfea", { rough: .12 })), rod(.2, .09, metal("#8a8396"))); put(plate, -.3, .3, 0, g);
-  const arm = group(box(1.05, .05, .14, metal("#d9d3e0"), .02, -.5, .1), rod(.17, .16, metal("#8a8396"))); put(arm, 1.02, .3, .62, g); g.plate = plate; g.arm = arm; every(t => { arm.rotation.y = -.28 + (g.busy ?? 1) * .13 * Math.sin(t * 5) * Math.sin(t * 1.7); }); g.tall = .4; return g;
+  const g = group(box(2.7, .3, 2, metal("#4f655b", { rough: .4 }), .1)), plate = group(rod(.86, .05, metal("#e1e8e5", { rough: .12 })), rod(.2, .09, metal("#86938d"))); put(plate, -.3, .3, 0, g);
+  const arm = group(box(1.05, .05, .14, metal("#d5deda"), .02, -.5, .1), rod(.17, .16, metal("#86938d"))); put(arm, 1.02, .3, .62, g); g.plate = plate; g.arm = arm; every(t => { arm.rotation.y = -.28 + (g.busy ?? 1) * .13 * Math.sin(t * 5) * Math.sin(t * 1.7); }); g.tall = .4; return g;
 }
-export function barrel() { const g = group(turned([[0, 0], [.52, 0], [.6, .35], [.62, .65], [.6, .95], [.52, 1.3], [.46, 1.3], [.45, 1.24], [0, 1.24]], mat("#7a4a2a", { rough: .7 }))); for (const [y, r] of [[.18, .575], [.48, .625], [.82, .625], [1.12, .575]]) { const b = solid(once("hoop" + r, () => new THREE.TorusGeometry(r, .035, 10, 56)), metal("#6b6474"), 0, y, 0); b.rotation.x = Math.PI / 2; g.add(b); } g.tall = 1.3; return g; }
+export function barrel() { const g = group(turned([[0, 0], [.52, 0], [.6, .35], [.62, .65], [.6, .95], [.52, 1.3], [.46, 1.3], [.45, 1.24], [0, 1.24]], mat("#7a4a2a", { rough: .7 }))); for (const [y, r] of [[.18, .575], [.48, .625], [.82, .625], [1.12, .575]]) { const b = solid(once("hoop" + r, () => new THREE.TorusGeometry(r, .035, 10, 56)), metal("#66726c"), 0, y, 0); b.rotation.x = Math.PI / 2; g.add(b); } g.tall = 1.3; return g; }
 export function house(color = C.bone, o = {}) {
   const w = o.w || 1.5, h = o.h || 1.05, d = o.d || 1.2, g = group(box(w, h, d, mat(color, { rough: .7 }), .04)), roof = shape(s => { s.moveTo(-w / 2 - .12, 0); s.lineTo(w / 2 + .12, 0); s.lineTo(0, w * .42); s.closePath(); }, d + .2, enamel(o.roof || C.ember, { coat: .2 }), 0, h - .01, -d / 2 - .1); g.add(roof);
-  g.add(box(.3, .56, .03, mat("#3a2333"), .02, w * .22, 0, d / 2)); for (const x of [-w * .25, ...(o.wins || [])]) g.add(box(.34, .34, .03, hot(C.sun, 1.8), .02, x, h * .42, d / 2)); g.tall = h + w * .42; return g;
+  g.add(box(.3, .56, .03, mat("#26372f"), .02, w * .22, 0, d / 2)); for (const x of [-w * .25, ...(o.wins || [])]) g.add(box(.34, .34, .03, hot(C.sun, 1.8), .02, x, h * .42, d / 2)); g.tall = h + w * .42; return g;
 }
 export function tower() { const m = mat(C.bone, { rough: .7 }), g = group(turned([[0, 0], [.5, 0], [.5, .1], [.4, .15], [.34, 2.1], [.46, 2.2], [.46, 2.45], [0, 2.45]], m), turned([[0, 0], [.56, 0], [.1, .85], [0, .9]], enamel(C.ember, { coat: .2 }), 0, 2.45, 0), box(.16, .3, .04, hot(C.sun, 2), .02, 0, 1.5, .35)); g.tall = 3.3; return g; }
 export function mill() { const g = group(turned([[0, 0], [.62, 0], [.6, .1], [.42, 1.5], [0, 1.5]], mat(C.bone, { rough: .7 })), turned([[0, 0], [.47, 0], [.3, .35], [0, .5]], enamel(C.web, { coat: .2 }), 0, 1.5, 0)), sails = group(rod(.07, .3, metal(), 0, 0, 0)); sails.children[0].rotation.x = Math.PI / 2; for (let i = 0; i < 4; i++) { const s = group(box(.05, 1.15, .04, metal(), .015), box(.26, .9, .02, mat("#e9dccb", { rough: .8 }), .008, .13, .22)); s.rotation.z = i * Math.PI / 2; sails.add(s); } put(sails, 0, 1.6, .55, g); every(t => { sails.rotation.z = t * .7; }); g.tall = 2.8; return g; }
-export function bridge() { const m = mat(C.lilac, { rough: .6 }), g = group(), s = shape(p => { p.moveTo(-1.25, 0); p.lineTo(-1.25, .7); p.quadraticCurveTo(0, 1.15, 1.25, .7); p.lineTo(1.25, 0); p.lineTo(.85, 0); p.absarc(.45, 0, .38, 0, Math.PI); p.lineTo(-.07, 0); p.absarc(-.45, 0, .38, 0, Math.PI); p.closePath(); }, .7, m, 0, 0, -.35); g.add(s); for (let i = 0; i < 7; i++) g.add(rod(.03, .3, metal(), -1.05 + i * .35, .7 + .2 * (1 - ((i - 3) / 3) ** 2), .32)); g.tall = 1.2; return g; }
+export function bridge() { const m = mat("#9a6fa6", { rough: .6 }), g = group(), s = shape(p => { p.moveTo(-1.25, 0); p.lineTo(-1.25, .7); p.quadraticCurveTo(0, 1.15, 1.25, .7); p.lineTo(1.25, 0); p.lineTo(.85, 0); p.absarc(.45, 0, .38, 0, Math.PI); p.lineTo(-.07, 0); p.absarc(-.45, 0, .38, 0, Math.PI); p.closePath(); }, .7, m, 0, 0, -.35); g.add(s); for (let i = 0; i < 7; i++) g.add(rod(.03, .3, metal(), -1.05 + i * .35, .7 + .2 * (1 - ((i - 3) / 3) ** 2), .32)); g.tall = 1.2; return g; }
 export function clock(h, m, color = C.bone, r = .8) {        // clock.at holds hours; the hands follow it
   const g = group(), f = turned([[0, 0], [r, 0], [r + .08, .05], [r + .08, .16], [r, .2], [r - .04, .16], [0, .16]], enamel(color, { coat: .4 })), hand = (l, w, c) => { const p = group(box(w, l, .03, mat(c), .012, 0, -.08, 0)); p.position.set(0, r + .08, .2); return p; };
   f.rotation.x = Math.PI / 2; f.position.y = r + .08; g.add(f); for (let i = 0; i < 12; i++) { const t = box(i % 3 ? .035 : .06, i % 3 ? .09 : .16, .02, mat(C.night), .006, 0, r - (i % 3 ? .13 : .2), 0), p = group(t); p.position.set(0, r + .08, .165); p.rotation.z = -i * Math.PI / 6; g.add(p); }
   const hh = hand(r * .56, .075, C.night), mm = hand(r * .82, .05, C.ember); mm.position.z = .23; const nail = rod(.06, .08, mat(C.night), 0, r + .08, .2); nail.rotation.x = Math.PI / 2; g.add(hh, mm, nail); g.at = h + m / 60; every(() => { hh.rotation.z = -g.at / 12 * Math.PI * 2; mm.rotation.z = -(g.at % 1) * Math.PI * 2; }); g.tall = 2 * r + .16; return g;
 }
 export function bell() { const g = group(), b = group(turned([[.62, 0], [.6, .06], [.44, .3], [.38, .7], [.26, .95], [0, 1.02], [0, .96], [.2, .9], [.32, .68], [.38, .3], [.55, .02], [.62, 0]], metal(C.brass, { rough: .25 }), 0, -1.02, 0), ball(.12, metal("#7d5a20"), 0, -1, 0)); b.position.y = 1.72; g.add(b, rod(.05, 1.8, metal(), -.85, 0, 0), rod(.05, 1.8, metal(), .85, 0, 0)); const bar = rod(.05, 1.8, metal(), -.9, 1.76, 0); bar.rotation.z = -Math.PI / 2; g.add(bar); g.bell = b; g.swing = 0; every(t => { b.rotation.z = g.swing * Math.sin(t * 9) * .5; }); g.tall = 1.8; return g; }
-export function bicycle(color = C.mint) { const g = group(), m = enamel(color); const bar = (x1, y1, x2, y2, r = .035) => { const l = Math.hypot(x2 - x1, y2 - y1), b = rod(r, l, m, x1, y1, 0); b.rotation.z = -Math.atan2(x2 - x1, y2 - y1); g.add(b); }; for (const x of [-.62, .62]) { const w = group(ring(.4, .035, mat("#15101a", { rough: .6 })), ring(.36, .012, metal())); for (let i = 0; i < 6; i++) { const s = rod(.006, .74, metal(), 0, 0, 0); s.geometry = s.geometry; const p = group(s); s.position.y = -.37; p.rotation.z = i * Math.PI / 6; w.add(p); } w.position.set(x, .43, 0); g.add(w); (g.wheels ||= []).push(w); } bar(-.62, .43, -.22, .98); bar(-.62, .43, -.05, .43); bar(-.05, .43, -.25, 1.08); bar(-.22, .95, .42, .95); bar(-.05, .43, .44, .9); bar(.62, .43, .4, 1.15); g.add(box(.34, .07, .15, mat("#15101a"), .03, -.27, 1.08, 0), box(.07, .05, .5, metal(), .02, .4, 1.15, 0)); g.tall = 1.2; return g; }
+export function bicycle(color = C.mint) { const g = group(), m = enamel(color); const bar = (x1, y1, x2, y2, r = .035) => { const l = Math.hypot(x2 - x1, y2 - y1), b = rod(r, l, m, x1, y1, 0); b.rotation.z = -Math.atan2(x2 - x1, y2 - y1); g.add(b); }; for (const x of [-.62, .62]) { const w = group(ring(.4, .035, mat("#111915", { rough: .6 })), ring(.36, .012, metal())); for (let i = 0; i < 6; i++) { const s = rod(.006, .74, metal(), 0, 0, 0); s.geometry = s.geometry; const p = group(s); s.position.y = -.37; p.rotation.z = i * Math.PI / 6; w.add(p); } w.position.set(x, .43, 0); g.add(w); (g.wheels ||= []).push(w); } bar(-.62, .43, -.22, .98); bar(-.62, .43, -.05, .43); bar(-.05, .43, -.25, 1.08); bar(-.22, .95, .42, .95); bar(-.05, .43, .44, .9); bar(.62, .43, .4, 1.15); g.add(box(.34, .07, .15, mat("#111915"), .03, -.27, 1.08, 0), box(.07, .05, .5, metal(), .02, .4, 1.15, 0)); g.tall = 1.2; return g; }
 export function toggle(on = 0, o = {}) {                     // a lamp and a switch in one: toggle.on goes from 0 to 1
-  const s = o.s || 1, g = group(box(.62 * s, .95 * s, .2, mat("#24152b", { rough: .4 }), .08)), knob = box(.4 * s, .36 * s, .2, mat("#5b4767", { own: true, rough: .4, coat: .5 }), .07, 0, .1 * s, .1), c = new THREE.Color(o.color || C.sun), off = new THREE.Color("#8a7196"); g.add(knob);
+  const s = o.s || 1, g = group(box(.62 * s, .95 * s, .2, mat("#182821", { rough: .4 }), .08)), knob = box(.4 * s, .36 * s, .2, mat("#4b6358", { own: true, rough: .4, coat: .5 }), .07, 0, .1 * s, .1), c = new THREE.Color(o.color || C.sun), off = new THREE.Color("#769184"); g.add(knob);
   if (o.label) { const l = words(o.label, .3 * s, C.bone, { kind: "mono" }); l.position.set(0, -.2 * s, .12); g.add(l); g.label = l; }
   g.on = on; every(() => { knob.position.y = (.1 + .38 * g.on) * s; knob.material.color.copy(off).lerp(c, g.on); knob.material.emissive.copy(c); knob.material.emissiveIntensity = g.on * 1.15; }); g.tall = .95 * s; g.w = .62 * s; return g;
 }
 export function drawers(cols, rows, o = {}) {                // a cabinet; cab.drawer[i] slides out along z
   const w = o.w || .9, h = o.h || .7, d = o.d || 1.2, g = group(box(cols * w + .24, rows * h + .24, d, mat(o.color || C.plum, { rough: .5 }), .08)); g.drawer = [];
-  for (let i = 0; i < cols * rows; i++) { const x = (i % cols - (cols - 1) / 2) * w, y = .12 + (rows - 1 - Math.floor(i / cols)) * h, k = group(box(w - .08, h - .08, d * .8, mat(o.front || "#a883b5", { rough: .45, coat: .3 }), .04, 0, .04, 0), rod(.045, .1, metal(C.brass), 0, h * .5, d * .4)); k.children[1].rotation.x = Math.PI / 2; put(k, x, y, d * .12, g); g.drawer.push(k); } g.tall = rows * h + .24; g.w = cols * w + .24; return g;
+  for (let i = 0; i < cols * rows; i++) { const x = (i % cols - (cols - 1) / 2) * w, y = .12 + (rows - 1 - Math.floor(i / cols)) * h, k = group(box(w - .08, h - .08, d * .8, mat(o.front || "#8aae9d", { rough: .45, coat: .3 }), .04, 0, .04, 0), rod(.045, .1, metal(C.brass), 0, h * .5, d * .4)); k.children[1].rotation.x = Math.PI / 2; put(k, x, y, d * .12, g); g.drawer.push(k); } g.tall = rows * h + .24; g.w = cols * w + .24; return g;
 }
 
 /* ---------- ways between things ---------- */
@@ -217,14 +217,14 @@ export function app(icon, color, s = 1.3) {                 // a program: an ena
   const f = new THREE.Mesh(new THREE.PlaneGeometry(s * .84, s * .84), new THREE.MeshStandardMaterial({ map: t, color: C.night, roughness: .6, transparent: true, depthWrite: false })); f.position.set(0, s / 2, s / 2 + .004); g.add(f); g.tall = s; g.s = s; return g;
 }
 export function machine(name, color = C.linux, o = {}) {     // things go in on one side and come out changed on the other
-  const w = o.w || 1.7, h = o.h || 4, d = 1.5, g = group(box(w, h, d, enamel("#5a3c69", { coat: .5 }), .16), box(w + .16, .22, d + .16, enamel(color), .08, 0, h - .1, 0), box(w + .16, .22, d + .16, enamel(color), .08));
-  for (const s of [-1, 1]) g.add(box(.06, h - .9, d * .5, mat("#0e0712"), .02, s * w / 2, .4, 0));
-  const eyeHole = group(ring(.48, .07, metal(C.brass)), solid(new THREE.CircleGeometry(.47, 40), mat("#170c1c", { rough: .2 }))), t = group(); eyeHole.position.set(0, h * .47, d / 2 + .02); g.add(eyeHole);
+  const w = o.w || 1.7, h = o.h || 4, d = 1.5, g = group(box(w, h, d, enamel("#426354", { coat: .5 }), .16), box(w + .16, .22, d + .16, enamel(color), .08, 0, h - .1, 0), box(w + .16, .22, d + .16, enamel(color), .08));
+  for (const s of [-1, 1]) g.add(box(.06, h - .9, d * .5, mat("#09100d"), .02, s * w / 2, .4, 0));
+  const eyeHole = group(ring(.48, .07, metal(C.brass)), solid(new THREE.CircleGeometry(.47, 40), mat("#0e1a14", { rough: .2 }))), t = group(); eyeHole.position.set(0, h * .47, d / 2 + .02); g.add(eyeHole);
   for (let i = 0; i < 8; i++) { const k = box(.13, .2, .06, hot(color, 1.3), .02, 0, .2, .02), q = group(k); q.rotation.z = i * Math.PI / 4; t.add(q); } const hub = solid(new THREE.TorusGeometry(.2, .06, 10, 30), hot(color, 1.3), 0, 0, .05); t.add(hub); eyeHole.add(t); g.busy = 0; let turn = 0; void turn; every(x => { t.rotation.z = -(g.start === undefined ? 0 : Math.max(0, Math.min(x, g.stop ?? 1e9) - g.start) * 4); });
   const p = sign(name, color, o.size || .56, { up: 0 }); p.position.set(0, h + .1, .1); g.add(p); g.tall = h + 1.1; return g;
 }
 export function booth(name, color = C.linux, o = {}) {       // somebody sits behind a counter and decides
-  const w = o.w || 3.2, g = group(box(w, 1.25, 1.3, enamel("#5a3c69", { coat: .5 }), .1), box(w + .25, .16, 1.65, enamel(color), .06, 0, 1.25, .05), box(w, 3.1, .2, mat("#7a5230", { rough: .7, glow: .22 }), .06, 0, 0, -.95), box(.22, 3.1, 1.1, enamel("#5a3c69"), .06, -w / 2 + .1, 0, -.5), box(.22, 3.1, 1.1, enamel("#5a3c69"), .06, w / 2 - .1, 0, -.5), box(w + .5, .24, 2, enamel(color), .09, 0, 3.05, -.25), box(w - .5, .05, .05, hot(C.sun, 2.2), .02, 0, 2.95, .3));
+  const w = o.w || 3.2, g = group(box(w, 1.25, 1.3, enamel("#426354", { coat: .5 }), .1), box(w + .25, .16, 1.65, enamel(color), .06, 0, 1.25, .05), box(w, 3.1, .2, mat("#7a5230", { rough: .7, glow: .22 }), .06, 0, 0, -.95), box(.22, 3.1, 1.1, enamel("#426354"), .06, -w / 2 + .1, 0, -.5), box(.22, 3.1, 1.1, enamel("#426354"), .06, w / 2 - .1, 0, -.5), box(w + .5, .24, 2, enamel(color), .09, 0, 3.05, -.25), box(w - .5, .05, .05, hot(C.sun, 2.2), .02, 0, 2.95, .3));
   const man = person(C.bone, { hat: "cap", cap: color, head: mat("#c98d62", { glow: .3 }) }); man.children[0].material = mat(C.bone, { glow: .22, rough: .5 }); man.scale.setScalar(1.25); man.position.set(o.at ?? 0, .95, -.1); g.add(man); g.man = man;
   if (name) { const p = sign(name, color, o.size || .56, { up: 0 }); p.position.set(0, 3.32, .1); g.add(p); } g.tall = name ? 4.2 : 3.3; return g;
 }

@@ -1,15 +1,15 @@
 <!doctype html><meta charset="utf-8"><title>film</title>
 <style>
-@font-face{font-family:Sign;src:url(/fonts/Barlow.woff2);font-weight:700}
-@font-face{font-family:Text;src:url(/fonts/Next.woff2);font-weight:200 800}
+@font-face{font-family:Sign;src:url(/sign.woff2);font-weight:700}
+@font-face{font-family:Text;src:url(/fonts/GoogleSans.woff2);font-weight:400 700}
 @font-face{font-family:Mono;src:url(/fonts/Mono.woff2);font-weight:200 800}
 html,body{margin:0;background:#000;overflow:hidden}canvas{position:absolute;inset:0;width:1920px;height:1080px}
 #hud,#cap{position:absolute;left:0;top:0;width:1920px;height:1080px;color:#f3e9dc}
-#hud{z-index:2}#cap{z-index:1;top:auto;bottom:0;height:300px;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(0deg,rgba(10,5,13,.93) 0,rgba(10,5,13,.78) 42%,rgba(10,5,13,0))}
-#cap p{margin:0 0 58px;max-width:1560px;text-align:center;text-wrap:balance;font:600 52px/1.22 Text;letter-spacing:-.005em;text-shadow:0 2px 10px #0a050d}
-#cap span{color:#a595a4}#cap span.on{color:#fff6ea}
-.tag{position:absolute;left:0;top:0;opacity:0;white-space:pre;text-align:center;font:700 48px/1.12 Sign;color:var(--c,#f3e9dc);text-shadow:0 0 14px #120b15,0 2px 6px #120b15,0 0 3px #120b15}
-.tag.quiet{font:600 40px/1.15 Text;color:var(--c,#d9c9d2)}.tag.mono{font:650 42px/1.2 Mono}
+#hud{z-index:2}#cap{z-index:1;top:auto;bottom:0;height:300px;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(0deg,rgba(3,8,5,.93) 0,rgba(3,8,5,.78) 42%,rgba(3,8,5,0))}
+#cap p{margin:0 0 58px;max-width:1560px;text-align:center;text-wrap:balance;font:600 52px/1.22 Text;letter-spacing:-.005em;text-shadow:0 2px 10px #030805}
+#cap span{color:#93a699}#cap span.on{color:#fff6ea}
+.tag{position:absolute;left:0;top:0;opacity:0;white-space:pre;text-align:center;font:700 48px/1.12 Sign;color:var(--c,#f3e9dc);text-shadow:0 0 14px #030805,0 2px 6px #030805,0 0 3px #030805}
+.tag.quiet{font:600 40px/1.15 Text;color:var(--c,#d5ded7)}.tag.mono{font:650 42px/1.2 Mono}
 </style>
 <div id="hud"></div><div id="cap"><p></p></div>
 <script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>

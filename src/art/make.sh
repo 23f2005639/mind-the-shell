@@ -1,17 +1,11 @@
-#!/usr/bin/env bash
-# The pictures of the closed city: six stills and one loop, one after the other. Needs Blender 5 and a graphics card with OptiX.
-# RUN is what goes in front of blender, for example a script that caps its memory.
-set -euo pipefail
-cd "$(dirname "$0")"; art=../../docs/art; mkdir -p out/loop "$art"
-b() { ${RUN:-} blender -b --factory-startup -P city.py -- "$@" > out/log.txt 2>&1 || { tail -5 out/log.txt; exit 1; }; }
-# make.sh: everything.  make.sh loop: only the loop.  make.sh linux web: only these stills.
-[ "${1:-}" = loop ] || for v in ${@:-king linux codes files web detective}; do
-  b --view $v
-  ffmpeg -v error -y -i out/$v.png -vf "noise=alls=5:allf=t" -c:v libwebp -quality 80 "$art/$v.webp"
-  ffmpeg -v error -y -i out/$v.png -vf "scale=960:-1,noise=alls=4:allf=t" -c:v libwebp -quality 76 "$art/$v-small.webp"
-  echo "$v done"
-done
-[ $# = 0 ] || [ "$1" = loop ] || exit 0
-rm -f out/loop/*; b --view king --frames 120 --scale .6 --spp 28
-ffmpeg -v error -y -framerate 20 -i out/loop/f%04d.png -vf "noise=alls=3:allf=t" -c:v libx264 -crf 27 -preset slow -pix_fmt yuv420p -movflags +faststart -an "$art/king.mp4"
-ls -la "$art"
+#!/bin/bash
+# Pictures: make.sh doom    Doom from all sides and the opening film (Blender, about 25 minutes with a graphics card)
+#           make.sh finish  puts him into the castle, grades, and writes docs/art/ (places come from out/places/, see the README)
+# RUN is put in front of Blender, for example a memory limit.
+cd "$(dirname "$0")" || exit 1
+B="$RUN blender -b --factory-startup -P doom.py --"
+case $1 in
+  doom) for v in hero side back close; do $B --view $v --spp 160 || exit 1; done
+        $B --view eye --spp 48 && $B --view eye --tall --spp 48 ;;
+  finish) uv run -q --with numpy --with opencv-python-headless python finish.py "${@:2}" ;;
+esac

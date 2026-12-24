@@ -1,4 +1,4 @@
-# Mind the Shell
+# Doomverse: Mind the Shell
 
 Notes for people who have never opened a terminal: Linux, codes, files, websites and detective work, told from zero, with
 true stories, 31 short films with a voice, small tools that run in the browser, and a practice machine of your own.
@@ -34,7 +34,7 @@ that are yours, or where the owner said yes.
 |---|---|
 | `machine/`, `web/`, `Dockerfile` | the practice machine, its exercises and the Night Canteen |
 | `docs/` | the finished website, served by GitHub Pages |
-| `src/` | the notes (`pages/`), the films (`films/`: 3D scenes in three.js, one small program per film; `lines.json` is what the voice says), the Null King's city (`art/`, made in Blender), the case photos with their credits (`photos/`) and the builder |
+| `src/` | the notes (`pages/`), the films (`films/`: 3D scenes in three.js, one small program per film; `lines.json` is what the voice says), Doctor Doom and his castle (`art/`), the case photos with their credits (`photos/`) and the builder |
 
 To change a page, edit `src/pages/*.md`, then:
 
@@ -44,9 +44,17 @@ uv run --with markdown src/build.py              # builds docs/, and stops at a 
 docker exec mind-the-shell python3 /srv/canteen/app.py --test
 ```
 
+`src/art/doom.py` builds the cloaked figure in the castle rooms in Blender: a mask, armour, and cloth that really falls over his shoulders. `src/art/make.sh doom` renders him from all sides
+and the opening film, `src/art/make.sh finish` puts him into the castle's rooms. The empty rooms (`src/art/out/places/`) are not in the repository: they are
+painted by an image generator and only their finished versions are kept, in `docs/art/`. `docs/worlds.js` draws the turning planets on the front page.
+
 To change a film, edit its words in `src/films/lines.json` or its scene in `src/films/*.js`, then run `src/films/make.sh voice Kitchen`
 and `src/films/make.sh Kitchen`. The top of `make.sh` says what it needs.
 
-The words, drawings, films, exercises and the Null King are original. The photos of the real cases come from Wikimedia Commons; author and
+The words, films and exercises are original. **The pictures of Doom on the front page are not ours and not free to reuse:** `docs/art/doom*.webp`,
+`story-doom.webp`, `close.webp`, `opening-*.mp4` and `docs/card.jpg` come from posters of Avengers: Doomsday, © Marvel Studios, some possibly fan edits.
+These are free study notes by students, not affiliated with or endorsed by Marvel, Disney or Google. If anyone with the rights asks, the pictures come down
+(`src/art/film_doom.sh` says how). Planet maps: Solar System Scope, CC BY 4.0, based on NASA data. Opening sound: Holst, Mars, United States Air Force Band,
+and thunder by stephan (pdsounds.org), both public domain. The photos of the real cases come from Wikimedia Commons; author and
 licence are in `src/photos/photos.json` and at the foot of each page, and films that show them may be shared under CC BY-SA 4.0. The linked
-videos belong to their makers and play from YouTube. Sources are at the foot of each page. For learning only. The voice is a computer's: [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), Apache 2.0. The typefaces Barlow and Atkinson Hyperlegible are under the Open Font License.
+videos belong to their makers and play from YouTube. Sources are at the foot of each page. For learning only. The voice is a computer's: [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), Apache 2.0. The typefaces Cinzel, Google Sans, Atkinson Hyperlegible and Barlow are under the Open Font License.

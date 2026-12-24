@@ -47,7 +47,7 @@ def film(m):
     n = m[1]
     said = " ".join(html.escape(s) for s in SAID[n])
     used = f' data-photos="{" ".join(FILM_PHOTOS[n])}"' if FILM_PHOTOS[n] else ""
-    return (f'<figure class="film"{used}><video controls playsinline preload="none" poster="films/{n}.webp" width="1920" height="1080" data-seconds="{SECONDS[n]:.0f}" aria-label="{FILM_NAMES[n]}, a film with a voice and captions">'
+    return (f'<figure class="film-box"{used}><video controls playsinline preload="none" poster="films/{n}.webp" width="1920" height="1080" data-seconds="{SECONDS[n]:.0f}" aria-label="{FILM_NAMES[n]}, a film with a voice and captions">'
             f'<source src="films/{n}.mp4" type="video/mp4"></video><figcaption><b>{FILM_NAMES[n]}</b><details><summary>Read it instead</summary><p>{said}</p></details></figcaption></figure>')
 
 
@@ -116,6 +116,11 @@ def body(text, all_pages):
     return re.sub(r"<div>@(\d+)@</div>", lambda m: keep[int(m[1])], out)
 
 
+def code_words(t):
+    """Cinzel has only capitals, so words you type keep their own letters"""
+    return re.sub(r"\b(find|grep)\b", r"<code>\1</code>", html.escape(t))
+
+
 def shell(name, title, about, main, cls=""):
     nav = "".join(f'<a class="line-{k}" href="{k}.html"{" aria-current=page" if k == name else ""}>{v}</a>' for k, v in LINES.items())
     src = "".join(f'<li><a href="{u}">{html.escape(t)}</a></li>' for t, u in SOURCES.get(name, []))
@@ -137,21 +142,23 @@ def shell(name, title, about, main, cls=""):
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://23f2005639.github.io/mind-the-shell/card.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1a111e">
+<meta name="theme-color" content="#07100b">
 <link rel="icon" href="icon.svg">
-<link rel="preload" href="fonts/Barlow.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/Next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/GoogleSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="notes.js" defer></script>
 </head>
 <body class="{cls}">
 <a class="skip" href="#main">Skip to the notes</a>
-<header class="top"><a class="name" href="./">Mind the Shell</a><nav aria-label="Lines">{nav}<a href="setup.html"{" aria-current=page" if name == "setup" else ""}>Get the machine</a></nav></header>
+<header class="top"><a class="name" href="./">Doomverse<small>Mind the Shell</small></a><nav aria-label="Lines">{nav}<a href="setup.html"{" aria-current=page" if name == "setup" else ""}>Get the machine</a></nav></header>
 <main id="main">{main}</main>
 <footer class="foot">{refs}<section class="edu"><h2>For learning only</h2><p>The real cases are told to show how these things work and why they matter, from public reports named above. They praise nobody and accuse nobody of more than courts and
 the people themselves have said. Try the techniques only on machines that are yours, or where the owner said yes.</p></section>
-<section><h2>About these notes</h2><p>Words, drawings, films, exercises, the Null King and his city were made for this site. The voice in the films is a computer's: <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a>, free under the Apache licence. The files and the practice machine are on <a href="{REPO}">GitHub</a>.
-The typefaces are Barlow and Atkinson Hyperlegible, both free under the <a href="fonts/OFL-Atkinson.txt">Open Font License</a>. All people in the exercises are made up.</p>
+<section><h2>About these notes</h2><p>Words, films and exercises were made for this site. The pictures of Doom on the front page and in its opening film come from posters of Avengers: Doomsday, © Marvel Studios, some of them possibly fan edits. The cloaked figure in the castle rooms was modelled in Blender.
+The empty castle rooms were painted by an image generator. Planet maps: <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>, CC BY 4.0, based on NASA data. Opening sound: Holst, Mars, United States Air Force Band, and thunder by stephan, both public domain. The voice in the films is a computer's: <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a>, free under the Apache licence. The files and the practice machine are on <a href="{REPO}">GitHub</a>.
+The typefaces are Cinzel, Google Sans and Atkinson Hyperlegible Mono, all free under the <a href="fonts/OFL-Cinzel.txt">Open Font License</a>. All people in the exercises are made up.</p>
+<p>Doctor Doom belongs to Marvel. These are free study notes by students, not affiliated with or endorsed by Marvel, Disney or Google.</p>
 </section></footer>
 </body>
 </html>
@@ -162,19 +169,21 @@ def main():
     P = pages()
     for name, (meta, stations) in P.items():
         rail = "".join(f'<li><a href="#{i}">{html.escape(t)}</a></li>' for i, t, _ in stations)
-        parts = "".join(f'<section class="stop" id="{i}"><h2>{html.escape(t)}</h2>{body(b, P)}</section>' for i, t, b in stations)
+        parts = "".join(f'<section class="stop" id="{i}"><h2>{code_words(t)}</h2>{body(b, P)}</section>' for i, t, b in stations)
         title = meta["title"]
         kind = f"line-{name}"
         order = list(LINES)
         nxt = order[order.index(name) + 1] if name in LINES and name != order[-1] else None
-        end = f'<p class="next line-{nxt}"><a href="{nxt}.html">Next: {P[nxt][0]["title"]}</a></p>' if nxt else '<p class="next"><a href="./">Back to the map</a></p>'
-        art = (f'<img class="art" src="art/{name}.webp" srcset="art/{name}-small.webp 960w, art/{name}.webp 1920w" sizes="100vw" width="1920" height="820" alt="" fetchpriority="high">' if name in LINES else "")
-        page = (f'<div class="head {kind}">{art}<h1>{html.escape(title)}</h1><p>{inline(meta["lede"])}</p></div>'
+        end = f'<a class="next line-{nxt}" href="{nxt}.html"><img src="art/{nxt}-small.webp" width="960" height="411" alt="" loading="lazy"><span>Next: {P[nxt][0]["title"]}</span></a>' if nxt else '<a class="next" href="./"><img src="art/hall-small.webp" width="1200" height="675" alt="" loading="lazy"><span>Back to the castle hall</span></a>'
+        art = (f'<img class="art" src="art/{name}.webp" srcset="art/{name}-small.webp 960w, art/{name}.webp 1920w" sizes="100vw" width="1920" height="823" alt="" fetchpriority="high">')
+        page = (f'<div class="head {kind}" data-depth>{art}<h1>{html.escape(title)}</h1><p>{inline(meta["lede"])}</p></div>'
                 f'<div class="ride {kind}"><nav class="rail" aria-label="Stations"><ol>{rail}</ol></nav><div class="stops">{parts}{end}</div></div>')
         (SITE / f"{name}.html").write_text(shell(name, f"{title}, Mind the Shell", html.unescape(re.sub("<.*?>", "", inline(meta["lede"]))), page))
     lists = "".join(f'<section class="line-{n}"><h2><a href="{n}.html">{P[n][0]["title"]}</a></h2><ol>' + "".join(f'<li><a href="{n}.html#{i}">{html.escape(t)}</a></li>' for i, t, _ in P[n][1]) + "</ol></section>" for n in LINES)
-    home = (SRC / "pages/home.html").read_text().replace("{{lists}}", lists).replace("{{map}}", metro(P))
-    (SITE / "index.html").write_text(shell("home", "Mind the Shell: Linux and security notes for beginners", "Free notes for people who have never opened a terminal: Linux, codes, files, websites and detective work, with short films and a practice machine of your own.", home, "home"))
+    counts = {n: len(P[n][1]) for n in LINES}
+    home = re.sub(r"\{\{n (\w+)\}\}", lambda m: str(sum(counts.values()) if m[1] == "all" else counts[m[1]]), (SRC / "pages/home.html").read_text()).replace("{{lists}}", lists).replace("{{map}}", metro(P))
+    home = re.sub(r"> +<(?=section|div|img|a )", "><", home)
+    (SITE / "index.html").write_text(shell("home", "Doomverse, Mind the Shell: Linux and security notes for beginners", "Free notes for people who have never opened a terminal: Linux, codes, files, websites and detective work, with short films and a practice machine of your own.", home, "home"))
     for page in SITE.glob("*.html"):  # every link inside the site must lead somewhere
         for href in re.findall(r'(?:href|src|poster)="([^"]+)"', page.read_text()):
             if re.match(r"https?:|data:", href):
