@@ -67,7 +67,7 @@ real websites still make. Find it, use it, then press <b>Repaired</b> and try th
 def look():
     return page("/look", "The menu board", """<p>Chai 10. Samosa 15. Maggi 30.</p>
 <!-- Cook: the staff menu is on /staff-menu-2am, do not link it anywhere -->
-<p style="color:#10203c;background:#10203c;border-radius:4px">Today's secret dish: honey toast.</p>
+<p style="color:#2f2036;background:#2f2036;border-radius:4px">Today's secret dish: honey toast.</p>
 <p>There are three hidden things: one on this page, one in its source (<kbd>Ctrl</kbd>+<kbd>U</kbd>), and one page that the file
 <a href="/robots.txt">/robots.txt</a> asks search engines not to visit.</p>""")
 

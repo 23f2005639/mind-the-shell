@@ -2,7 +2,7 @@
 """Notes in src/pages/*.md -> the finished website in docs/, which GitHub Pages serves.   uv run --with markdown src/build.py
 
 Besides Markdown a page can use:  # id | Name (a station)   {{film Name}}   {{demo name}}   {{ask question | answer}}
-{{yt id | why watch it}}   {{change page station | why}}   ```run folder (tested by src/check.py; $ lines are commands)   ```sh"""
+{{case name | Title}} ... {{end}}   {{photo key key | caption}}   {{yt id | why watch it}}   {{change page station | why}}   ```run folder (tested by src/check.py; $ lines are commands)   ```sh"""
 import html
 import json
 import re
@@ -16,10 +16,14 @@ REPO = "https://github.com/23f2005639/mind-the-shell"
 LINES = {"linux": "Linux", "codes": "Codes", "files": "Files", "web": "Web", "detective": "Detective"}
 CAPTIONS = json.loads((SRC / "films/captions.json").read_text())
 VIDEOS = json.loads((SRC / "videos.json").read_text())   # id: [channel, title, minutes, views], read with yt-dlp on 24 December 2026
+PHOTOS = json.loads((SRC / "photos/photos.json").read_text())  # from src/photos/get.py: author, licence, page
 SOURCES = json.loads((SRC / "sources.json").read_text())  # page: [[name, address], ...]
 FILM_NAMES = {"Enter": "What happens after Enter", "Tree": "Walking the tree", "Pipe": "Four programs in a row", "Rights": "Nine switches", "Deleted": "Deleted, not gone",
               "Base64": "Moving the fences", "Caesar": "Two alphabets", "Pad": "One key, used twice", "Hash": "Fingerprints and salt", "Magic": "The first bytes", "Clocks": "One bell, two clocks",
-              "Trip": "There and back", "Quote": "The extra quote", "Climb": "Three times up", "Wall": "A note that runs", "Zones": "Five clocks", "Window": "The view from the window"}
+              "Trip": "There and back", "Quote": "The extra quote", "Climb": "Three times up", "Wall": "A note that runs", "Zones": "Five clocks", "Window": "The view from the window",
+              "Kitchen": "The kitchen", "Caretaker": "The caretaker", "Hobby": "Just a hobby", "Vanish": "Ninety percent gone", "Courier": "The courier", "Drafts": "Never sent", "Queen": "The queen's letters",
+              "Floppy": "Two lines he never saw", "Cents": "75 cents", "Web": "Vague but exciting", "Cards": "130 million cards", "Hero": "One million friends", "Search": "Who wrote first?", "Pool": "Beside the pool"}
+FILM_PHOTOS = {c[0]: re.findall(r'photo\("(\w+)"', c[1]) + re.findall(r"photos/film/(\w+)\.jpg", c[1]) for c in re.findall(r"^class (\w+)\(Film\):\n([\s\S]*?)(?=^class |^# ---|\Z)", (SRC / "films/films.py").read_text(), flags=re.M)}
 inline = lambda s: re.sub(r"^<p>|</p>$", "", markdown.markdown(s.strip()))
 
 
@@ -40,7 +44,8 @@ def pages():
 def film(m):
     n = m[1]
     said = " ".join(html.escape(s) for s in CAPTIONS[n])
-    return (f'<figure class="film"><video controls muted playsinline preload="none" poster="films/{n}.webp" width="1280" height="720" aria-label="{FILM_NAMES[n]}, a silent film">'
+    used = f' data-photos="{" ".join(FILM_PHOTOS[n])}"' if FILM_PHOTOS[n] else ""
+    return (f'<figure class="film"{used}><video controls muted playsinline preload="none" poster="films/{n}.webp" width="1280" height="720" aria-label="{FILM_NAMES[n]}, a silent film">'
             f'<source src="films/{n}.mp4" type="video/mp4"></video><figcaption><b>{FILM_NAMES[n]}</b><details><summary>Read it instead</summary><p>{said}</p></details></figcaption></figure>')
 
 
@@ -49,6 +54,21 @@ def yt(m):
     channel, title, length, views = VIDEOS[vid]
     return (f'<div class="watch"><a href="https://www.youtube.com/watch?v={vid}" data-yt="{vid}"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9l19 11-19 11z"/></svg>'
             f'<span><b>{html.escape(title)}</b><small>{html.escape(channel)}, {length}, {views} views</small></span></a><p>{inline(why)}</p></div>')
+
+
+def photo(m):
+    keys, cap = m[1].split(), m[2]
+    pics = "".join(f'<img src="photos/{k}.webp" alt="" loading="lazy" width="{w}" height="{h}">' for k in keys for w, h in [size(SITE / f"photos/{k}.webp")])
+    return f'<figure class="photo" data-photos="{" ".join(keys)}"><div>{pics}</div><figcaption>{inline(cap)}</figcaption></figure>'
+
+
+def size(f):
+    """Width and height out of a WebP file's head (VP8 or VP8X), so the page doesn't jump while pictures load"""
+    b = f.read_bytes()[:40]
+    if b[12:16] == b"VP8X":
+        return int.from_bytes(b[24:27], "little") + 1, int.from_bytes(b[27:30], "little") + 1
+    assert b[12:16] == b"VP8 ", f
+    return int.from_bytes(b[26:28], "little") & 0x3FFF, int.from_bytes(b[28:30], "little") & 0x3FFF
 
 
 def block(m):
@@ -80,6 +100,9 @@ def body(text, all_pages):
         return hold(f'<p class="change line-{page}"><a href="{page}.html#{sid}"><b>Change here for {html.escape(name)}</b></a> {why}</p>')
     text = re.sub(r"^```(run|sh|text) ?(.*)\n([\s\S]*?)^```$", lambda m: hold(block(m)), text, flags=re.M)
     text = re.sub(r"\{\{film (\w+)\}\}", lambda m: hold(film(m)), text)
+    text = re.sub(r"\{\{photo ([\w ]+) \| (.*?)\}\}", lambda m: hold(photo(m)), text)
+    text = re.sub(r"\{\{case \w+ \| (.*?)\}\}", lambda m: hold(f'<aside class="case"><h3><small>Real case</small> {html.escape(m[1])}</h3>'), text)
+    text = text.replace("{{end}}", "\n\n<div>@end@</div>\n\n")
     text = re.sub(r"\{\{demo (\w+)\}\}", lambda m: hold(f'<div class="demo" data-demo="{m[1]}"><noscript>This small tool needs JavaScript.</noscript></div>'), text)
     text = re.sub(r"\{\{yt ([\w-]+) \| (.*?)\}\}", lambda m: hold(yt(m)), text)
     text = re.sub(r"\{\{change (\w+) (\w+) \| (.*?)\}\}", change, text)
@@ -87,6 +110,7 @@ def body(text, all_pages):
     assert "{{" not in text, text[text.index("{{"):][:200]
     out = markdown.markdown(text, extensions=["tables", "sane_lists"])
     out = out.replace("<table>", '<div class="scroll" tabindex="0"><table>').replace("</table>", "</table></div>").replace("<thead>\n<tr>\n<th></th>\n<th></th>\n</tr>\n</thead>\n", "")
+    out = out.replace("<div>@end@</div>", "</aside>")
     return re.sub(r"<div>@(\d+)@</div>", lambda m: keep[int(m[1])], out)
 
 
@@ -94,8 +118,11 @@ def shell(name, title, about, main, cls=""):
     nav = "".join(f'<a class="line-{k}" href="{k}.html"{" aria-current=page" if k == name else ""}>{v}</a>' for k, v in LINES.items())
     src = "".join(f'<li><a href="{u}">{html.escape(t)}</a></li>' for t, u in SOURCES.get(name, []))
     vids = "".join(f'<li><a href="https://www.youtube.com/watch?v={v}">{html.escape(VIDEOS[v][1])}</a>, {html.escape(VIDEOS[v][0])}</li>' for v in dict.fromkeys(re.findall(r'data-yt="([\w-]+)"', main)))
+    shown = dict.fromkeys(k for ks in re.findall(r'data-photos="([\w ]+)"', main) for k in ks.split())
+    pics = "".join(f'<li><a href="{PHOTOS[k]["page"]}">{html.escape(re.sub(r"\.(jpe?g|png)$", "", PHOTOS[k]["file"], flags=re.I))}</a>, {html.escape(PHOTOS[k]["author"][:70])}, ' + (f'<a href="{PHOTOS[k]["licence_url"]}">{PHOTOS[k]["licence"]}</a>' if PHOTOS[k]["licence_url"] else PHOTOS[k]["licence"]) + "</li>" for k in shown)
     refs = f"<section><h2>Sources for this page</h2><ul>{src}</ul></section>" if src else ""
     refs += f"<section><h2>Videos on this page</h2><ul>{vids}</ul><p>They belong to their makers and play from YouTube. View counts are from December 2026.</p></section>" if vids else ""
+    refs += f"<section><h2>Photos on this page</h2><ul>{pics}</ul><p>Some are shown inside the films. From Wikimedia Commons, cropped, otherwise unchanged. Films that show these photos may be shared under CC BY-SA 4.0.</p></section>" if pics else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -106,9 +133,9 @@ def shell(name, title, about, main, cls=""):
 <meta property="og:title" content="{html.escape(title, quote=True)}">
 <meta property="og:description" content="{html.escape(about, quote=True)}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://23f2005639.github.io/mind-the-shell/card.png">
+<meta property="og:image" content="https://23f2005639.github.io/mind-the-shell/card.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#10203c">
+<meta name="theme-color" content="#1a111e">
 <link rel="icon" href="icon.svg">
 <link rel="preload" href="fonts/Barlow.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Next.woff2" as="font" type="font/woff2" crossorigin>
@@ -119,9 +146,11 @@ def shell(name, title, about, main, cls=""):
 <a class="skip" href="#main">Skip to the notes</a>
 <header class="top"><a class="name" href="./">Mind the Shell</a><nav aria-label="Lines">{nav}<a href="setup.html"{" aria-current=page" if name == "setup" else ""}>Get the machine</a></nav></header>
 <main id="main">{main}</main>
-<footer class="foot">{refs}<section><h2>About these notes</h2><p>Words, drawings, films and exercises were made for this site. The files and the practice machine are on <a href="{REPO}">GitHub</a>.
+<footer class="foot">{refs}<section class="edu"><h2>For learning only</h2><p>The real cases are told to show how these things work and why they matter, from public reports named above. They praise nobody and accuse nobody of more than courts and
+the people themselves have said. Try the techniques only on machines that are yours, or where the owner said yes.</p></section>
+<section><h2>About these notes</h2><p>Words, drawings, films, exercises, the Null King and his city were made for this site. The files and the practice machine are on <a href="{REPO}">GitHub</a>.
 The typefaces are Barlow and Atkinson Hyperlegible, both free under the <a href="fonts/OFL-Atkinson.txt">Open Font License</a>. All people in the exercises are made up.</p>
-<p>Only try these things on machines that are yours, or where the owner said yes.</p></section></footer>
+</section></footer>
 </body>
 </html>
 """
@@ -137,7 +166,8 @@ def main():
         order = list(LINES)
         nxt = order[order.index(name) + 1] if name in LINES and name != order[-1] else None
         end = f'<p class="next line-{nxt}"><a href="{nxt}.html">Next: {P[nxt][0]["title"]}</a></p>' if nxt else '<p class="next"><a href="./">Back to the map</a></p>'
-        page = (f'<div class="head {kind}"><h1>{html.escape(title)}</h1><p>{inline(meta["lede"])}</p></div>'
+        art = (f'<img class="art" src="art/{name}.webp" srcset="art/{name}-small.webp 960w, art/{name}.webp 1920w" sizes="100vw" width="1920" height="820" alt="" fetchpriority="high">' if name in LINES else "")
+        page = (f'<div class="head {kind}">{art}<h1>{html.escape(title)}</h1><p>{inline(meta["lede"])}</p></div>'
                 f'<div class="ride {kind}"><nav class="rail" aria-label="Stations"><ol>{rail}</ol></nav><div class="stops">{parts}{end}</div></div>')
         (SITE / f"{name}.html").write_text(shell(name, f"{title}, Mind the Shell", html.unescape(re.sub("<.*?>", "", inline(meta["lede"]))), page))
     lists = "".join(f'<section class="line-{n}"><h2><a href="{n}.html">{P[n][0]["title"]}</a></h2><ol>' + "".join(f'<li><a href="{n}.html#{i}">{html.escape(t)}</a></li>' for i, t, _ in P[n][1]) + "</ol></section>" for n in LINES)
@@ -155,16 +185,17 @@ def main():
 
 
 # ---------------------------------------------------------------- the map on the front page
-TRACK = {"linux": "M820 500 V170 L770 120 H740 L690 170 V570 L650 610 H470", "codes": "M430 250 V450 L350 530 H120", "files": "M430 250 H290 L200 160 V130",
-         "web": "M80 350 H1130", "detective": "M560 130 H80"}
+TRACK = {"linux": "M1130 610 H870 L820 560 V170 L770 120 H740 L690 170 V570 L650 610 H470", "codes": "M560 250 H430 V450 L350 530 H120", "files": "M480 200 L430 250 H290 L200 160 V130",
+         "web": "M80 350 H1130", "detective": "M650 130 H80"}
 STOPS = {  # station: x, y, where its name stands
-    "linux": {"enter": (820, 480, "r"), "tree": (820, 350, ""), "reading": (820, 260, "r"), "making": (820, 180, "r"), "finding": (690, 220, "l"), "pipes": (690, 350, ""), "rights": (690, 430, "r"), "links": (690, 500, "r"), "programs": (640, 610, "b"), "ssh": (480, 610, "b")},
-    "codes": {"letters": (430, 250, ""), "base64": (430, 350, ""), "caesar": (430, 440, "r"), "vigenere": (350, 530, "b"), "pad": (240, 530, "t"), "hash": (130, 530, "b")},
-    "files": {"magic": (430, 250, "low"), "strings": (350, 250, "t"), "diff": (268, 228, "b"), "clocks": (200, 130, "")},
-    "web": {"rules": (100, 350, "b"), "trip": (200, 350, "t"), "tools": (310, 350, "b"), "trust": (430, 350, "br"), "sql": (560, 350, "t"), "command": (690, 350, "bl"), "path": (820, 350, "br"), "xss": (930, 350, "b"), "bot": (1020, 350, "t"), "door": (1110, 350, "b")},
-    "detective": {"search": (550, 130, "t"), "photos": (440, 130, "b"), "place": (320, 130, "t"), "zones": (200, 130, "t"), "alibi": (90, 130, "b")}}
-SHORT = {"linux": "Press Enter|Where am I?|Looking|Making|find and grep|Pipes|Rights|Links|Processes|ssh", "codes": "Letters|Base64|Caesar|Vigenère|XOR|Hashes", "files": "Magic bytes|strings|diff|Clocks",
-         "web": "Rules|HTTP|Browser tools|Trust|SQL|Commands|Paths|XSS|Chatbots|The method", "detective": "Search|Photos|Places|Time zones|Alibis"}
+    "linux": {"computer": (1120, 610, "b"), "system": (1030, 610, "t"), "linux": (950, 610, "b"), "server": (870, 610, "bl"), "terminal": (820, 510, "r"), "enter": (820, 435, "r"), "tree": (820, 350, ""), "reading": (820, 265, "r"), "making": (820, 185, "r"),
+              "finding": (690, 235, "r"), "pipes": (690, 350, ""), "rights": (690, 430, "l"), "links": (690, 500, "l"), "programs": (640, 610, "b"), "ssh": (480, 610, "b")},
+    "codes": {"secret": (550, 250, "r"), "letters": (430, 250, ""), "base64": (430, 350, ""), "caesar": (430, 440, "r"), "vigenere": (350, 530, "b"), "pad": (240, 530, "t"), "hash": (130, 530, "b")},
+    "files": {"what": (480, 200, "r"), "magic": (430, 250, "tl"), "strings": (350, 250, "b"), "diff": (268, 228, "b"), "clocks": (200, 130, "")},
+    "web": {"begin": (90, 350, "b"), "rules": (165, 350, "t"), "trip": (235, 350, "b"), "tools": (325, 350, "t"), "trust": (430, 350, "br"), "sql": (560, 350, "t"), "command": (690, 350, "bl"), "path": (820, 350, "br"), "xss": (930, 350, "b"), "bot": (1020, 350, "t"), "door": (1110, 350, "b")},
+    "detective": {"osint": (640, 130, "b"), "search": (550, 130, "t"), "photos": (440, 130, "b"), "place": (320, 130, "t"), "zones": (200, 130, "t"), "alibi": (90, 130, "b")}}
+SHORT = {"linux": "Computers|Who's in charge|Linux|Servers|The black window|First words|Where am I?|Looking|Making|find, grep|Pipes|Rights|Links|Processes|ssh", "codes": "Secrets|Letters|Base64|Caesar|Vigenère|XOR|Hashes",
+         "files": "What is a file?|Magic bytes|strings|diff|Clocks", "web": "The start|Rules|HTTP|Browser tools|Trust|SQL|Commands|Paths|XSS|Chatbots|The method", "detective": "OSINT|Search|Photos|Places|Time zones|Alibis"}
 
 
 def metro(P):
@@ -181,9 +212,9 @@ def metro(P):
         labels, up = "", 0
         for n, i, side in who:
             if big and not side:  # the second name at an interchange stands on the other side of the line
-                dx, dy, a = {"tree": (24, -20, "start"), "pipes": (-24, -20, "end"), "letters": (24, -14, "start"), "base64": (24, -20, "start"), "clocks": (22, 38, "start")}[i]
+                dx, dy, a = {"tree": (24, -20, "start"), "pipes": (-24, -20, "end"), "letters": (24, 38, "start"), "base64": (24, -20, "start"), "clocks": (22, 38, "start")}[i]
             else:
-                dx, dy, a = {"r": (22, 6, "start"), "l": (-22, 6, "end"), "t": (0, -26, "middle"), "b": (0, 38, "middle"), "br": (24, 36, "start"), "low": (24, 16, "start"), "bl": (-24, 36, "end")}[side]
+                dx, dy, a = {"r": (22, 6, "start"), "l": (-22, 6, "end"), "t": (0, -26, "middle"), "b": (0, 38, "middle"), "br": (24, 36, "start"), "tl": (-20, -22, "end"), "bl": (-24, 36, "end")}[side]
             text = names[n, i]
             labels += f'<a href="{n}.html#{i}" class="line-{n}"><text x="{x + dx}" y="{y + dy}" text-anchor="{a}">{html.escape(text)}</text></a>'
         first = who[0]

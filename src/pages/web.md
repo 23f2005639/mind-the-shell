@@ -1,5 +1,26 @@
 title: The Web line
-lede: A website is a conversation, and you write half of it. This line is about what happens when a website forgets that. Everything here can be tried in the Night Canteen, a website that runs on your own computer and is broken on purpose.
+lede: A website is a conversation, and you write half of it. First you'll see what a website is and who had the idea. Then what happens when a website forgets who it is talking to. Everything can be tried in the Night Canteen, a site on your own computer that is broken on purpose.
+
+# begin | What is a website?
+The **internet** is the roads: cables and radio that connect computers. The **web** is one of the things that travel on them: pages that link to each other. Email, games and video calls use the same roads.
+
+A website is a folder of pages on a computer that's always on, a [server](linux.html#server). A **browser** is the program that fetches a page and draws it for you. That's all there is to it.
+
+{{case tim | Vague but exciting}}
+In 1989 Tim Berners-Lee worked at CERN, the great physics laboratory near Geneva. Thousands of people came from everywhere, worked for two years and left. What they knew was scattered over computers that didn't understand each other, and it left with them.
+
+So he wrote a proposal: let every document have an address, and let documents point to each other. His boss wrote three words on it: *Vague but exciting.* He was allowed to try.
+
+{{film Web}}
+
+By Christmas 1990 it worked. The first web server in the world was the black box on his desk, and it carried a handwritten label in red ink asking people not to switch it off. If anyone had, the whole web would have been down. In 1993 CERN gave it away for free, to everybody.
+
+{{photo next | The first web server. The label is still on it}}
+{{end}}
+
+It was made for friendly scientists who trusted each other. Nearly everything on this line goes back to that.
+
+{{ask Is the internet the same as the web? | No. The web is one thing that uses the internet. When a message arrives in a chat app, no web page was involved.}}
 
 # rules | Before you board
 Trying these tricks on a website that isn't yours is a crime in most countries. Also if you only look. Also if you mean well.
@@ -67,6 +88,8 @@ What you change in the Inspector changes only *your* screen, until you press a b
 # trust | Trusting the wrong side
 No clever trick here. The website simply believes something that you wrote.
 
+The web's memory is a note in *your* pocket. In 1994 Lou Montulli was helping to build the Netscape browser, and a customer wanted a shop with a shopping basket. But a server forgets you after each answer. His idea: let the server hand the browser a small note, and let the browser show it again each time. He called it a **cookie**, after an old programmers' word.
+
 **The price.** A hidden box in the form says 250. The server reads the price from the box. Change the box, pay 1. ([The counter](http://localhost:8080/order))
 
 **The cookie.** The server forgets you after each answer, so it gives your browser a note to show next time: a cookie. A careful site writes a long random number on it. A careless one writes `role=guest`. You have the note, and you have a pen. ([The staff door](http://localhost:8080/staff))
@@ -106,6 +129,15 @@ Step by step:
 3. Now every row fits, also the hidden ones.
 
 **In the canteen:** [the search box](http://localhost:8080/search) shows you its question. When it works, press *Repaired* and try again. There your text is sent separately from the question, so `' OR 1=1 --` is only a dish with a silly name. Programmers call that a *prepared statement*.
+
+{{case gonzalez | 130 million cards}}
+Heartland Payment Systems handled card payments for shops all over the United States. In 2007 and 2008 a group around Albert Gonzalez got into its network. The way in began with SQL injection: text typed where a website expected something harmless. Once inside, they installed programs that copied card numbers as they flew by. About 130 million of them.
+
+{{film Cards}}
+
+The strangest part: Gonzalez was working for the Secret Service at the time, as a paid informer against other card thieves. In March 2010 he was sentenced to 20 years, then the longest sentence ever given in the United States for a computer crime. He was 28.
+
+{{end}}
 
 {{ask Why isn't `' OR 'a'='a` enough to see the hidden dishes? | `AND` binds tighter than `OR`, like times before plus. The question becomes: name is empty, or (a is a **and** hidden is 0). The check still counts. `--` is what removes it.}}
 
@@ -169,6 +201,17 @@ On the [greeter](http://localhost:8080/hello) the text sits in the address, so i
 {{film Wall}}
 
 That's **stored**. In 2014 somebody put a heart and a few lines of code into a single tweet. Everyone who saw it in TweetDeck retweeted it without touching anything.
+
+{{case samy | But most of all, Samy is my hero}}
+In October 2005 Samy Kamkar was 19 and wanted a more interesting page on MySpace, the biggest social network of its time. MySpace removed scripts from people's profiles. He found a way to write one that it didn't recognise.
+
+Whoever looked at his profile sent him a friend request without knowing it, and got one extra line on their own page: *but most of all, samy is my hero*. And the script copied itself along. So whoever looked at *their* page...
+
+{{film Hero}}
+
+He went to bed. In less than a day he had more than a million friends, and MySpace had to switch itself off to get rid of him. He hadn't stolen anything. A court gave him three years of probation and took his computers away for a while. Today he finds security holes for a living.
+
+{{end}}
 
 {{ask It's my own browser. Whom am I attacking? | On your own screen, nobody. But the wall shows your note to everybody, and there it runs with *their* login. Reading their cookies, pressing buttons in their name.}}
 

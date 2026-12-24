@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Linux line, Mind the Shell</title>
-<meta name="description" content="A black window, a blinking line, and nobody telling you what to do. Ten stations from here you will move around in it without thinking, find anything, and join small programs into one that does exactly what you want.">
+<meta name="description" content="You need to know nothing. Not what Linux is, not what a shell is, not why anybody would type at a black window when there is a mouse. We start with the computer itself, slowly, and only then touch the first command.">
 <meta property="og:title" content="The Linux line, Mind the Shell">
-<meta property="og:description" content="A black window, a blinking line, and nobody telling you what to do. Ten stations from here you will move around in it without thinking, find anything, and join small programs into one that does exactly what you want.">
+<meta property="og:description" content="You need to know nothing. Not what Linux is, not what a shell is, not why anybody would type at a black window when there is a mouse. We start with the computer itself, slowly, and only then touch the first command.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://23f2005639.github.io/mind-the-shell/card.png">
+<meta property="og:image" content="https://23f2005639.github.io/mind-the-shell/card.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#10203c">
+<meta name="theme-color" content="#1a111e">
 <link rel="icon" href="icon.svg">
 <link rel="preload" href="fonts/Barlow.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Next.woff2" as="font" type="font/woff2" crossorigin>
@@ -20,40 +20,199 @@
 <body class="">
 <a class="skip" href="#main">Skip to the notes</a>
 <header class="top"><a class="name" href="./">Mind the Shell</a><nav aria-label="Lines"><a class="line-linux" href="linux.html" aria-current=page>Linux</a><a class="line-codes" href="codes.html">Codes</a><a class="line-files" href="files.html">Files</a><a class="line-web" href="web.html">Web</a><a class="line-detective" href="detective.html">Detective</a><a href="setup.html">Get the machine</a></nav></header>
-<main id="main"><div class="head line-linux"><h1>The Linux line</h1><p>A black window, a blinking line, and nobody telling you what to do. Ten stations from here you will move around in it without thinking, find anything, and join small programs into one that does exactly what you want.</p></div><div class="ride line-linux"><nav class="rail" aria-label="Stations"><ol><li><a href="#enter">Press Enter</a></li><li><a href="#tree">Where am I?</a></li><li><a href="#reading">Looking at things</a></li><li><a href="#making">Making, moving, losing</a></li><li><a href="#finding">find and grep</a></li><li><a href="#pipes">Joining programs</a></li><li><a href="#rights">Who may do what</a></li><li><a href="#links">Signposts and fakes</a></li><li><a href="#programs">What is running?</a></li><li><a href="#ssh">Another computer</a></li></ol></nav><div class="stops"><section class="stop" id="enter"><h2>Press Enter</h2><p>You type <code>ls photos</code> and press Enter. Names appear. It feels like one thing happened, but four did, and almost every beginner's error message comes from mixing them up.</p>
+<main id="main"><div class="head line-linux"><img class="art" src="art/linux.webp" srcset="art/linux-small.webp 960w, art/linux.webp 1920w" sizes="100vw" width="1920" height="820" alt="" fetchpriority="high"><h1>The Linux line</h1><p>You need to know nothing. Not what Linux is, not what a shell is, not why anybody would type at a black window when there is a mouse. We start with the computer itself, slowly, and only then touch the first command.</p></div><div class="ride line-linux"><nav class="rail" aria-label="Stations"><ol><li><a href="#computer">What is a computer, really?</a></li><li><a href="#system">Who is in charge?</a></li><li><a href="#linux">So what is Linux?</a></li><li><a href="#server">Machines, servers and boxes</a></li><li><a href="#terminal">The black window</a></li><li><a href="#enter">Your first words</a></li><li><a href="#tree">Where am I?</a></li><li><a href="#reading">Looking at things</a></li><li><a href="#making">Making, moving, losing</a></li><li><a href="#finding">find and grep</a></li><li><a href="#pipes">Joining programs</a></li><li><a href="#rights">Who may do what</a></li><li><a href="#links">Signposts and fakes</a></li><li><a href="#programs">What is running?</a></li><li><a href="#ssh">Another computer</a></li></ol></nav><div class="stops"><section class="stop" id="computer"><h2>What is a computer, really?</h2><p>Forget the screen and the keyboard for a moment. Inside, a computer is a helper who is <strong>incredibly fast and has no idea what anything means</strong>. It can do three things: remember, calculate, and carry something from one place to another. That's all. Every game, every film, every chat is made of those three, billions of times a second.</p>
+<p>Think of a cook in a kitchen:</p>
+<figure class="film"><video controls muted playsinline preload="none" poster="films/Kitchen.webp" width="1280" height="720" aria-label="The kitchen, a silent film"><source src="films/Kitchen.mp4" type="video/mp4"></video><figcaption><b>The kitchen</b><details><summary>Read it instead</summary><p>A computer works like a kitchen. The cupboard is the disk. Everything you keep is in there. What you use now is put on the worktop: that is the memory. The cook is the processor. It does one small step after another. It has no idea what it is cooking. It is just very, very fast. Power off: the worktop is wiped clean. The cupboard stays full.</p></details></figcaption></figure>
+
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>In the kitchen</th>
+<th>In the computer</th>
+<th>What to know</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the cupboard</td>
+<td>the <strong>disk</strong> (storage, 512 GB)</td>
+<td>big and slow. Things stay there when the power is off</td>
+</tr>
+<tr>
+<td>the worktop</td>
+<td>the <strong>memory</strong> (RAM, 16 GB)</td>
+<td>small and quick. Wiped clean when the power goes</td>
+</tr>
+<tr>
+<td>the cook</td>
+<td>the <strong>processor</strong> (CPU)</td>
+<td>does one small step after another, very fast</td>
+</tr>
+<tr>
+<td>the recipe</td>
+<td>a <strong>program</strong></td>
+<td>a list of steps, written by a person</td>
+</tr>
+</tbody>
+</table></div>
+<p>When you open an app, its recipe is carried from the cupboard to the worktop, and the cook starts reading. When your laptop is slow with forty tabs open, the worktop is full.</p>
+<p>And a <strong>file</strong>? Anything with a name in the cupboard. A photo, a song, an essay, and also every program.</p>
+<details class="ask"><summary>You typed for an hour, didn't save, and the power went out. Where was your text?</summary><p>On the worktop, in memory. <em>Save</em> means: carry it to the cupboard.</p></details></section><section class="stop" id="system"><h2>Who is in charge?</h2><p>Twenty programs run at once and all of them want the cook, the worktop and the cupboard. Somebody has to say who goes first, and to stop one program from eating another one's lunch.</p>
+<p>That somebody is the <strong>operating system</strong>. It's the first program that starts and the last one that stops, and it's the only one allowed to touch the hardware. Everybody else has to ask.</p>
+<figure class="film"><video controls muted playsinline preload="none" poster="films/Caretaker.webp" width="1280" height="720" aria-label="The caretaker, a silent film"><source src="films/Caretaker.mp4" type="video/mp4"></video><figcaption><b>The caretaker</b><details><summary>Read it instead</summary><p>Every program wants everything, all at the same time. So one program stands in between, and holds all the keys. The others have to ask. The camera says: please save this photo. And when one program falls over, the others don&#x27;t even notice. Windows, macOS, Android and Linux all do this job.</p></details></figcaption></figure>
+
+<p>You already know a few: <strong>Windows</strong> on most laptops, <strong>macOS</strong> on Macs, <strong>iOS</strong> on iPhones, <strong>Android</strong> on most other phones. And <strong>Linux</strong>, on nearly everything you don't see.</p>
+<details class="ask"><summary>Why can a game crash without taking the whole computer with it?</summary><p>The operating system keeps every program in its own room. If one falls over, the caretaker cleans up that room, and the others don't notice.</p></details></section><section class="stop" id="linux"><h2>So what is Linux?</h2><p>Linux is an operating system that belongs to everybody. You may use it, read how it works, change it and give it away, and you pay nothing.</p>
+<aside class="case"><h3><small>Real case</small> A student&#x27;s hobby</h3>
+
+<p>In 1991 Linus Torvalds was 21 and studying in Helsinki. He wanted a system like the big one at his university, but that kind cost far more than a student had. So he began writing his own. In August he told a newsgroup about it and called it <em>just a hobby</em>. Then he did the thing that changed everything: he put it on the internet, with all its source text, and let strangers improve it.</p>
+<figure class="film" data-photos="linus"><video controls muted playsinline preload="none" poster="films/Hobby.webp" width="1280" height="720" aria-label="Just a hobby, a silent film"><source src="films/Hobby.mp4" type="video/mp4"></video><figcaption><b>Just a hobby</b><details><summary>Read it instead</summary><p>Helsinki, 1991. A student writes a small system for himself. He puts it on the internet, with the whole recipe, for free. Strangers repair it, and send their changes back. Then more strangers. Today it is nearly everywhere. It began with somebody who wanted to know how it works.</p></details></figcaption></figure>
+
+<p>The hobby now runs the phones in most pockets, because Android is built on it. It runs all of the 500 fastest supercomputers on Earth. And in 2021 it flew: NASA's little helicopter Ingenuity, the first aircraft to fly under its own power on another planet, had Linux on board.</p>
+<figure class="photo" data-photos="mars"><div><img src="photos/mars.webp" alt="" loading="lazy" width="600" height="600"></div><figcaption>Ingenuity on Mars, on the 46th Martian day of its mission</figcaption></figure>
+
+</aside>
+
+<p><strong>Ubuntu</strong>, <strong>Fedora</strong>, <strong>Kali</strong>? All Linux. The core is the same, and each comes packed with different programs, like one engine in many cars. Such a package is called a <em>distribution</em>. Your practice machine is an Ubuntu.</p>
+<details class="ask"><summary>Your friend says "nobody uses Linux". What do you say?</summary><p>"You used it on the way here." An Android phone, most websites it opened, and the computers behind them.</p></details></section><section class="stop" id="server"><h2>Machines, servers and boxes</h2><p>In class you'll hear "log in to your machine", and wonder where it is. <strong>Machine</strong> is just another word for computer. Any computer.</p>
+<p>A <strong>server</strong> is a computer with one job: it waits until somebody asks, and answers. When you open a website, your phone asks a server. It isn't a special kind of magic. An old laptop can be one. The big ones stand in halls, thousands in a row, without a screen, a keyboard or a mouse.</p>
+<p>And now you know why people still type. <strong>How would you click on a computer that has no screen, in another country?</strong> You send it words, and it sends words back. Words are tiny, they work over the worst connection, and you can write them down and use them again tomorrow.</p>
+<p>One more trick: one strong computer can pretend to be many small ones. Each pretend computer has its own files and its own users, and believes it is alone.</p>
+<ul>
+<li>A <strong>virtual machine</strong> pretends to be a complete computer, with its own operating system.</li>
+<li>A <strong>container</strong> is lighter. It shares the core of the system and gets its own closed room. Your practice machine is one, a small Linux living inside your laptop.</li>
+</ul>
+<p>You can fill it with rubbish, delete everything and break it for good. Outside the box, your laptop doesn't notice.</p>
+<details class="ask"><summary>Where is your practice machine when you're at home?</summary><p>If you followed <a href="setup.html">the setup</a>, inside your own laptop. If your teacher gave you an address, inside a computer somewhere else. It looks and feels the same, and that's the point.</p></details></section><section class="stop" id="terminal"><h2>The black window</h2><p>With a mouse you <em>point</em> at what the programmer drew for you. With words you <em>say</em> what you want, also things nobody drew a button for.</p>
+<p>Suppose you have 3,000 photos and want only those from March, renamed, in a new folder. With the mouse: an afternoon. With words: one line.</p>
+<p>Two names get mixed up all the time, so let's settle them:</p>
+<ul>
+<li>The <strong>terminal</strong> is the window. It shows letters and passes on your keys. Like a telephone.</li>
+<li>The <strong>shell</strong> is the program that listens at the other end, understands your line, and gets things done. Like the person who picks up. Yours is called <strong>bash</strong>.</li>
+</ul>
+<p>What you see when it's your turn is the <strong>prompt</strong>:</p>
+<pre class="plain" tabindex="0"><code>student@practice:~$</code></pre>
+
+<div class="scroll" tabindex="0"><table>
+<tbody>
+<tr>
+<td><code>student</code></td>
+<td>who you are</td>
+</tr>
+<tr>
+<td><code>practice</code></td>
+<td>which machine you are on</td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td>where you stand. <code>~</code> means your home folder</td>
+</tr>
+<tr>
+<td><code>$</code></td>
+<td>your turn. Type something</td>
+</tr>
+</tbody>
+</table></div>
+<p>It isn't angry with you, it's waiting. If you type nonsense it says "command not found", and then it waits again. <strong>You can't break a computer by typing a wrong word.</strong></p>
+<details class="ask"><summary>Why is it called a shell?</summary><p>Because it's the outer layer: you touch the shell, and the core of the system, the <em>kernel</em>, sits inside. Like a nut.</p></details></section><section class="stop" id="enter"><h2>Your first words</h2><p>Open your machine, or use the little one further down this page. Type each line, press Enter, and read the answer before the next. Slowly is fine.</p>
+<div class="term"><div><span></span><button type="button" data-copy="whoami
+echo hello
+hostname
+pwd">Copy</button></div><pre tabindex="0"><code><span class="cmd">whoami</span>
+<span class="out">student</span>
+<span class="cmd">echo hello</span>
+<span class="out">hello</span>
+<span class="cmd">hostname</span>
+<span class="out">practice</span>
+<span class="cmd">pwd</span>
+<span class="out">/home/student</span></code></pre></div>
+
+<p>Four questions, four answers. Who am I? Say hello. Which machine is this? Which folder am I in (<em>print working directory</em>)?</p>
+<p>Now a longer sentence. Nearly every command is built like this one:</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>ls</code></th>
+<th><code>-l</code></th>
+<th><code>college</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>what</strong> to do</td>
+<td><strong>how</strong></td>
+<td><strong>on what</strong></td>
+</tr>
+<tr>
+<td>the command: list</td>
+<td>an option, with a dash: the long way</td>
+<td>an argument: this folder</td>
+</tr>
+</tbody>
+</table></div>
+<div class="term"><div><span></span><button type="button" data-copy="ls college
+ls -l college">Copy</button></div><pre tabindex="0"><code><span class="cmd">ls college</span>
+<span class="out">results.csv</span>
+<span class="out">timetable.txt</span>
+<span class="cmd">ls -l college</span>
+<span class="out">…</span></code></pre></div>
+
+<p>So what happens in the blink between Enter and the answer? Four stops:</p>
 <figure class="film"><video controls muted playsinline preload="none" poster="films/Enter.webp" width="1280" height="720" aria-label="What happens after Enter, a silent film"><source src="films/Enter.mp4" type="video/mp4"></video><figcaption><b>What happens after Enter</b><details><summary>Read it instead</summary><p>Four stops lie between your keyboard and your files. You type a line and press Enter. The shell cuts it at the space: a program, and what to work on. It looks for a file called ls, folder by folder. That list is PATH. The program starts. It may not touch the disk, so it asks the kernel. The kernel reads the disk and answers. The names come back to your screen, and the shell waits again.</p></details></figcaption></figure>
 
-<p>The <strong>terminal</strong> is only the window. The <strong>shell</strong> is the program inside it that reads your line; yours is called <code>bash</code>. The <strong>program</strong> (<code>ls</code>) is a small file on the disk that does one job. The <strong>kernel</strong> is Linux itself, the only one allowed to touch the hardware.</p>
-<p>The shell cuts your line at the spaces. That one rule explains a lot:</p>
+<p>The shell cuts your line at the spaces, and that explains most beginners' errors:</p>
 <ul>
-<li><code>cd..</code> fails, because it is one word and no program has that name. <code>cd ..</code> is two.</li>
-<li><code>cat my notes.txt</code> asks for two files. <code>cat 'my notes.txt'</code> asks for one.</li>
-<li><code>*</code>, <code>~</code>, <code>&gt;</code> and <code>|</code> are read by the shell, before the program starts. Quotes tell it: hands off.</li>
+<li><code>cd..</code> fails: one word, and nobody has that name. <code>cd ..</code> is two.</li>
+<li><code>Ls</code> fails: capitals count.</li>
+<li><code>cat my notes.txt</code> asks for two files, <em>my</em> and <em>notes.txt</em>. Put quotes around it: <code>cat 'my notes.txt'</code>.</li>
 </ul>
-<div class="term"><div><span></span><button type="button" data-copy="echo *.txt
-echo &#x27;*.txt&#x27;
-which ls
-type cd">Copy</button></div><pre tabindex="0"><code><span class="cmd">echo *.txt</span>
-<span class="out">welcome.txt</span>
-<span class="cmd">echo &#x27;*.txt&#x27;</span>
-<span class="out">*.txt</span>
-<span class="cmd">which ls</span>
-<span class="out">/usr/bin/ls</span>
-<span class="cmd">type cd</span>
-<span class="out">cd is a shell builtin</span></code></pre></div>
+<p>Three keys that make life better: <strong>Tab</strong> finishes a name for you, <strong>arrow up</strong> brings back your last line, and <code>Ctrl</code>+<code>C</code> stops whatever is running.</p>
+<p>Forgot how something works? <code>man ls</code> opens the manual, and <code>q</code> gets you out again. Everybody forgets. Nobody knows all this by heart.</p>
+<details class="ask"><summary>In <code>head -3 poem.txt</code>, which part is what?</summary><p><code>head</code> is the command: show the beginning. <code>-3</code> is the option: three lines. <code>poem.txt</code> is the argument: from this file.</p></details>
 
-<p>Words with a dash are <strong>options</strong>: they say <em>how</em>. <code>ls -l</code> is the long list. Short ones can share a dash, so <code>ls -l -t -r</code> is <code>ls -ltr</code>. Forgot one? <code>man ls</code> opens the manual (<code>q</code> leaves it), and <code>ls --help</code> prints a short version.</p>
-<details class="ask"><summary>Why does <code>Cat notes.txt</code> fail?</summary><p>Capitals count. The shell looks for a file called <code>Cat</code>, and there is none.</p></details>
-
-<div class="watch"><a href="https://www.youtube.com/watch?v=I4EWvMFj37g" data-yt="I4EWvMFj37g"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9l19 11-19 11z"/></svg><span><b>Bash in 100 Seconds</b><small>Fireship, 2:33, 2.1 million views</small></span></a><p>The fast tour</p></div>
-
-<div class="watch"><a href="https://www.youtube.com/watch?v=ZtqBQ68cfJc" data-yt="ZtqBQ68cfJc"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9l19 11-19 11z"/></svg><span><b>The 50 Most Popular Linux &amp; Terminal Commands - Full Course for Beginners</b><small>freeCodeCamp.org, 5:00:16, 2.9 million views</small></span></a><p>The long one, for a weekend. It has chapters, so jump to the command you need</p></div></section><section class="stop" id="tree"><h2>Where am I?</h2><p>There is no <code>C:</code> here. Linux has one tree of folders, and everything hangs from the top, which is called <code>/</code>. At any moment you stand in exactly one folder. Most "file not found" errors mean you're standing somewhere else than you think.</p>
+<div class="watch"><a href="https://www.youtube.com/watch?v=I4EWvMFj37g" data-yt="I4EWvMFj37g"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9l19 11-19 11z"/></svg><span><b>Bash in 100 Seconds</b><small>Fireship, 2:33, 2.1 million views</small></span></a><p>The fast tour, when you've done the slow one</p></div></section><section class="stop" id="tree"><h2>Where am I?</h2><p>On Windows you know <code>C:</code>. Linux has nothing like that. There is <strong>one tree of folders</strong>, upside down, and its top is called <code>/</code>. Every file on the machine hangs somewhere below it.</p>
+<p>You always <em>stand</em> in one of these folders. It's like a building: "open the door on the left" means something different on each floor. When Linux says "No such file", it usually exists. You're just on the wrong floor.</p>
 <figure class="film"><video controls muted playsinline preload="none" poster="films/Tree.webp" width="1280" height="720" aria-label="Walking the tree, a silent film"><source src="films/Tree.mp4" type="video/mp4"></video><figcaption><b>Walking the tree</b><details><summary>Read it instead</summary><p>Linux has one tree of folders. The top is called / You always stand in one of them. pwd says which. Two dots mean: one up. You can string them together. Up, up, then down into etc. Starts with / ? Then it counts from the top, wherever you stand. cd alone takes you home. Lost? pwd says where you are, ls says what is around you.</p></details></figcaption></figure>
 
-<p>An address that starts with <code>/</code> counts from the top and works from anywhere. An address without it starts where you stand. <code>..</code> is one up, <code>.</code> is right here, <code>~</code> is your home.</p>
-<p>Try it. This little shell runs in your browser, and nothing in it can break:</p>
+<p>Three commands are enough to walk anywhere:</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>It means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pwd</code></td>
+<td>where am I?</td>
+</tr>
+<tr>
+<td><code>ls</code></td>
+<td>what is here?</td>
+</tr>
+<tr>
+<td><code>cd photos</code></td>
+<td>go into photos</td>
+</tr>
+<tr>
+<td><code>cd ..</code></td>
+<td>go up one floor</td>
+</tr>
+<tr>
+<td><code>cd</code></td>
+<td>take me home</td>
+</tr>
+</tbody>
+</table></div>
+<p>Walk around in this tiny shell. It lives in your browser and nothing in it can break:</p>
 <div class="demo" data-demo="path"><noscript>This small tool needs JavaScript.</noscript></div>
 
+<p>There are two ways to say where something is, like in real life:</p>
+<ul>
+<li><strong>From the top:</strong> <code>/home/student/college/timetable.txt</code>. Starts with <code>/</code>. Works wherever you stand, like a full postal address.</li>
+<li><strong>From here:</strong> <code>college/timetable.txt</code>. No <code>/</code> in front. Like "second door on the left".</li>
+</ul>
 <div class="term"><div><span>~/session/01-moving/a</span><button type="button" data-copy="cd ~/session/01-moving/a
 ls
 cd campus/library/first-floor/computer-lab
@@ -69,52 +228,43 @@ pwd">Copy</button></div><pre tabindex="0"><code><span class="cmd">ls</span>
 <span class="cmd">pwd</span>
 <span class="out">/home/student/session/01-moving/a/campus/library</span></code></pre></div>
 
-<p>Press <strong>Tab</strong> after the first letters of a name and the shell finishes it. It saves typing, and it proves the name exists.</p>
-<details class="ask"><summary>You are in <code>/home/asha/photos</code>. What does <code>cat ../notes/todo.txt</code> read?</summary><p><code>/home/asha/notes/todo.txt</code>. One up from photos is <code>asha</code>, then down into <code>notes</code>.</p></details>
+<details class="ask"><summary>You are in <code>/home/asha/photos</code>. What does <code>cat ../notes/todo.txt</code> read?</summary><p><code>/home/asha/notes/todo.txt</code>. One up from photos is asha, then down into notes.</p></details>
 
 <p class="change line-web"><a href="web.html#path"><b>Change here for Out of the folder</b></a> The same two dots, typed into a website's address, can walk out of the folder it meant to show you</p>
 
-<div class="watch"><a href="https://www.youtube.com/watch?v=HbgzrKJvDRw" data-yt="HbgzrKJvDRw"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9l19 11-19 11z"/></svg><span><b>Linux File System/Structure Explained!</b><small>DorianDotSlash, 15:59, 5.1 million views</small></span></a><p>What every folder under / is for</p></div></section><section class="stop" id="reading"><h2>Looking at things</h2><p><code>ls</code> lists, <code>cat</code> prints. The rest is choosing the right one for the size of the thing.</p>
+<div class="watch"><a href="https://www.youtube.com/watch?v=HbgzrKJvDRw" data-yt="HbgzrKJvDRw"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9l19 11-19 11z"/></svg><span><b>Linux File System/Structure Explained!</b><small>DorianDotSlash, 15:59, 5.1 million views</small></span></a><p>What every folder under / is for</p></div></section><section class="stop" id="reading"><h2>Looking at things</h2><p>Standing somewhere is nice. Now let's see something. One command at a time.</p>
+<p><strong><code>ls</code> lists what is here.</strong> Give it options to see more:</p>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>
-<th>You want</th>
 <th>Type</th>
+<th>You see</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>sizes, owners, times</td>
 <td><code>ls -l</code></td>
+<td>the long list: size, owner, date</td>
 </tr>
 <tr>
-<td>hidden files too (their names start with a dot)</td>
 <td><code>ls -a</code></td>
+<td>hidden files too</td>
 </tr>
 <tr>
-<td>newest first, or oldest first</td>
-<td><code>ls -lt</code>, <code>ls -ltr</code></td>
-</tr>
-<tr>
-<td>a short file</td>
-<td><code>cat file</code></td>
-</tr>
-<tr>
-<td>the first or last lines</td>
-<td><code>head -3 file</code>, <code>tail -3 file</code></td>
-</tr>
-<tr>
-<td>to walk through a long one</td>
-<td><code>less file</code> (Space, <code>/word</code>, <code>q</code>)</td>
-</tr>
-<tr>
-<td>only the number of lines</td>
-<td><code>wc -l file</code></td>
+<td><code>ls -t</code></td>
+<td>newest first. <code>ls -tr</code>: oldest first</td>
 </tr>
 </tbody>
 </table></div>
-<p>"Hidden" is a big word for very little. A name that starts with a dot is left out of the list, and that's all. No lock.</p>
-<p>Now a trap. A file can hold characters you can't see. Windows ends each line with one more of them than Linux does. <code>cat -v</code> shows the invisible ones, and <code>^M</code> is that extra character:</p>
+<p>"Hidden" sounds secret, but it only means that the name starts with a dot, and <code>ls</code> leaves such names out to keep the list tidy. No lock at all.</p>
+<p><strong><code>cat</code> prints a file.</strong> All of it, at once. Good for short ones.</p>
+<div class="term"><div><span></span><button type="button" data-copy="cat college/timetable.txt | head -2">Copy</button></div><pre tabindex="0"><code><span class="cmd">cat college/timetable.txt | head -2</span>
+<span class="out">Monday     09:00  Maths</span>
+<span class="out">Monday     11:00  Programming</span></code></pre></div>
+
+<p><strong><code>head</code> and <code>tail</code> show only the start or the end.</strong> <code>head -3 file</code> is three lines from the top, <code>tail -3 file</code> three from the bottom.</p>
+<p><strong><code>less</code> lets you walk through a long file.</strong> Space goes on, <code>/word</code> searches, <code>q</code> leaves. <strong><code>wc -l</code> only counts the lines.</strong></p>
+<p>Now a small trap. A file can hold characters you can't see. Windows ends each line with one more of them than Linux does. <code>cat -v</code> makes the invisible visible, and <code>^M</code> is that extra one:</p>
 <div class="term"><div><span>~/session/03-reading/a</span><button type="button" data-copy="cd ~/session/03-reading/a
 cat recipe.txt | tail -1
 cat -v recipe.txt | tail -1">Copy</button></div><pre tabindex="0"><code><span class="cmd">cat recipe.txt | tail -1</span>
@@ -123,18 +273,52 @@ cat -v recipe.txt | tail -1">Copy</button></div><pre tabindex="0"><code><span cl
 <span class="out">The secret word is: cardamom^M</span></code></pre></div>
 
 <p>So if a password you copied out of a file is refused, look at it with <code>cat -v</code> before you doubt yourself.</p>
-<details class="ask"><summary>Three files were made one after another. How do you read them in the order they were written?</summary><p><code>cat $(ls -tr)</code>. The part in <code>$( )</code> runs first and leaves the names behind, oldest first. That trick has its own station: <a href="#pipes">Joining programs</a>.</p></details></section><section class="stop" id="making"><h2>Making, moving, losing</h2><div class="term"><div><span>~/session/05-making/b</span><button type="button" data-copy="cd ~/session/05-making/b
-mkdir -p party/food
-echo samosa &gt; party/food/list.txt
-echo chai &gt;&gt; party/food/list.txt
-cat party/food/list.txt
+<details class="ask"><summary>How do you find out how many lines a file has without looking at them?</summary><p><code>wc -l file</code>. <em>wc</em> stands for word count, <code>-l</code> for lines.</p></details></section><section class="stop" id="making"><h2>Making, moving, losing</h2><div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>It means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mkdir plans</code></td>
+<td>make a folder (<em>make directory</em>)</td>
+</tr>
+<tr>
+<td><code>cp a b</code></td>
+<td>copy a, call the copy b</td>
+</tr>
+<tr>
+<td><code>mv a b</code></td>
+<td>move a to b. Also how you rename</td>
+</tr>
+<tr>
+<td><code>rm a</code></td>
+<td>remove a. For ever</td>
+</tr>
+<tr>
+<td><code>echo hi &gt; a</code></td>
+<td>write hi into a. Whatever was in there is gone</td>
+</tr>
+<tr>
+<td><code>echo hi &gt;&gt; a</code></td>
+<td>add hi at the end of a</td>
+</tr>
+</tbody>
+</table></div>
+<div class="term"><div><span>~/session/05-making/b</span><button type="button" data-copy="cd ~/session/05-making/b
+mkdir party
+echo samosa &gt; party/list.txt
+echo chai &gt;&gt; party/list.txt
+cat party/list.txt
 cp -r party backup
 mv backup old-party
 ls
-rm -r old-party">Copy</button></div><pre tabindex="0"><code><span class="cmd">mkdir -p party/food</span>
-<span class="cmd">echo samosa &gt; party/food/list.txt</span>
-<span class="cmd">echo chai &gt;&gt; party/food/list.txt</span>
-<span class="cmd">cat party/food/list.txt</span>
+rm -r old-party">Copy</button></div><pre tabindex="0"><code><span class="cmd">mkdir party</span>
+<span class="cmd">echo samosa &gt; party/list.txt</span>
+<span class="cmd">echo chai &gt;&gt; party/list.txt</span>
+<span class="cmd">cat party/list.txt</span>
 <span class="out">samosa</span>
 <span class="out">chai</span>
 <span class="cmd">cp -r party backup</span>
@@ -145,16 +329,20 @@ rm -r old-party">Copy</button></div><pre tabindex="0"><code><span class="cmd">mk
 <span class="out">try.txt</span>
 <span class="cmd">rm -r old-party</span></code></pre></div>
 
-<p><code>mv</code> moves, and it also renames, because to Linux that is the same thing: the file gets a new address.</p>
-<p>Two signs look alike and are not:</p>
-<ul>
-<li><code>&gt;</code> empties the file first, then writes.</li>
-<li><code>&gt;&gt;</code> adds to the end.</li>
-</ul>
-<p>The shell empties the file <em>before</em> the program even starts. That's how <code>sort list.txt &gt; list.txt</code> leaves you with nothing.</p>
-<p class="mind">Mind the gap: there is no bin. <code>rm</code> doesn't ask, and there is no undo. With a star, look first: run <code>ls *.jpg</code>, read the list, then <code>rm *.jpg</code>.</p>
+<p><code>-r</code> means <em>with everything inside</em>, for folders.</p>
+<aside class="case"><h3><small>Real case</small> The day Toy Story 2 disappeared</h3>
 
-<details class="ask"><summary>What is in <code>a.txt</code> after <code>echo 1 &gt; a.txt</code>, <code>echo 2 &gt;&gt; a.txt</code>, <code>echo 3 &gt; a.txt</code>?</summary><p>Only <code>3</code>. The last <code>&gt;</code> emptied the file.</p></details></section><section class="stop" id="finding"><h2>find and grep</h2><p>People mix these two up for years. <strong><code>find</code> looks for the book. <code>grep</code> looks for the sentence.</strong> One searches names, the other searches inside.</p>
+<p>In 1998 Oren Jacob was sitting in Pixar's office, looking at a folder of the film they were making. Files vanished from it while he watched. Somebody had typed a delete command in the wrong place, and it was eating its way through the project. In minutes about 90 percent of the film was gone. Then they reached for the backups, and found out that those had been failing for about a month.</p>
+<figure class="film"><video controls muted playsinline preload="none" poster="films/Vanish.webp" width="1280" height="720" aria-label="Ninety percent gone, a silent film"><source src="films/Vanish.mp4" type="video/mp4"></video><figcaption><b>Ninety percent gone</b><details><summary>Read it instead</summary><p>Pixar, 1998. Years of work on one film, all in one folder. Somebody types a delete command, in the wrong place. The files begin to disappear. Within minutes, nine tenths of the film are gone. The backups? They had stopped working weeks ago. Nobody had checked. But one colleague had been working from home, with a copy. That copy saved the film. rm asks no questions. And a backup nobody has tested is only a hope.</p></details></figcaption></figure>
+
+<p>What saved it was a baby. Galyn Susman, who led the technical side, had been working from home after giving birth, and had a copy of the film on the computer there. They wrapped the machine in blankets and drove it back to the studio very slowly.</p>
+<figure class="photo" data-photos="pixar"><div><img src="photos/pixar.webp" alt="" loading="lazy" width="760" height="476"></div><figcaption>The studio's gate in Emeryville, California</figcaption></figure>
+
+</aside>
+
+<p class="mind">Mind the gap: Linux has no bin. <code>rm</code> doesn't ask, and nothing brings the file back. With a star, look first: <code>ls *.jpg</code>, read the list, then <code>rm *.jpg</code>. The star means "any letters".</p>
+
+<details class="ask"><summary>What is in <code>a.txt</code> after <code>echo 1 &gt; a.txt</code>, <code>echo 2 &gt;&gt; a.txt</code>, <code>echo 3 &gt; a.txt</code>?</summary><p>Only <code>3</code>. The last <code>&gt;</code> emptied the file first.</p></details></section><section class="stop" id="finding"><h2>find and grep</h2><p>Your machine has thousands of files. Two commands search for you, and people mix them up for years. <strong><code>find</code> looks for the book. <code>grep</code> looks for the sentence.</strong> One searches names, the other searches inside.</p>
 <div class="term"><div><span>~/session/07-find/a</span><button type="button" data-copy="cd ~/session/07-find/a
 find warehouse -iname &#x27;parcel*&#x27;
 find warehouse -type d -name &#x27;top*&#x27;">Copy</button></div><pre tabindex="0"><code><span class="cmd">find warehouse -iname &#x27;parcel*&#x27;</span>
@@ -204,7 +392,14 @@ grep -ci lol chat.log">Copy</button></div><pre tabindex="0"><code><span class="c
 <p>Inside the quotes, <code>[0-9]</code> is any digit, and <code>*</code> means "as many of the thing before me as there are". That's not the shell's star. Same key, different job.</p>
 <details class="ask"><summary>Find every file under <code>letters</code> that contains the word secret, names only.</summary><p><code>grep -rl secret letters</code>. <code>-r</code> goes into the folders, <code>-l</code> prints names instead of lines.</p></details>
 
-<div class="watch"><a href="https://www.youtube.com/watch?v=NTfOnGZUZDk" data-yt="NTfOnGZUZDk"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9l19 11-19 11z"/></svg><span><b>Where GREP Came From</b><small>Computerphile, 10:06, 1.3 million views</small></span></a><p>Brian Kernighan, who was there, tells how grep was born in one night</p></div>
+<aside class="case"><h3><small>Real case</small> Who wrote these old letters?</h3>
+
+<p>In the 1970s, at Bell Labs, a colleague wanted to find out who had written some of the <em>Federalist Papers</em>, famous political essays from 1787 that were signed with a false name. The idea: people give themselves away by the small words they use. But the texts were too big for the editors of that time. So Ken Thompson, who had built Unix with Dennis Ritchie, took the search out of his editor and made it a program of its own, overnight. That was <code>grep</code>. You use it for the same thing fifty years later: finding a word in far too much text.</p>
+<figure class="photo" data-photos="ken dennis"><div><img src="photos/ken.webp" alt="" loading="lazy" width="329" height="349"><img src="photos/dennis.webp" alt="" loading="lazy" width="558" height="717"></div><figcaption>Ken Thompson and Dennis Ritchie, who built Unix, the system Linux learned from</figcaption></figure>
+
+</aside>
+
+<div class="watch"><a href="https://www.youtube.com/watch?v=NTfOnGZUZDk" data-yt="NTfOnGZUZDk"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9l19 11-19 11z"/></svg><span><b>Where GREP Came From</b><small>Computerphile, 10:06, 1.3 million views</small></span></a><p>Brian Kernighan, who was there, tells the story himself</p></div>
 
 <div class="watch"><a href="https://www.youtube.com/watch?v=VGgTmxXp7xQ" data-yt="VGgTmxXp7xQ"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9l19 11-19 11z"/></svg><span><b>Linux/Mac Terminal Tutorial: The Grep Command - Search Files and Directories for Patterns of Text</b><small>Corey Schafer, 20:16, 381,000 views</small></span></a><p>A calm walk through every option</p></div></section><section class="stop" id="pipes"><h2>Joining programs</h2><p>This is the station people remember. Each Linux program does one small job. The sign <code>|</code> hands one program's output to the next, like workers passing a box along a line.</p>
 <figure class="film"><video controls muted playsinline preload="none" poster="films/Pipe.webp" width="1280" height="720" aria-label="Four programs in a row, a silent film"><source src="films/Pipe.mp4" type="video/mp4"></video><figcaption><b>Four programs in a row</b><details><summary>Read it instead</summary><p>What do people order most? Small programs in a row can tell. cut keeps one column. | hands its output to the next program. sort puts equal words next to each other. uniq melts equal neighbours into one, and -c counts them. Four small steps, one line. Chai wins.</p></details></figcaption></figure>
@@ -331,13 +526,16 @@ tr &#x27;\0&#x27; &#x27;\n&#x27; &lt; /proc/$(pgrep -f session-courier)/environ 
 <li>Your password doesn't appear while you type. No stars either: they would tell how long it is.</li>
 <li>Everything on the way is encrypted. <code>exit</code> brings you home.</li>
 </ul>
+<p><strong>You've reached the end of the line.</strong> You can walk around a machine you've never seen, read what's there, find one line in a million, join commands and look inside a running program. That's all the Linux you need for the other four lines.</p>
 <details class="ask"><summary>You typed <code>ls</code> and see somebody else's files. What happened?</summary><p>You are probably still logged in on the other machine. <code>hostname</code> tells you which computer you are on.</p></details>
 
 <p class="change line-codes"><a href="codes.html#hash"><b>Change here for Fingerprints</b></a> That fingerprint is a hash. Here is what it can and can't do</p>
 
 <div class="watch"><a href="https://www.youtube.com/watch?v=ORcvSkgdA58" data-yt="ORcvSkgdA58"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9l19 11-19 11z"/></svg><span><b>How Secure Shell Works (SSH)</b><small>Computerphile, 9:19, 924,000 views</small></span></a><p>What travels over the wire, on paper with a pen</p></div></section><p class="next line-codes"><a href="codes.html">Next: The Codes line</a></p></div></div></main>
-<footer class="foot"><section><h2>Sources for this page</h2><ul><li><a href="https://www.gnu.org/software/coreutils/manual/coreutils.html">GNU Coreutils manual: ls, cat, cut, sort, uniq, stat and friends</a></li><li><a href="https://www.gnu.org/software/bash/manual/bash.html">GNU Bash manual</a></li><li><a href="https://www.gnu.org/software/grep/manual/grep.html">GNU Grep manual</a></li><li><a href="https://man7.org/linux/man-pages/man7/signal.7.html">Linux manual pages: signal(7)</a></li><li><a href="https://man7.org/linux/man-pages/man5/proc.5.html">Linux manual pages: proc(5)</a></li><li><a href="https://www.openssh.com/manual.html">OpenSSH manual pages</a></li><li><a href="https://pdos.csail.mit.edu/6.828/2005/readings/ritchie79evolution.html">Dennis Ritchie: The Evolution of the Unix Time-sharing System</a></li></ul></section><section><h2>Videos on this page</h2><ul><li><a href="https://www.youtube.com/watch?v=I4EWvMFj37g">Bash in 100 Seconds</a>, Fireship</li><li><a href="https://www.youtube.com/watch?v=ZtqBQ68cfJc">The 50 Most Popular Linux &amp; Terminal Commands - Full Course for Beginners</a>, freeCodeCamp.org</li><li><a href="https://www.youtube.com/watch?v=HbgzrKJvDRw">Linux File System/Structure Explained!</a>, DorianDotSlash</li><li><a href="https://www.youtube.com/watch?v=NTfOnGZUZDk">Where GREP Came From</a>, Computerphile</li><li><a href="https://www.youtube.com/watch?v=VGgTmxXp7xQ">Linux/Mac Terminal Tutorial: The Grep Command - Search Files and Directories for Patterns of Text</a>, Corey Schafer</li><li><a href="https://www.youtube.com/watch?v=tc4ROCJYbm0">AT&amp;T Archives: The UNIX Operating System</a>, AT&amp;T Tech Channel</li><li><a href="https://www.youtube.com/watch?v=LnKoncbQBsM">Linux File Permissions in 5 Minutes | MUST Know!</a>, Travis Media</li><li><a href="https://www.youtube.com/watch?v=LfC6pv8VISk">KILL Linux processes!! (also manage them) // Linux for Hackers // EP 7</a>, NetworkChuck</li><li><a href="https://www.youtube.com/watch?v=ORcvSkgdA58">How Secure Shell Works (SSH)</a>, Computerphile</li></ul><p>They belong to their makers and play from YouTube. View counts are from December 2026.</p></section><section><h2>About these notes</h2><p>Words, drawings, films and exercises were made for this site. The files and the practice machine are on <a href="https://github.com/23f2005639/mind-the-shell">GitHub</a>.
+<footer class="foot"><section><h2>Sources for this page</h2><ul><li><a href="https://www.gnu.org/software/coreutils/manual/coreutils.html">GNU Coreutils manual: ls, cat, cut, sort, uniq, stat and friends</a></li><li><a href="https://www.gnu.org/software/bash/manual/bash.html">GNU Bash manual</a></li><li><a href="https://www.gnu.org/software/grep/manual/grep.html">GNU Grep manual</a></li><li><a href="https://man7.org/linux/man-pages/man7/signal.7.html">Linux manual pages: signal(7)</a></li><li><a href="https://man7.org/linux/man-pages/man5/proc.5.html">Linux manual pages: proc(5)</a></li><li><a href="https://www.openssh.com/manual.html">OpenSSH manual pages</a></li><li><a href="https://pdos.csail.mit.edu/6.828/2005/readings/ritchie79evolution.html">Dennis Ritchie: The Evolution of the Unix Time-sharing System</a></li><li><a href="https://www.jpl.nasa.gov/news/meet-the-open-source-software-powering-nasas-ingenuity-mars-helicopter/">NASA: the open-source software of the Ingenuity helicopter</a></li><li><a href="https://www.cs.cmu.edu/~awb/linux.history.html">Linus Torvalds’ first message, August 1991</a></li><li><a href="https://www.top500.org/statistics/details/osfam/1/">TOP500: operating systems of the fastest computers</a></li><li><a href="https://thenextweb.com/news/how-pixars-toy-story-2-was-deleted-twice-once-by-technology-and-again-for-its-own-good">The Next Web: how Toy Story 2 was deleted</a></li></ul></section><section><h2>Videos on this page</h2><ul><li><a href="https://www.youtube.com/watch?v=I4EWvMFj37g">Bash in 100 Seconds</a>, Fireship</li><li><a href="https://www.youtube.com/watch?v=HbgzrKJvDRw">Linux File System/Structure Explained!</a>, DorianDotSlash</li><li><a href="https://www.youtube.com/watch?v=NTfOnGZUZDk">Where GREP Came From</a>, Computerphile</li><li><a href="https://www.youtube.com/watch?v=VGgTmxXp7xQ">Linux/Mac Terminal Tutorial: The Grep Command - Search Files and Directories for Patterns of Text</a>, Corey Schafer</li><li><a href="https://www.youtube.com/watch?v=tc4ROCJYbm0">AT&amp;T Archives: The UNIX Operating System</a>, AT&amp;T Tech Channel</li><li><a href="https://www.youtube.com/watch?v=LnKoncbQBsM">Linux File Permissions in 5 Minutes | MUST Know!</a>, Travis Media</li><li><a href="https://www.youtube.com/watch?v=LfC6pv8VISk">KILL Linux processes!! (also manage them) // Linux for Hackers // EP 7</a>, NetworkChuck</li><li><a href="https://www.youtube.com/watch?v=ORcvSkgdA58">How Secure Shell Works (SSH)</a>, Computerphile</li></ul><p>They belong to their makers and play from YouTube. View counts are from December 2026.</p></section><section><h2>Photos on this page</h2><ul><li><a href="https://commons.wikimedia.org/wiki/File:LinuxCon_Europe_Linus_Torvalds_03_(cropped).jpg">LinuxCon Europe Linus Torvalds 03 (cropped)</a>, Krd (photo)Von Sprat (crop/extraction), <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Mars_helicopter_on_sol_46.png">Mars helicopter on sol 46</a>, NASA, Public domain</li><li><a href="https://commons.wikimedia.org/wiki/File:Pixaranimationstudios.jpg">Pixaranimationstudios</a>, Coolcaesar, <a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Ken_Thompson,_2019.jpg">Ken Thompson, 2019</a>, A.C.Diller, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Dennis_Ritchie_2011.jpg">Dennis Ritchie 2011</a>, Denise Panyik-Dale, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li></ul><p>Some are shown inside the films. From Wikimedia Commons, cropped, otherwise unchanged. Films that show these photos may be shared under CC BY-SA 4.0.</p></section><section class="edu"><h2>For learning only</h2><p>The real cases are told to show how these things work and why they matter, from public reports named above. They praise nobody and accuse nobody of more than courts and
+the people themselves have said. Try the techniques only on machines that are yours, or where the owner said yes.</p></section>
+<section><h2>About these notes</h2><p>Words, drawings, films, exercises, the Null King and his city were made for this site. The files and the practice machine are on <a href="https://github.com/23f2005639/mind-the-shell">GitHub</a>.
 The typefaces are Barlow and Atkinson Hyperlegible, both free under the <a href="fonts/OFL-Atkinson.txt">Open Font License</a>. All people in the exercises are made up.</p>
-<p>Only try these things on machines that are yours, or where the owner said yes.</p></section></footer>
+</section></footer>
 </body>
 </html>

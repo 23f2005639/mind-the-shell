@@ -1,47 +1,171 @@
 title: The Linux line
-lede: A black window, a blinking line, and nobody telling you what to do. Ten stations from here you will move around in it without thinking, find anything, and join small programs into one that does exactly what you want.
+lede: You need to know nothing. Not what Linux is, not what a shell is, not why anybody would type at a black window when there is a mouse. We start with the computer itself, slowly, and only then touch the first command.
 
-# enter | Press Enter
-You type `ls photos` and press Enter. Names appear. It feels like one thing happened, but four did, and almost every beginner's error message comes from mixing them up.
+# computer | What is a computer, really?
+Forget the screen and the keyboard for a moment. Inside, a computer is a helper who is **incredibly fast and has no idea what anything means**. It can do three things: remember, calculate, and carry something from one place to another. That's all. Every game, every film, every chat is made of those three, billions of times a second.
+
+Think of a cook in a kitchen:
+
+{{film Kitchen}}
+
+| In the kitchen | In the computer | What to know |
+|---|---|---|
+| the cupboard | the **disk** (storage, 512 GB) | big and slow. Things stay there when the power is off |
+| the worktop | the **memory** (RAM, 16 GB) | small and quick. Wiped clean when the power goes |
+| the cook | the **processor** (CPU) | does one small step after another, very fast |
+| the recipe | a **program** | a list of steps, written by a person |
+
+When you open an app, its recipe is carried from the cupboard to the worktop, and the cook starts reading. When your laptop is slow with forty tabs open, the worktop is full.
+
+And a **file**? Anything with a name in the cupboard. A photo, a song, an essay, and also every program.
+
+{{ask You typed for an hour, didn't save, and the power went out. Where was your text? | On the worktop, in memory. *Save* means: carry it to the cupboard.}}
+
+# system | Who is in charge?
+Twenty programs run at once and all of them want the cook, the worktop and the cupboard. Somebody has to say who goes first, and to stop one program from eating another one's lunch.
+
+That somebody is the **operating system**. It's the first program that starts and the last one that stops, and it's the only one allowed to touch the hardware. Everybody else has to ask.
+
+{{film Caretaker}}
+
+You already know a few: **Windows** on most laptops, **macOS** on Macs, **iOS** on iPhones, **Android** on most other phones. And **Linux**, on nearly everything you don't see.
+
+{{ask Why can a game crash without taking the whole computer with it? | The operating system keeps every program in its own room. If one falls over, the caretaker cleans up that room, and the others don't notice.}}
+
+# linux | So what is Linux?
+Linux is an operating system that belongs to everybody. You may use it, read how it works, change it and give it away, and you pay nothing.
+
+{{case linus | A student's hobby}}
+In 1991 Linus Torvalds was 21 and studying in Helsinki. He wanted a system like the big one at his university, but that kind cost far more than a student had. So he began writing his own. In August he told a newsgroup about it and called it *just a hobby*. Then he did the thing that changed everything: he put it on the internet, with all its source text, and let strangers improve it.
+
+{{film Hobby}}
+
+The hobby now runs the phones in most pockets, because Android is built on it. It runs all of the 500 fastest supercomputers on Earth. And in 2021 it flew: NASA's little helicopter Ingenuity, the first aircraft to fly under its own power on another planet, had Linux on board.
+
+{{photo mars | Ingenuity on Mars, on the 46th Martian day of its mission}}
+{{end}}
+
+**Ubuntu**, **Fedora**, **Kali**? All Linux. The core is the same, and each comes packed with different programs, like one engine in many cars. Such a package is called a *distribution*. Your practice machine is an Ubuntu.
+
+{{ask Your friend says "nobody uses Linux". What do you say? | "You used it on the way here." An Android phone, most websites it opened, and the computers behind them.}}
+
+# server | Machines, servers and boxes
+In class you'll hear "log in to your machine", and wonder where it is. **Machine** is just another word for computer. Any computer.
+
+A **server** is a computer with one job: it waits until somebody asks, and answers. When you open a website, your phone asks a server. It isn't a special kind of magic. An old laptop can be one. The big ones stand in halls, thousands in a row, without a screen, a keyboard or a mouse.
+
+And now you know why people still type. **How would you click on a computer that has no screen, in another country?** You send it words, and it sends words back. Words are tiny, they work over the worst connection, and you can write them down and use them again tomorrow.
+
+One more trick: one strong computer can pretend to be many small ones. Each pretend computer has its own files and its own users, and believes it is alone.
+
+- A **virtual machine** pretends to be a complete computer, with its own operating system.
+- A **container** is lighter. It shares the core of the system and gets its own closed room. Your practice machine is one, a small Linux living inside your laptop.
+
+You can fill it with rubbish, delete everything and break it for good. Outside the box, your laptop doesn't notice.
+
+{{ask Where is your practice machine when you're at home? | If you followed [the setup](setup.html), inside your own laptop. If your teacher gave you an address, inside a computer somewhere else. It looks and feels the same, and that's the point.}}
+
+# terminal | The black window
+With a mouse you *point* at what the programmer drew for you. With words you *say* what you want, also things nobody drew a button for.
+
+Suppose you have 3,000 photos and want only those from March, renamed, in a new folder. With the mouse: an afternoon. With words: one line.
+
+Two names get mixed up all the time, so let's settle them:
+
+- The **terminal** is the window. It shows letters and passes on your keys. Like a telephone.
+- The **shell** is the program that listens at the other end, understands your line, and gets things done. Like the person who picks up. Yours is called **bash**.
+
+What you see when it's your turn is the **prompt**:
+
+```text
+student@practice:~$
+```
+
+| | |
+|---|---|
+| `student` | who you are |
+| `practice` | which machine you are on |
+| `~` | where you stand. `~` means your home folder |
+| `$` | your turn. Type something |
+
+It isn't angry with you, it's waiting. If you type nonsense it says "command not found", and then it waits again. **You can't break a computer by typing a wrong word.**
+
+{{ask Why is it called a shell? | Because it's the outer layer: you touch the shell, and the core of the system, the *kernel*, sits inside. Like a nut.}}
+
+# enter | Your first words
+Open your machine, or use the little one further down this page. Type each line, press Enter, and read the answer before the next. Slowly is fine.
+
+```run .
+$ whoami
+student
+$ echo hello
+hello
+$ hostname
+practice
+$ pwd
+/home/student
+```
+
+Four questions, four answers. Who am I? Say hello. Which machine is this? Which folder am I in (*print working directory*)?
+
+Now a longer sentence. Nearly every command is built like this one:
+
+| `ls` | `-l` | `college` |
+|---|---|---|
+| **what** to do | **how** | **on what** |
+| the command: list | an option, with a dash: the long way | an argument: this folder |
+
+```run .
+$ ls college
+results.csv
+timetable.txt
+$ ls -l college
+…
+```
+
+So what happens in the blink between Enter and the answer? Four stops:
 
 {{film Enter}}
 
-The **terminal** is only the window. The **shell** is the program inside it that reads your line; yours is called `bash`. The **program** (`ls`) is a small file on the disk that does one job. The **kernel** is Linux itself, the only one allowed to touch the hardware.
+The shell cuts your line at the spaces, and that explains most beginners' errors:
 
-The shell cuts your line at the spaces. That one rule explains a lot:
+- `cd..` fails: one word, and nobody has that name. `cd ..` is two.
+- `Ls` fails: capitals count.
+- `cat my notes.txt` asks for two files, *my* and *notes.txt*. Put quotes around it: `cat 'my notes.txt'`.
 
-- `cd..` fails, because it is one word and no program has that name. `cd ..` is two.
-- `cat my notes.txt` asks for two files. `cat 'my notes.txt'` asks for one.
-- `*`, `~`, `>` and `|` are read by the shell, before the program starts. Quotes tell it: hands off.
+Three keys that make life better: **Tab** finishes a name for you, **arrow up** brings back your last line, and `Ctrl`+`C` stops whatever is running.
 
-```run .
-$ echo *.txt
-welcome.txt
-$ echo '*.txt'
-*.txt
-$ which ls
-/usr/bin/ls
-$ type cd
-cd is a shell builtin
-```
+Forgot how something works? `man ls` opens the manual, and `q` gets you out again. Everybody forgets. Nobody knows all this by heart.
 
-Words with a dash are **options**: they say *how*. `ls -l` is the long list. Short ones can share a dash, so `ls -l -t -r` is `ls -ltr`. Forgot one? `man ls` opens the manual (`q` leaves it), and `ls --help` prints a short version.
+{{ask In `head -3 poem.txt`, which part is what? | `head` is the command: show the beginning. `-3` is the option: three lines. `poem.txt` is the argument: from this file.}}
 
-{{ask Why does `Cat notes.txt` fail? | Capitals count. The shell looks for a file called `Cat`, and there is none.}}
-
-{{yt I4EWvMFj37g | The fast tour}}
-{{yt ZtqBQ68cfJc | The long one, for a weekend. It has chapters, so jump to the command you need}}
+{{yt I4EWvMFj37g | The fast tour, when you've done the slow one}}
 
 # tree | Where am I?
-There is no `C:` here. Linux has one tree of folders, and everything hangs from the top, which is called `/`. At any moment you stand in exactly one folder. Most "file not found" errors mean you're standing somewhere else than you think.
+On Windows you know `C:`. Linux has nothing like that. There is **one tree of folders**, upside down, and its top is called `/`. Every file on the machine hangs somewhere below it.
+
+You always *stand* in one of these folders. It's like a building: "open the door on the left" means something different on each floor. When Linux says "No such file", it usually exists. You're just on the wrong floor.
 
 {{film Tree}}
 
-An address that starts with `/` counts from the top and works from anywhere. An address without it starts where you stand. `..` is one up, `.` is right here, `~` is your home.
+Three commands are enough to walk anywhere:
 
-Try it. This little shell runs in your browser, and nothing in it can break:
+| Type | It means |
+|---|---|
+| `pwd` | where am I? |
+| `ls` | what is here? |
+| `cd photos` | go into photos |
+| `cd ..` | go up one floor |
+| `cd` | take me home |
+
+Walk around in this tiny shell. It lives in your browser and nothing in it can break:
 
 {{demo path}}
+
+There are two ways to say where something is, like in real life:
+
+- **From the top:** `/home/student/college/timetable.txt`. Starts with `/`. Works wherever you stand, like a full postal address.
+- **From here:** `college/timetable.txt`. No `/` in front. Like "second door on the left".
 
 ```run 01-moving/a
 $ ls
@@ -55,30 +179,38 @@ $ pwd
 /home/student/session/01-moving/a/campus/library
 ```
 
-Press **Tab** after the first letters of a name and the shell finishes it. It saves typing, and it proves the name exists.
-
-{{ask You are in `/home/asha/photos`. What does `cat ../notes/todo.txt` read? | `/home/asha/notes/todo.txt`. One up from photos is `asha`, then down into `notes`.}}
+{{ask You are in `/home/asha/photos`. What does `cat ../notes/todo.txt` read? | `/home/asha/notes/todo.txt`. One up from photos is asha, then down into notes.}}
 
 {{change web path | The same two dots, typed into a website's address, can walk out of the folder it meant to show you}}
 
 {{yt HbgzrKJvDRw | What every folder under / is for}}
 
 # reading | Looking at things
-`ls` lists, `cat` prints. The rest is choosing the right one for the size of the thing.
+Standing somewhere is nice. Now let's see something. One command at a time.
 
-| You want | Type |
+**`ls` lists what is here.** Give it options to see more:
+
+| Type | You see |
 |---|---|
-| sizes, owners, times | `ls -l` |
-| hidden files too (their names start with a dot) | `ls -a` |
-| newest first, or oldest first | `ls -lt`, `ls -ltr` |
-| a short file | `cat file` |
-| the first or last lines | `head -3 file`, `tail -3 file` |
-| to walk through a long one | `less file` (Space, `/word`, `q`) |
-| only the number of lines | `wc -l file` |
+| `ls -l` | the long list: size, owner, date |
+| `ls -a` | hidden files too |
+| `ls -t` | newest first. `ls -tr`: oldest first |
 
-"Hidden" is a big word for very little. A name that starts with a dot is left out of the list, and that's all. No lock.
+"Hidden" sounds secret, but it only means that the name starts with a dot, and `ls` leaves such names out to keep the list tidy. No lock at all.
 
-Now a trap. A file can hold characters you can't see. Windows ends each line with one more of them than Linux does. `cat -v` shows the invisible ones, and `^M` is that extra character:
+**`cat` prints a file.** All of it, at once. Good for short ones.
+
+```run .
+$ cat college/timetable.txt | head -2
+Monday     09:00  Maths
+Monday     11:00  Programming
+```
+
+**`head` and `tail` show only the start or the end.** `head -3 file` is three lines from the top, `tail -3 file` three from the bottom.
+
+**`less` lets you walk through a long file.** Space goes on, `/word` searches, `q` leaves. **`wc -l` only counts the lines.**
+
+Now a small trap. A file can hold characters you can't see. Windows ends each line with one more of them than Linux does. `cat -v` makes the invisible visible, and `^M` is that extra one:
 
 ```run 03-reading/a
 $ cat recipe.txt | tail -1
@@ -89,14 +221,23 @@ The secret word is: cardamom^M
 
 So if a password you copied out of a file is refused, look at it with `cat -v` before you doubt yourself.
 
-{{ask Three files were made one after another. How do you read them in the order they were written? | `cat $(ls -tr)`. The part in `$( )` runs first and leaves the names behind, oldest first. That trick has its own station: [Joining programs](#pipes).}}
+{{ask How do you find out how many lines a file has without looking at them? | `wc -l file`. *wc* stands for word count, `-l` for lines.}}
 
 # making | Making, moving, losing
+| Type | It means |
+|---|---|
+| `mkdir plans` | make a folder (*make directory*) |
+| `cp a b` | copy a, call the copy b |
+| `mv a b` | move a to b. Also how you rename |
+| `rm a` | remove a. For ever |
+| `echo hi > a` | write hi into a. Whatever was in there is gone |
+| `echo hi >> a` | add hi at the end of a |
+
 ```run 05-making/b
-$ mkdir -p party/food
-$ echo samosa > party/food/list.txt
-$ echo chai >> party/food/list.txt
-$ cat party/food/list.txt
+$ mkdir party
+$ echo samosa > party/list.txt
+$ echo chai >> party/list.txt
+$ cat party/list.txt
 samosa
 chai
 $ cp -r party backup
@@ -108,21 +249,24 @@ try.txt
 $ rm -r old-party
 ```
 
-`mv` moves, and it also renames, because to Linux that is the same thing: the file gets a new address.
+`-r` means *with everything inside*, for folders.
 
-Two signs look alike and are not:
+{{case pixar | The day Toy Story 2 disappeared}}
+In 1998 Oren Jacob was sitting in Pixar's office, looking at a folder of the film they were making. Files vanished from it while he watched. Somebody had typed a delete command in the wrong place, and it was eating its way through the project. In minutes about 90 percent of the film was gone. Then they reached for the backups, and found out that those had been failing for about a month.
 
-- `>` empties the file first, then writes.
-- `>>` adds to the end.
+{{film Vanish}}
 
-The shell empties the file *before* the program even starts. That's how `sort list.txt > list.txt` leaves you with nothing.
+What saved it was a baby. Galyn Susman, who led the technical side, had been working from home after giving birth, and had a copy of the film on the computer there. They wrapped the machine in blankets and drove it back to the studio very slowly.
 
-<p class="mind">Mind the gap: there is no bin. <code>rm</code> doesn't ask, and there is no undo. With a star, look first: run <code>ls *.jpg</code>, read the list, then <code>rm *.jpg</code>.</p>
+{{photo pixar | The studio's gate in Emeryville, California}}
+{{end}}
 
-{{ask What is in `a.txt` after `echo 1 > a.txt`, `echo 2 >> a.txt`, `echo 3 > a.txt`? | Only `3`. The last `>` emptied the file.}}
+<p class="mind">Mind the gap: Linux has no bin. <code>rm</code> doesn't ask, and nothing brings the file back. With a star, look first: <code>ls *.jpg</code>, read the list, then <code>rm *.jpg</code>. The star means "any letters".</p>
+
+{{ask What is in `a.txt` after `echo 1 > a.txt`, `echo 2 >> a.txt`, `echo 3 > a.txt`? | Only `3`. The last `>` emptied the file first.}}
 
 # finding | find and grep
-People mix these two up for years. **`find` looks for the book. `grep` looks for the sentence.** One searches names, the other searches inside.
+Your machine has thousands of files. Two commands search for you, and people mix them up for years. **`find` looks for the book. `grep` looks for the sentence.** One searches names, the other searches inside.
 
 ```run 07-find/a
 $ find warehouse -iname 'parcel*'
@@ -155,7 +299,13 @@ Inside the quotes, `[0-9]` is any digit, and `*` means "as many of the thing bef
 
 {{ask Find every file under `letters` that contains the word secret, names only. | `grep -rl secret letters`. `-r` goes into the folders, `-l` prints names instead of lines.}}
 
-{{yt NTfOnGZUZDk | Brian Kernighan, who was there, tells how grep was born in one night}}
+{{case ken | Who wrote these old letters?}}
+In the 1970s, at Bell Labs, a colleague wanted to find out who had written some of the *Federalist Papers*, famous political essays from 1787 that were signed with a false name. The idea: people give themselves away by the small words they use. But the texts were too big for the editors of that time. So Ken Thompson, who had built Unix with Dennis Ritchie, took the search out of his editor and made it a program of its own, overnight. That was `grep`. You use it for the same thing fifty years later: finding a word in far too much text.
+
+{{photo ken dennis | Ken Thompson and Dennis Ritchie, who built Unix, the system Linux learned from}}
+{{end}}
+
+{{yt NTfOnGZUZDk | Brian Kernighan, who was there, tells the story himself}}
 {{yt VGgTmxXp7xQ | A calm walk through every option}}
 
 # pipes | Joining programs
@@ -304,6 +454,8 @@ ssh student@localhost -p 2222        password: student
 - The first time, it shows a fingerprint and asks if you trust this computer. Type `yes`. If another machine ever answers at that address, `ssh` warns you loudly.
 - Your password doesn't appear while you type. No stars either: they would tell how long it is.
 - Everything on the way is encrypted. `exit` brings you home.
+
+**You've reached the end of the line.** You can walk around a machine you've never seen, read what's there, find one line in a million, join commands and look inside a running program. That's all the Linux you need for the other four lines.
 
 {{ask You typed `ls` and see somebody else's files. What happened? | You are probably still logged in on the other machine. `hostname` tells you which computer you are on.}}
 

@@ -33,10 +33,18 @@ $$(".film").forEach(f => {
   b.onclick = v.onclick = go;
   r.oninput = () => { if (v.duration) v.currentTime = r.value / 1000 * v.duration; };
   v.ontimeupdate = () => { r.value = v.currentTime / v.duration * 1000 || 0; };
-  v.onplay = () => { b.textContent = "Pause"; $$("video").forEach(o => o !== v && o.pause()); };
+  v.onplay = () => { b.textContent = "Pause"; $$(".film video").forEach(o => o !== v && o.pause()); };
   v.onpause = () => { b.textContent = v.ended ? "Play it again" : "Go on"; };
   v.onerror = v.querySelector("source").onerror = () => { b.textContent = "The film did not load"; };
 });
+
+// the king's sign turns only while you look at it, and never for people who asked for less motion or save data
+const king = document.querySelector(".hero video");
+if (king && !matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData) {
+  king.style.opacity = 0;
+  king.oncanplay = () => { king.style.opacity = 1; };
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) { king.src ||= king.dataset.src; king.play().catch(() => {}); } else king.pause(); }).observe(king);
+}
 
 // the rail shows where you are
 const stops = $$(".stop"), rail = Object.fromEntries($$(".rail a").map(a => [a.hash.slice(1), a.parentElement]));
@@ -166,5 +174,12 @@ const tools = {
 };
 $$("[data-demo]").forEach(b => tools[b.dataset.demo](b));
 
-// the tools and film buttons made the page longer, so walk to the asked-for station again
-if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+// the tools, the film buttons and then the fonts move things, so aim at the asked-for station again, unless the reader has moved
+if (location.hash) {
+  let moved = false;
+  for (const e of ["wheel", "touchmove", "keydown", "pointerdown"]) addEventListener(e, () => { moved = true; }, { once: true, passive: true });
+  const aim = () => moved || document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  aim();
+  document.fonts.ready.then(aim);
+  addEventListener("load", aim);
+}

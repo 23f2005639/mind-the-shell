@@ -1,5 +1,25 @@
 title: The Detective line
-lede: No code, no breaking in. Only things everybody can see, and the patience to look twice. The trade calls it OSINT, open-source intelligence. Journalists use it, rescue teams use it, and so can you.
+lede: No code, no breaking in. Only things everybody can see, and the patience to look twice. This is how a tax officer found a man the whole FBI was looking for: with a search engine, on a weekend.
+
+# osint | What does a detective do online?
+In old films the detective finds a cigarette end and knows everything. Today people drop such things all day long: posts, photos, reviews, a like at three in the morning. One is worth nothing. The work is putting them next to each other.
+
+It has a long name, **open-source intelligence**, OSINT for short. *Open source* means: anybody could have looked. Journalists use it to check whether a video is real. Rescue teams use it to find people after an earthquake. Police use it, and companies too.
+
+{{case ulbricht | Found with a search engine}}
+From 2011 there was a hidden market on the internet, called Silk Road, where people bought drugs. It could only be reached through software that hides where you are. Its boss called himself Dread Pirate Roberts. The FBI, the drug police and Homeland Security hunted him for two years.
+
+Gary Alford worked for the tax office. He had one simple thought: when somebody opens a shop, he has to tell people about it. So who wrote about Silk Road *first*? He asked Google, and limited the search to the time before anybody knew the name.
+
+{{film Search}}
+
+He found a post from January 2011 by somebody called *altoid*, who recommended the new shop. It had been deleted, but another user had quoted it. And altoid had written elsewhere too. Months later he was looking for a programmer, and asked people to write to a Gmail address. The address was his full name.
+
+Ross Ulbricht was arrested in October 2013 in a public library, with his laptop open. He was sentenced to life in prison in 2015 and pardoned in January 2025. **The internet remembers what you wrote before you became careful.**
+
+{{end}}
+
+{{ask Why did Alford search for the *oldest* mention and not the newest? | At the beginning only one person knew about the shop. The first to talk about something is often the one who made it.}}
 
 # search | Asking precisely
 First the rule, because this one works on people. **Never collect things about a private person.** One detail is harmless. Ten together can show a stranger where somebody lives. Practise on places, on history, on yourself.
@@ -36,6 +56,17 @@ Put these two numbers into any map. The first is how far north of the equator, t
 
 Most chat apps and social networks throw the notes away. Sent "as a file", they usually stay. Before you post a photo of your room: `exiftool -all= photo.jpg`, or switch off location in the camera.
 
+{{case mcafee | The photo that said where}}
+In 2012 John McAfee, who had become rich with the antivirus program that bears his name, was on the run. His neighbour in Belize had been murdered, the police wanted to question him, and he had disappeared. Nobody knew which country he was in.
+
+Two reporters from the magazine *Vice* were allowed to travel with him. On 3 December they proudly put a photo of him online, taken with an iPhone. The headline boasted that they were with him. The photo told everybody where.
+
+{{film Pool}}
+
+Within hours a reader had looked at the EXIF notes. They held the exact place: beside a swimming pool in Guatemala. McAfee first claimed he had faked the numbers. The next day he admitted that he was there. On 5 December he was in custody.
+
+{{end}}
+
 **Who took it first?** Search with the picture itself (Google Lens, Bing, TinEye) and compare the copies. Every time somebody cuts an edge off, that edge is gone for good. So a copy that still has the full edge can't come from one that lost it.
 
 {{ask The EXIF says 2025, but there is a poster for a 2023 concert on the wall. Which one do you believe? | Neither alone. A camera's clock can be wrong or set by hand, and posters hang around for years. You need a third thing that fits only one of the two.}}
@@ -58,6 +89,16 @@ And then the nicest trick of all, because nobody can fake it: the order in which
 
 A photo from a window is a list from left to right. Stand at each possible house on the map, look the same way, and write down your own list. Usually only one fits.
 
+{{case higgins | A truck, a billboard and a missile}}
+On 17 July 2014 a passenger plane, flight MH17, was shot down over eastern Ukraine. All 298 people on board died. Everybody blamed somebody else.
+
+Eliot Higgins had no training for this. He had lost his job in an office in England and begun to look at war videos on his sofa. With a group of volunteers, called Bellingcat, he collected what people along the roads had posted that day: short videos and photos of a missile launcher on a truck. In one video a billboard could be seen. Russia's ministry of defence said it stood in one town. The volunteers found the same billboard, the same poles and the same trees in another, and a man who lived there went and photographed them.
+
+Place by place they drew the launcher's route on a map. Official investigators later came to the same result.
+
+{{photo higgins | Eliot Higgins}}
+{{end}}
+
 {{ask Two towers in a photo look equally tall. On the map one is twice as high. What does that tell you? | The taller one is about twice as far away. Together with the direction, that nearly gives you the photographer's spot.}}
 
 {{yt RoqWbpZUOSo | A professional finds real places from single photos}}
@@ -76,6 +117,16 @@ The recipe: turn everything into **UTC** first, then into the place you need. In
 $ TZ=America/New_York date -d 'TZ="Asia/Kolkata" 2025-01-15 23:30' +%H:%M
 13:00
 ```
+
+{{case satoshi | The man who never wrote at breakfast}}
+Nobody knows who invented Bitcoin. He, she or they used the name Satoshi Nakamoto, wrote more than 500 posts in a forum, and fell silent in 2011.
+
+Stefan Thomas, a programmer from Switzerland, had an idea: he put the *time* of each post in a chart. Between 5 and 11 in the morning, London winter time, there was almost nothing. That looks like sleep. For somebody in Japan it would be the afternoon, a strange time to sleep every day for years. On the east coast of America it is midnight to six.
+
+Proof? No. Maybe Satoshi worked nights. But it's a real clue, and it came from nothing but clocks.
+
+{{photo satoshi | A statue for somebody nobody has seen, in Budapest. Its face is a mirror}}
+{{end}}
 
 Two traps. Some websites show times in *your* clock, others in *theirs*, and it's often written at the very bottom of the page. And many countries change their clocks in summer, on different days. India and Japan don't.
 

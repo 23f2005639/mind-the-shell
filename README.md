@@ -1,7 +1,7 @@
 # Mind the Shell
 
-Notes for people who have never opened a terminal: Linux, codes, files, websites and detective work, with 17 short films, small
-tools that run in the browser, and a practice machine of your own.
+Notes for people who have never opened a terminal: Linux, codes, files, websites and detective work, told from zero, with
+true stories, 31 short films, small tools that run in the browser, and a practice machine of your own.
 
 **Read the notes: https://23f2005639.github.io/mind-the-shell/**
 
@@ -34,7 +34,7 @@ that are yours, or where the owner said yes.
 |---|---|
 | `machine/`, `web/`, `Dockerfile` | the practice machine, its exercises and the Night Canteen |
 | `docs/` | the finished website, served by GitHub Pages |
-| `src/` | the notes (`pages/`), the films (`films/`) and the builder |
+| `src/` | the notes (`pages/`), the films (`films/`), the Null King's city (`art/`, made in Blender), the case photos with their credits (`photos/`) and the builder |
 
 To change a page, edit `src/pages/*.md`, then:
 
@@ -44,5 +44,6 @@ uv run --with markdown src/build.py              # builds docs/, and stops at a 
 docker exec mind-the-shell python3 /srv/canteen/app.py --test
 ```
 
-The words, drawings, films and exercises are original. The linked videos belong to their makers and play from YouTube. Sources are at the
-foot of each page. The typefaces Barlow and Atkinson Hyperlegible are under the Open Font License.
+The words, drawings, films, exercises and the Null King are original. The photos of the real cases come from Wikimedia Commons; author and
+licence are in `src/photos/photos.json` and at the foot of each page, and films that show them may be shared under CC BY-SA 4.0. The linked
+videos belong to their makers and play from YouTube. Sources are at the foot of each page. For learning only. The typefaces Barlow and Atkinson Hyperlegible are under the Open Font License.

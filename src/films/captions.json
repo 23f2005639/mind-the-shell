@@ -16,6 +16,29 @@
   "In English, e is the busiest letter. Here it is h.",
   "From e to h is three steps. The key is out."
  ],
+ "Cards": [
+  "A company handles card payments for shops all over America.",
+  "One box on its website trusts whatever is typed into it.",
+  "That was the first door. Behind it they left programs of their own.",
+  "Those copied every card that passed by.",
+  "130 million of them.",
+  "It started with a quote too many."
+ ],
+ "Caretaker": [
+  "Every program wants everything, all at the same time.",
+  "So one program stands in between, and holds all the keys.",
+  "The others have to ask. The camera says: please save this photo.",
+  "And when one program falls over, the others don't even notice.",
+  "Windows, macOS, Android and Linux all do this job."
+ ],
+ "Cents": [
+  "1986. Two programs add up the same bills. They should agree.",
+  "They don't. 75 cents are missing.",
+  "Most people would shrug. He looks, and finds nine seconds.",
+  "Somebody is inside. So he lets a printer write down every key.",
+  "Time by time, he compares his notes with the phone companies'.",
+  "At the end of the line sits a spy. All because of 75 cents."
+ ],
  "Climb": [
   "This website opens recipes. You choose the name in the address.",
   "But two dots mean one folder up, also for a website.",
@@ -29,6 +52,16 @@
   "Now ask again: when the side door opened, where was the bicycle?",
   "14:19 there is 14:24 here. The bicycle was out."
  ],
+ "Courier": [
+  "Half the world is listening for him. There is nothing to hear.",
+  "He types his emails on a computer that is connected to nothing.",
+  "Then he saves them on a USB stick.",
+  "A courier carries it to an internet caf\u00e9, far away.",
+  "He pastes the text into an email, and sends it from there.",
+  "The answers come home the same way. For years, nobody notices.",
+  "But the courier is a person. And a person can be followed.",
+  "In 2011 he led them to the house."
+ ],
  "Deleted": [
   "A file is two things: a name in a folder, and the data on the disk.",
   "A program opens the file. Now it holds the data too.",
@@ -36,6 +69,15 @@
   "Every folder says it is gone. But somebody still holds the data.",
   "Linux shows what a program holds, and you can read it from there.",
   "When the last holder lets go, the data goes too."
+ ],
+ "Drafts": [
+  "Normally, an email travels. And on its way it can be caught.",
+  "So these two shared one account, and never pressed Send.",
+  "One writes a draft, and leaves it there.",
+  "The other logs in to the same account, and reads it.",
+  "Nothing was ever sent. So there was nothing to catch.",
+  "But a draft has to lie somewhere.",
+  "Once the FBI knew the account, it could read everything."
  ],
  "Enter": [
   "Four stops lie between your keyboard and your files.",
@@ -46,6 +88,15 @@
   "The kernel reads the disk and answers.",
   "The names come back to your screen, and the shell waits again."
  ],
+ "Floppy": [
+  "A murderer asks the police: can you trace a floppy disk?",
+  "They answer with an advertisement in the paper: it will be OK.",
+  "So he sends one. On it is a single, harmless text.",
+  "But a deleted file doesn't disappear. Its remains are still there.",
+  "And with it the notes that the program had written along.",
+  "One web search later the police have a name.",
+  "Thirty-one years of hiding, ended by two lines he never saw."
+ ],
  "Hash": [
   "A hash turns any text into a fingerprint of fixed length.",
   "Change one letter, and everything changes.",
@@ -54,6 +105,29 @@
   "Two are the same. So those two have the same password.",
   "The cure is salt: a few random letters for each person, mixed in first.",
   "Same password, different fingerprints. The list tells nothing now."
+ ],
+ "Hero": [
+  "2005. One profile page, with a hidden script in it.",
+  "Around it: everybody else on MySpace.",
+  "Somebody looks at his page. Now the script is on theirs, too.",
+  "Their friends look. And the friends of their friends.",
+  "Before a day is over: one million friends.",
+  "MySpace had to switch itself off to stop it."
+ ],
+ "Hobby": [
+  "Helsinki, 1991. A student writes a small system for himself.",
+  "He puts it on the internet, with the whole recipe, for free.",
+  "Strangers repair it, and send their changes back. Then more strangers.",
+  "Today it is nearly everywhere.",
+  "It began with somebody who wanted to know how it works."
+ ],
+ "Kitchen": [
+  "A computer works like a kitchen.",
+  "The cupboard is the disk. Everything you keep is in there.",
+  "What you use now is put on the worktop: that is the memory.",
+  "The cook is the processor. It does one small step after another.",
+  "It has no idea what it is cooking. It is just very, very fast.",
+  "Power off: the worktop is wiped clean. The cupboard stays full."
  ],
  "Magic": [
   "Three files. The names say: a text, a PDF, a song.",
@@ -78,6 +152,24 @@
   "uniq melts equal neighbours into one, and -c counts them.",
   "Four small steps, one line. Chai wins."
  ],
+ "Pool": [
+  "December 2012. He is on the run, and nobody knows where.",
+  "Two reporters post a photo with him. They don't say where they are.",
+  "But the phone had written notes into the picture.",
+  "Two numbers. One says how far north, the other how far west.",
+  "They cross in Guatemala, beside a swimming pool.",
+  "Two days later he was in custody.",
+  "Before you post a picture, ask what else is in it."
+ ],
+ "Queen": [
+  "1586. A queen in prison writes in code, and hides it in beer barrels.",
+  "But the beer man works for her enemy.",
+  "Every letter is opened. He counts the signs, and reads them.",
+  "Then it is sealed again, and sent on. Nobody suspects anything.",
+  "Once he adds a few lines of his own, in her code: who are the men?",
+  "This is that note. It still exists.",
+  "She trusted her code, so she wrote everything down. It cost her life."
+ ],
  "Quote": [
   "A website asks its database a question, with your word glued into it.",
   "chai: one dish fits.",
@@ -96,6 +188,15 @@
   "So this file is 640. Why 4, 2, 1? No two mixes give the same sum.",
   "Switch more on, and the number follows: 755, the usual one for programs."
  ],
+ "Search": [
+  "A hidden market. Three agencies look for its boss, for two years.",
+  "Thousands of pages write about it. All of them later.",
+  "A tax officer asks something else: who wrote about it first?",
+  "Somebody called altoid, days before anyone else.",
+  "The same name turns up again, looking for a programmer.",
+  "With an email address. And the address is his real name.",
+  "No hacking. Only the right question, and patience."
+ ],
  "Tree": [
   "Linux has one tree of folders. The top is called /",
   "You always stand in one of them. pwd says which.",
@@ -113,6 +214,16 @@
   "Your browser draws it.",
   "Remember this: what is on your side, you can read and change."
  ],
+ "Vanish": [
+  "Pixar, 1998. Years of work on one film, all in one folder.",
+  "Somebody types a delete command, in the wrong place.",
+  "The files begin to disappear.",
+  "Within minutes, nine tenths of the film are gone.",
+  "The backups? They had stopped working weeks ago. Nobody had checked.",
+  "But one colleague had been working from home, with a copy.",
+  "That copy saved the film.",
+  "rm asks no questions. And a backup nobody has tested is only a hope."
+ ],
  "Wall": [
   "A website keeps what visitors write, and shows it to everybody.",
   "Somebody leaves a note that isn't words. It is code.",
@@ -120,6 +231,15 @@
   "Each browser gets the note as part of the page, and obeys it.",
   "It runs as them: with their login, on a website they trust.",
   "The cure: write < as &lt; before printing. Then it is only letters."
+ ],
+ "Web": [
+  "CERN, 1989. Thousands of papers on hundreds of computers.",
+  "Nobody can find anything, and people leave with what they know.",
+  "His idea: give every document an address.",
+  "And let documents point to each other.",
+  "His boss writes on the paper: vague but exciting.",
+  "This was the first web server. If it was off, the web was off.",
+  "In 1993 it was given to everybody, for free."
  ],
  "Window": [
   "A photo from a window shows three things, from left to right.",

@@ -1,5 +1,25 @@
 title: The Files line
-lede: A file knows more than it shows. What it really is, what was glued to its end, what changed since yesterday, and at what time, by whose clock.
+lede: A file knows more than it shows: what it really is, who made it, what was glued to its end. Files have saved films, exposed spies, and caught a murderer after thirty-one years.
+
+# what | What is a file?
+A file is a row of numbers with a name on it. That's the whole secret. A photo is numbers that say which colour each dot has. A song is numbers that say where the speaker should be. A text is numbers that stand for letters.
+
+So why does a double click open a picture as a picture? Because your computer looks at the *ending* of the name, `.jpg`, and trusts it. And it writes a few notes along with the file, which you never asked for: who made it, when, and with which program. These notes are called **metadata**, data about the data.
+
+Most people don't know they're there. One man really should have.
+
+{{case floppy | Thirty-one years, and then a floppy disk}}
+From 1974 to 1991 a man murdered ten people around Wichita, Kansas. He wrote letters to the police and the newspapers, and he was never caught. In 2004 he began to write again.
+
+He asked the police in a letter: if he sent a floppy disk, could it be traced to him? *Be honest.* They answered with a small advertisement in the newspaper that it would be all right. In February 2005 the disk arrived.
+
+{{film Floppy}}
+
+There was one harmless text on it. But the disk still held the remains of a deleted Word document, and in its metadata stood the words *Christ Lutheran Church* and *Dennis*. A quick web search: the president of that church's council was called Dennis Rader. A DNA test settled it, and he was arrested nine days after the disk had come. He's in prison for life.
+
+{{end}}
+
+{{ask You delete a sentence, save, and send the file. Is the sentence gone? | Don't bet on it. Some programs keep old versions and comments inside the file, and a deleted file stays on a disk until something is written over it.}}
 
 # magic | Names lie, bytes don't
 The ending of a file name is a sticker. Rename `cat.png` to `essay.pdf` and nothing inside changes. The truth is in the first few bytes, and people really call them **magic bytes**.
@@ -54,6 +74,12 @@ This line was glued on after the end of the picture.
 
 {{ask A tiny drawing of three colours is 40 MB big. What do you think, and what do you type? | Something else is in there. `strings file | tail`, and `binwalk file` if you have it: it searches for other files' magic bytes in the middle.}}
 
+{{case none | Holiday pictures from Moscow}}
+In June 2010 the FBI arrested ten people in American suburbs. They had jobs, houses and children, and they were Russian spies. For some of them, the court papers describe how they reported home: with a special program they hid texts inside ordinary pictures and put those on public websites. Whoever looked saw a picture. Moscow downloaded it and took the text out again.
+
+The idea is called **steganography**, hidden writing. It's the second of the [three ways to keep a secret](codes.html#secret). The FBI got in because of the oldest mistake there is: during a search they found a password written on a piece of paper.
+{{end}}
+
 {{yt TWEXCYQKyDc | A cleverer way to hide: inside the colours themselves}}
 
 # diff | Spot the difference
@@ -77,6 +103,17 @@ For files that aren't text, or for a thousand of them, compare fingerprints: `sh
 Machines write diaries, called **logs**. Every line has a time, and every time comes from that machine's own clock. Clocks are wrong more often than people think.
 
 {{film Clocks}}
+
+{{case stoll | A spy for 75 cents}}
+In August 1986 Clifford Stoll, an astronomer, started a new job looking after the computers of a laboratory in Berkeley. One of his first tasks was a boring one. Two programs counted how long people used the computers, and their results differed by 75 cents. Find out why.
+
+He could have shrugged. Instead he found nine seconds of computer time that nobody had paid for, and behind them a stranger who had no business being there. Stoll put printers on the incoming lines and let them write down every key the visitor pressed. He kept a diary with exact times and compared it with the records of the phone companies, night after night.
+
+{{film Cents}}
+
+It led across the Atlantic to Hanover in Germany, to a man called Markus Hess, who was selling what he found in American military computers to the Soviet secret service, the KGB. **The smallest thing that doesn't add up is where you start.**
+
+{{end}}
 
 The recipe:
 

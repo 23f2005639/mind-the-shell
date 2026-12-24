@@ -1,5 +1,39 @@
 title: The Codes line
-lede: Some codes hide a message, some only spell it differently, and one kind can't be undone by anybody. Knowing which is which is half of breaking them.
+lede: People have had secrets for as long as they have had neighbours. This line starts with how messages were hidden before anyone thought of a code, and ends with the one code nobody can break.
+
+# secret | Three ways to keep a secret
+You want to tell a friend something, and somebody is listening. What can you do?
+
+1. **Carry it yourself.** Nobody can listen to a wire you don't use.
+2. **Hide it.** The listener doesn't know there is a message.
+3. **Lock it.** Everybody may see it, but only your friend can read it. That's a **code**, and the rest of this line.
+
+All three have been used by real people, with a lot at stake. Two of them lost.
+
+{{case osama | The most wanted man in the world had no internet}}
+For years the United States listened to every phone and every network it could, searching for Osama bin Laden, who had ordered the attacks of 11 September 2001. They heard nothing, because there was nothing to hear. His house in Abbottabad, Pakistan, had no phone line and no internet.
+
+And still he sent emails. He typed them on a computer that was connected to nothing, and saved them on a USB stick. A courier he trusted carried the stick to an internet café far away, pasted the text into an email, and sent it. The answers came home on the same stick.
+
+{{film Courier}}
+
+It worked for years, and it had one weak point: the courier was a person. American agents found out who he was, followed him, and he led them to the house. When soldiers raided it in May 2011 they carried away about 100 USB sticks.
+
+You may have heard that he hid messages inside pictures. That was reported in 2001, but nobody has ever proved it. Hiding in pictures is real, though. You'll meet it at [Words between the noise](files.html#strings).
+
+{{photo compound usb | The house, marked by the CIA on a picture from above, and an ordinary USB stick}}
+{{end}}
+
+{{case petraeus | The email that was never sent}}
+In 2012 David Petraeus was director of the CIA, and had a secret relationship with his biographer, Paula Broadwell. They shared one email account. One wrote a message and didn't send it, but left it in the *drafts*. The other opened the same account and read it there. No email ever travelled, so there was nothing to catch on the way. An official said the trick was known to terrorists and teenagers alike.
+
+{{film Drafts}}
+
+It failed for a simple reason. Some nasty emails to another woman were traced to Broadwell, and with that the FBI found the shared account. The drafts had been lying on the provider's computer the whole time. He resigned in November 2012. **Not sending something doesn't mean it isn't stored.**
+
+{{end}}
+
+{{ask Carry, hide or lock: which one is a sealed envelope? | None of them, quite. Whoever opens it can read it. It only shows that somebody did. Remember that when you meet Base64.}}
 
 # letters | Letters are numbers
 A computer can't store an A. It stores the number 65, and everybody agreed that 65 means A. The list of who is which number is called **ASCII**. One such number, from 0 to 255, is a **byte**.
@@ -79,6 +113,18 @@ the parcel is under the third bench
 
 {{ask Mirror codes swap a with z, b with y, and so on. Which `tr` undoes that? | `tr 'a-z' 'zyxwvutsrqponmlkjihgfedcba'`. The same command does both directions, like ROT13.}}
 
+{{case mary | A queen who trusted her code}}
+In 1586 Mary, Queen of Scots, had been a prisoner in England for eighteen years. A young nobleman, Anthony Babington, planned to free her and to kill Queen Elizabeth. They wrote to each other in code, and the letters went in and out of her house hidden in beer barrels.
+
+They felt safe, so they wrote everything down. But the man who had set up the barrels worked for Elizabeth's spymaster, Francis Walsingham. Each letter was opened and copied by Thomas Phelippes, who counted the signs, just as in the film above, and then sealed again and sent on.
+
+{{film Queen}}
+
+When Mary agreed to the plan, Phelippes added a few lines of his own at the end, in her code, asking for the names of the men who would do it. That forged note still exists, and you can see it here. Mary was beheaded in February 1587. **A weak code is worse than none, because it makes you careless.**
+
+{{photo postscript | The forged postscript of 1586: the coded lines above, the key to the code below}}
+{{end}}
+
 {{yt sMOZf4GN3oc | Caesar, and why counting letters beats him}}
 
 # vigenere | A word as the key
@@ -114,7 +160,13 @@ $ python3 xor.py first.bin second.bin
 
 The second line used no key at all. Two messages locked with one key, mixed with each other, and the key disappears. Guess a piece of one message and the matching piece of the other falls out.
 
-It really happened. During the Second World War, some Soviet key pages were printed twice. American codebreakers noticed, and in a project called Venona they worked on those messages until 1980.
+{{case gardner | 35,000 pages printed twice}}
+Soviet spies used exactly this kind of code, with key pages that were used once and burned. Then Germany marched on Moscow, everything had to go fast, and the factory printed about 35,000 key pages *twice*.
+
+Nobody was supposed to notice. But from 1943 a small American team, begun by a young schoolteacher named Gene Grabeel, compared thousands of messages and found pairs that had been locked with the same key. Meredith Gardner, who learned languages the way others collect stamps, read the first ones in 1946. The project was called Venona and ran until 1980.
+
+{{photo gardner | Meredith Gardner, far left, with other codebreakers}}
+{{end}}
 
 {{ask A file was XORed with one single byte. How do you break it? | Try all 256. Only one of them gives readable text. A short key is just a small Caesar wheel.}}
 
@@ -141,6 +193,8 @@ $ grep 4781ac9273d3335229ca90e8e00a1c71 stolen-list.txt
 asha 4781ac9273d3335229ca90e8e00a1c71
 kabir 4781ac9273d3335229ca90e8e00a1c71
 ```
+
+It isn't only a classroom example. In June 2012 about 6.5 million password hashes from LinkedIn turned up on the internet. They had no salt, and most were guessed quickly.
 
 One guess, two people. **Salt**, a few random letters per person, stops that: now each guess has to be made again for everybody. And because MD5 and SHA-256 are built to be fast, real websites use slow ones made for passwords, such as Argon2id. For you, the lesson is shorter: a long password you use in only one place.
 

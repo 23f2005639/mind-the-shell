@@ -2,3 +2,4 @@ __pycache__/
 .venv/
 *.storyboard.png
 node_modules/
+src/art/out/
