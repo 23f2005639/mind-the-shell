@@ -159,14 +159,14 @@ def shell(name, title, about, main, cls=""):
 </head>
 <body class="{cls}">
 <a class="skip" href="#main">Skip to the notes</a>
-<header class="top"><a class="name" href="./">Doomverse<small>GDSC IIPS</small></a><nav aria-label="Lines">{nav}<a href="terminal.html"{" aria-current=page" if name == "terminal" else ""}>Terminal</a><a href="setup.html"{" aria-current=page" if name == "setup" else ""}>Get the machine</a></nav></header>
+<header class="top"><a class="name" href="./">Doomverse<small>GDG IIPS</small></a><nav aria-label="Lines">{nav}<a href="terminal.html"{" aria-current=page" if name == "terminal" else ""}>Terminal</a><a href="setup.html"{" aria-current=page" if name == "setup" else ""}>Get the machine</a></nav></header>
 <main id="main">{main}</main>
 <footer class="foot">{refs}<section class="edu"><h2>For learning only</h2><p>The real cases are told to show how these things work and why they matter, from public reports named above. They praise nobody and accuse nobody of more than courts and
 the people themselves have said. Try the techniques only on machines that are yours, or where the owner said yes.</p></section>
 <section><h2>About these notes</h2><p>Words, films and exercises were made for this site. The pictures of Doom on the front page and in its opening film come from posters of Avengers: Doomsday, © Marvel Studios, some of them possibly fan edits. The cloaked figure in the castle rooms was modelled in Blender.
 The empty castle rooms were painted by an image generator. Planet maps: <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>, CC BY 4.0, based on NASA data. Opening sound: Holst, Mars, United States Air Force Band, and thunder by stephan, both public domain. The voice in the films is a computer's: <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a>, free under the Apache licence. The small terminal understands bash thanks to <a href="https://github.com/vercel-labs/just-bash">just-bash</a> by Vercel and other <a href="shell/LICENSES.txt">free programs</a>. The files and the practice machine are on <a href="{REPO}">GitHub</a>.
 The typefaces are Cinzel, Google Sans and Atkinson Hyperlegible Mono, all free under the <a href="fonts/OFL-Cinzel.txt">Open Font License</a>. All people in the exercises are made up.</p>
-<p>Doctor Doom belongs to Marvel. The glass in the header is from a film still too. The GDSC mark belongs to Google. Made by the students of GDSC IIPS as free study notes, not affiliated with or endorsed by Marvel, Disney or Google.</p>
+<p>Doctor Doom belongs to Marvel. The glass in the header is from a film still too. The GDG mark belongs to Google. Made by the students of GDG IIPS as free study notes, not affiliated with or endorsed by Marvel, Disney or Google.</p>
 </section></footer>
 </body>
 </html>
