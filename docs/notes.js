@@ -1,8 +1,17 @@
-// Mind the Shell: copy buttons, videos that load only when asked for, the station you are at, and the small tools.
+// Mind the Shell: the way into the terminal (shell/terminal.js), copy buttons, videos that load only when asked for, the station you are at, and the small tools.
 "use strict";
 const $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const abc = "abcdefghijklmnopqrstuvwxyz";
+
+// the terminal is big, so it is fetched when somebody wants it
+const terminal = (what, inside) => import("./shell/terminal.js").then(t => t.start(what, inside));
+const shell = document.getElementById("shell");
+if (shell) terminal({ exercise: location.hash.slice(1) }, shell);
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-try],[data-station]"); if (!b) return;
+  terminal(b.dataset.station ? { station: b.dataset.station } : { folder: b.dataset.try, lines: b.parentElement.querySelector("[data-copy]").dataset.copy.split("\n").slice(b.dataset.try ? 1 : 0) });
+});
 
 document.addEventListener("click", async e => {
   const copy = e.target.closest("[data-copy]"), yt = e.target.closest("[data-yt]");
@@ -114,41 +123,6 @@ if (stops.length) {
 }
 
 const tools = {
-  path(box) {
-    const tree = { "/": ["etc", "home", "usr"], "/etc": ["hostname"], "/usr": ["bin"], "/usr/bin": ["cat", "ls"], "/home": ["asha"], "/home/asha": ["notes", "photos", "welcome.txt"], "/home/asha/notes": ["todo.txt"], "/home/asha/photos": ["beach.jpg", "cat.jpg"] };
-    const files = { "/etc/hostname": "tiny-shell", "/home/asha/welcome.txt": "Look into notes.", "/home/asha/notes/todo.txt": "1. learn cd  2. eat  3. learn cd again" };
-    const home = "/home/asha"; let at = home, back = home;
-    box.innerHTML = `<output class="screen" aria-live="polite"></output><label><span>Type here: ls, cd photos, cd .., pwd, cat welcome.txt</span><input type="text" autocomplete="off" autocapitalize="none" spellcheck="false"></label>`;
-    const out = box.querySelector("output"), inp = box.querySelector("input");
-    const show = p => p.replace(home, "~");
-    const walk = p => {
-      const full = p[0] === "~" ? home + p.slice(1) : p[0] === "/" ? p : at + "/" + p, r = [];
-      for (const x of full.split("/")) if (x === "..") r.pop(); else if (x && x !== ".") r.push(x);
-      return "/" + r.join("/");
-    };
-    const isFile = p => { const i = p.lastIndexOf("/"); return !tree[p] && (tree[p.slice(0, i) || "/"] || []).includes(p.slice(i + 1)); };
-    const run = line => {
-      const [cmd, ...a] = line.trim().split(/\s+/), t = a.find(x => x[0] !== "-");
-      const p = t === undefined ? at : walk(t);
-      if (cmd === "pwd") return at;
-      if (cmd === "ls") return tree[p] ? tree[p].join("  ") : isFile(p) ? t : `ls: cannot access '${t}': No such file or directory`;
-      if (cmd === "cd") {
-        const to = t === undefined && a[0] !== "-" ? home : a[0] === "-" ? back : p;
-        if (tree[to]) { back = at; at = to; return ""; }
-        return `bash: cd: ${t}: ${isFile(to) ? "Not a directory" : "No such file or directory"}`;
-      }
-      if (cmd === "cat") return t === undefined ? "cat waits for a file name. Try: cat welcome.txt" : files[p] || (tree[p] ? `cat: ${t}: Is a directory` : isFile(p) ? "(a lot of unreadable signs: this is not a text)" : `cat: ${t}: No such file or directory`);
-      if (cmd === "clear") { out.innerHTML = ""; return ""; }
-      if (/^cd\.\.?/.test(cmd)) return `bash: ${cmd}: command not found   (one space is missing: cd ..)`;
-      return cmd ? `bash: ${cmd}: command not found   (this one is tiny: it knows ls, cd, pwd and cat)` : "";
-    };
-    const say = (cls, s) => { if (s) out.insertAdjacentHTML("beforeend", `<span class="${cls}">${esc(s)}</span>\n`); };
-    say("d", "You are asha, at home. ~ is short for /home/asha.");
-    inp.onkeydown = e => {
-      if (e.key !== "Enter") return;
-      say("y", `${show(at)}$ ${inp.value}`); say("", run(inp.value)); inp.value = ""; out.scrollTop = out.scrollHeight;
-    };
-  },
   rights(box) {
     const who = ["Owner", "Group", "Everybody"], on = [1, 1, 0, 1, 0, 0, 1, 0, 0];
     box.innerHTML = `<div class="row">${who.map((w, g) => `<fieldset><legend>${w}</legend>${[..."rwx"].map((c, i) => `<button type="button" class="key" data-i="${g * 3 + i}" aria-label="${w}: ${["read", "write", "run"][i]}">${c}<small>${[4, 2, 1][i]}</small></button>`).join("")}</fieldset>`).join("")}</div><output aria-live="polite"></output>`;

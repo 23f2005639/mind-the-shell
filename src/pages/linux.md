@@ -93,7 +93,7 @@ It isn't angry with you, it's waiting. If you type nonsense it says "command not
 {{ask Why is it called a shell? | Because it's the outer layer: you touch the shell, and the core of the system, the *kernel*, sits inside. Like a nut.}}
 
 # enter | Your first words
-Open your machine, or use the little one further down this page. Type each line, press Enter, and read the answer before the next. Slowly is fine.
+Open the terminal: press **Try it** in the box below. It's a small Linux inside this page, there is nothing to install and nothing you can break. (Your own [practice machine](setup.html) does the same, and more.) Type each line, press Enter, and read the answer before the next. Slowly is fine.
 
 ```run .
 $ whoami
@@ -157,10 +157,6 @@ Three commands are enough to walk anywhere:
 | `cd photos` | go into photos |
 | `cd ..` | go up one floor |
 | `cd` | take me home |
-
-Walk around in this tiny shell. It lives in your browser and nothing in it can break:
-
-{{demo path}}
 
 There are two ways to say where something is, like in real life:
 

@@ -2,7 +2,7 @@
 """Notes in src/pages/*.md -> the finished website in docs/, which GitHub Pages serves.   uv run --with markdown src/build.py
 
 Besides Markdown a page can use:  # id | Name (a station)   {{film Name}}   {{demo name}}   {{ask question | answer}}
-{{case name | Title}} ... {{end}}   {{photo key key | caption}}   {{yt id | why watch it}}   {{change page station | why}}   ```run folder (tested by src/check.py; $ lines are commands)   ```sh"""
+{{case name | Title}} ... {{end}}   {{photo key key | caption}}   {{yt id | why watch it}}   {{change page station | why}}   ```run folder (tested by src/check.py and src/shell/test.mjs; $ lines are commands)   ```sh"""
 import html
 import json
 import re
@@ -19,6 +19,7 @@ SECONDS = {f: t["length"] for f, t in json.loads((SRC / "films/times.json").read
 VIDEOS = json.loads((SRC / "videos.json").read_text())   # id: [channel, title, minutes, views], read with yt-dlp on 24 December 2026
 PHOTOS = json.loads((SRC / "photos/photos.json").read_text())  # from src/photos/get.py: author, licence, page
 SOURCES = json.loads((SRC / "sources.json").read_text())  # page: [[name, address], ...]
+EXERCISES = [re.search(r'station: "(\w+)"', l)[1] for l in (SITE / "shell/exercises.js").read_text().splitlines() if l.startswith("  {")]   # one station per exercise of the terminal
 FILM_NAMES = {"Enter": "What happens after Enter", "Tree": "Walking the tree", "Pipe": "Four programs in a row", "Rights": "Nine switches", "Deleted": "Deleted, not gone",
               "Base64": "Moving the fences", "Caesar": "Two alphabets", "Pad": "One key, used twice", "Hash": "Fingerprints and salt", "Magic": "The first bytes", "Clocks": "One bell, two clocks",
               "Trip": "There and back", "Quote": "The extra quote", "Climb": "Three times up", "Wall": "A note that runs", "Zones": "Five clocks", "Window": "The view from the window",
@@ -82,11 +83,13 @@ def block(m):
     else:
         rows = [("cmd", l[2:]) if l.startswith("$ ") else ("out", l) for l in body.splitlines()]
         copy = "\n".join(l for k, l in rows if k == "cmd")
+    # the small terminal (docs/shell) can't do these; src/shell/test.mjs skips them, too
+    attempt = f'<button type="button" data-try="{"" if where == "." else where}">Try it</button>' if kind == "run" and not re.search("exiftool|python3|curl", copy) else ""
     lines = "\n".join(f'<span class="{k}">{html.escape(l)}</span>' for k, l in rows)
     top = f"<span>~/session/{where}</span>" if where not in ("", ".") else "<span></span>"
     if where not in ("", "."):
         copy = f"cd ~/session/{where}\n{copy}"
-    return f'<div class="term"><div>{top}<button type="button" data-copy="{html.escape(copy, quote=True)}">Copy</button></div><pre tabindex="0"><code>{lines}</code></pre></div>'
+    return f'<div class="term"><div>{top}{attempt}<button type="button" data-copy="{html.escape(copy, quote=True)}">Copy</button></div><pre tabindex="0"><code>{lines}</code></pre></div>'
 
 
 def body(text, all_pages):
@@ -114,6 +117,11 @@ def body(text, all_pages):
     out = out.replace("<table>", '<div class="scroll" tabindex="0"><table>').replace("</table>", "</table></div>").replace("<thead>\n<tr>\n<th></th>\n<th></th>\n</tr>\n</thead>\n", "")
     out = out.replace("<div>@end@</div>", "</aside>")
     return re.sub(r"<div>@(\d+)@</div>", lambda m: keep[int(m[1])], out)
+
+
+def practise(station):
+    n = EXERCISES.count(station)
+    return f'<p class="go"><button type="button" class="btn" data-station="{station}">{"An exercise" if n == 1 else f"{n} exercises"} in the terminal</button></p>' if n else ""
 
 
 def code_words(t):
@@ -151,12 +159,12 @@ def shell(name, title, about, main, cls=""):
 </head>
 <body class="{cls}">
 <a class="skip" href="#main">Skip to the notes</a>
-<header class="top"><a class="name" href="./">Doomverse<small>GDSC IIPS</small></a><nav aria-label="Lines">{nav}<a href="setup.html"{" aria-current=page" if name == "setup" else ""}>Get the machine</a></nav></header>
+<header class="top"><a class="name" href="./">Doomverse<small>GDSC IIPS</small></a><nav aria-label="Lines">{nav}<a href="terminal.html"{" aria-current=page" if name == "terminal" else ""}>Terminal</a><a href="setup.html"{" aria-current=page" if name == "setup" else ""}>Get the machine</a></nav></header>
 <main id="main">{main}</main>
 <footer class="foot">{refs}<section class="edu"><h2>For learning only</h2><p>The real cases are told to show how these things work and why they matter, from public reports named above. They praise nobody and accuse nobody of more than courts and
 the people themselves have said. Try the techniques only on machines that are yours, or where the owner said yes.</p></section>
 <section><h2>About these notes</h2><p>Words, films and exercises were made for this site. The pictures of Doom on the front page and in its opening film come from posters of Avengers: Doomsday, © Marvel Studios, some of them possibly fan edits. The cloaked figure in the castle rooms was modelled in Blender.
-The empty castle rooms were painted by an image generator. Planet maps: <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>, CC BY 4.0, based on NASA data. Opening sound: Holst, Mars, United States Air Force Band, and thunder by stephan, both public domain. The voice in the films is a computer's: <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a>, free under the Apache licence. The files and the practice machine are on <a href="{REPO}">GitHub</a>.
+The empty castle rooms were painted by an image generator. Planet maps: <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>, CC BY 4.0, based on NASA data. Opening sound: Holst, Mars, United States Air Force Band, and thunder by stephan, both public domain. The voice in the films is a computer's: <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a>, free under the Apache licence. The small terminal understands bash thanks to <a href="https://github.com/vercel-labs/just-bash">just-bash</a> by Vercel and other <a href="shell/LICENSES.txt">free programs</a>. The files and the practice machine are on <a href="{REPO}">GitHub</a>.
 The typefaces are Cinzel, Google Sans and Atkinson Hyperlegible Mono, all free under the <a href="fonts/OFL-Cinzel.txt">Open Font License</a>. All people in the exercises are made up.</p>
 <p>Doctor Doom belongs to Marvel. The glass in the header is from a film still too. The GDSC mark belongs to Google. Made by the students of GDSC IIPS as free study notes, not affiliated with or endorsed by Marvel, Disney or Google.</p>
 </section></footer>
@@ -169,7 +177,7 @@ def main():
     P = pages()
     for name, (meta, stations) in P.items():
         rail = "".join(f'<li><a href="#{i}">{html.escape(t)}</a></li>' for i, t, _ in stations)
-        parts = "".join(f'<section class="stop" id="{i}"><h2>{code_words(t)}</h2>{body(b, P)}</section>' for i, t, b in stations)
+        parts = "".join(f'<section class="stop" id="{i}"><h2>{code_words(t)}</h2>{body(b, P)}{practise(i)}</section>' for i, t, b in stations)
         title = meta["title"]
         kind = f"line-{name}"
         order = list(LINES)
@@ -184,6 +192,9 @@ def main():
     home = re.sub(r"\{\{n (\w+)\}\}", lambda m: str(sum(counts.values()) if m[1] == "all" else counts[m[1]]), (SRC / "pages/home.html").read_text()).replace("{{lists}}", lists).replace("{{map}}", metro(P))
     home = re.sub(r"> +<(?=section|div|img|a )", "><", home)
     (SITE / "index.html").write_text(shell("home", "Doomverse, Mind the Shell: Linux and security notes for beginners", "Free notes for people who have never opened a terminal: Linux, codes, files, websites and detective work, with short films and a practice machine of your own.", home, "home"))
+    (SITE / "terminal.html").write_text(shell("terminal", "The terminal, Mind the Shell", f"A small Linux inside the page, with {len(EXERCISES)} exercises. Nothing to install, and nothing you type can break.",
+        '<h1 class="skip">The terminal</h1><div id="shell"><noscript><p>The terminal needs JavaScript. <a href="setup.html">Your own practice machine</a> does not.</p></noscript></div>', "at-shell"))
+    assert set(EXERCISES) <= {i for _, st in P.values() for i, _, _ in st}, "an exercise belongs to no station"
     for page in SITE.glob("*.html"):  # every link inside the site must lead somewhere
         for href in re.findall(r'(?:href|src|poster)="([^"]+)"', page.read_text()):
             if re.match(r"https?:|data:", href):
@@ -192,7 +203,7 @@ def main():
             target = page if file == "" else SITE / ("index.html" if file == "./" else file)
             assert target.exists(), (page.name, href)
             assert not sid or f'id="{sid}"' in target.read_text(), (page.name, href)
-    print("built", len(P) + 1, "pages,", sum(len(s) for _, s in P.values()), "stations")
+    print("built", len(P) + 2, "pages,", sum(len(s) for _, s in P.values()), "stations")
 
 
 # ---------------------------------------------------------------- the map on the front page

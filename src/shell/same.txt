@@ -1,0 +1,295 @@
+# [folder under home] a line that must print the same here and on real Ubuntu (test.mjs NAME). Nothing with clocks, PIDs or random numbers.
+[.] pwd
+[.] ls
+[.] ls -a college
+[.] ls -A college
+[.] ls college library/shelf-1 | head -20
+[.] ls -d college
+[.] ls -1 college
+[.] ls -l college/timetable.txt | cut -c1-10
+[.] ls nope
+[.] cd nope
+[.] cd college/timetable.txt
+[.] cd ..; pwd
+[.] cd /; pwd; cd -
+[.] cd college; cd ../library/shelf-1; pwd
+[.] cat college
+[.] cat nope
+[.] cat welcome.txt welcome.txt
+[.] cat -n college/timetable.txt
+[.] cat -b college/timetable.txt
+[.] cat -E welcome.txt
+[session/03-reading/a] cat -v recipe.txt
+[session/03-reading/a] cat -A recipe.txt
+[session/03-reading/b] cat -v wifi.txt
+[session/03-reading/b] cat -A contacts.txt
+[session/03-reading/b] cat -n wifi.txt contacts.txt
+[session/03-reading/b] cat -T contacts.txt
+[session/02-listing/a] ls -t
+[session/02-listing/a] ls -tr
+[session/02-listing/a] cat $(ls -tr page-*)
+[session/02-listing/a] ls -ltr | tail -7 | cut -c1-24
+[session/02-listing/b] ls -S
+[session/02-listing/b] ls -Sr
+[session/02-listing/b] ls -a
+[session/02-listing/b] ls -s nope
+[session/04-long-files/a] head visitors.log
+[session/04-long-files/a] head -3 visitors.log
+[session/04-long-files/a] head -n 3 visitors.log
+[session/04-long-files/a] tail -1 visitors.log
+[session/04-long-files/a] tail -n 2 visitors.log
+[session/04-long-files/a] wc -l visitors.log
+[session/04-long-files/a] wc visitors.log
+[session/04-long-files/a] head -c 20 visitors.log
+[session/04-long-files/a] tail -c 20 visitors.log
+[session/04-long-files/b] wc -l chapter-*.txt
+[session/04-long-files/b] head -n 2 chapter-2.txt chapter-1.txt
+[session/04-long-files/b] tail -n +399 chapter-1.txt
+[session/04-long-files/b] tail -n 2 chapter-*.txt
+[session/04-long-files/b] head -n -399 chapter-1.txt
+[session/05-making/a] mkdir photos notes; mv *.jpg photos/; ls; ls photos
+[session/05-making/a] mv maths-* physics-* notes/; ls notes
+[session/05-making/a] cp notes/maths-notes.txt notes/copy.txt; ls notes
+[session/05-making/a] rm song.mp3; ls
+[session/05-making/a] rm song.mp3
+[session/05-making/a] rm notes
+[session/05-making/a] rmdir notes
+[session/05-making/a] mkdir notes
+[session/05-making/a] cp notes other
+[session/05-making/a] cp -r notes other; ls other
+[session/05-making/a] mv nope there
+[session/05-making/a] cp nope there
+[session/05-making/a] cp try.txt
+[session/05-making/a] mkdir
+[session/05-making/a] rm
+[session/05-making/a] mkdir a/b/c
+[session/05-making/a] mkdir -p a/b/c; ls -R a
+[session/05-making/a] echo tidy > status.txt; echo "very tidy" >> status.txt; cat status.txt
+[session/05-making/a] echo oops > status.txt; cat status.txt
+[session/05-making/a] echo x > nope/there.txt
+[session/05-making/a] echo x > photos
+[session/05-making/a] touch new.txt; ls new.txt; wc -c new.txt
+[session/05-making/a] cat < status.txt
+[session/05-making/a] cat < nope
+[session/05-making/a] rm -r a other; ls
+[session/05-making/a] rm -f nope
+[session/06-hidden-lying/a] ls -a
+[session/06-hidden-lying/a] ls -a .attic; ls -a .attic/.chest
+[session/06-hidden-lying/a] cat .attic/.chest/.gold.txt
+[session/06-hidden-lying/b] file beach.png selfie.jpg
+[session/06-hidden-lying/b] bash selfie.jpg
+[session/06-hidden-lying/b] zcat readme.txt
+[session/06-hidden-lying/b] cat beach.png
+[session/07-find/a] find warehouse -name box-77.txt
+[session/07-find/a] find warehouse -name 'box-77*'
+[session/07-find/a] find warehouse -iname 'parcel*'
+[session/07-find/a] find warehouse -type d -name 'top*'
+[session/07-find/a] find warehouse -name '*.txt' | wc -l
+[session/07-find/a] find . -name 'box-1?.txt' | sort
+[session/07-find/a] find warehouse -maxdepth 1 | sort
+[session/07-find/a] find nope -name x
+[session/07-find/a] find warehouse -name 'PARCEL*' -exec cat {} \;
+[session/07-find/a] cat $(find warehouse -name 'PARCEL*')
+[session/07-find/a] find warehouse -type f | wc -l
+[session/07-find/a] find warehouse -name '*.txt' -newer nope
+[session/07-find/a] find . -namme x
+[session/07-find/a] find . -name 'box-7.txt' -o -name 'box-8.txt' | sort
+[session/07-find/a] find warehouse/aisle-9 -type d | sort
+[session/07-find/b] find photos -name '*.png' | sort
+[session/07-find/b] find photos -name '*.jpg' | wc -l
+[session/07-find/b] find photos -name '*trip*'
+[session/07-find/b] find . -empty
+[session/02-listing/b] find . -size +400k | sort
+[session/02-listing/b] find . -size 2000c
+[session/02-listing/b] find . -type f -size -3k | sort
+[session/08-grep/a] grep password chat.log
+[session/08-grep/a] grep wifi chat.log | head -3
+[session/08-grep/a] grep -i wi-fi chat.log
+[session/08-grep/a] grep -c Zora chat.log
+[session/08-grep/a] grep -n password chat.log
+[session/08-grep/a] grep -v ok chat.log | head -4
+[session/08-grep/a] grep -vc ok chat.log
+[session/08-grep/a] grep -o 'password changed to [a-z0-9]*' chat.log
+[session/08-grep/a] grep nothing-like-this chat.log
+[session/08-grep/a] grep password
+[session/08-grep/a] grep
+[session/08-grep/a] grep x nope
+[session/08-grep/a] grep 'exam on' chat.log | wc -l
+[session/08-grep/a] grep exam on chat.log | wc -l
+[session/08-grep/a] grep -w is chat.log | head -2
+[session/08-grep/a] grep -E 'Zora|Milos' chat.log | head -3
+[session/08-grep/a] grep '^23:5' chat.log
+[session/08-grep/a] grep -A1 -B1 password chat.log
+[session/08-grep/a] grep 'lab?$' chat.log | head -2
+[session/08-grep/b] grep secret letters/*
+[session/08-grep/b] grep -l secret letters/*
+[session/08-grep/b] grep -r secret letters | sort
+[session/08-grep/b] grep -rl secret letters | sort
+[session/08-grep/b] grep -rc secret letters | grep -v ':0' | sort
+[session/08-grep/b] grep secret letters
+[session/08-grep/b] grep -h secret letters/letter-6*.txt
+[session/09-pipes/a] cut -d, -f3 orders.csv | head -5
+[session/09-pipes/a] cut -d, -f3 orders.csv | sort | uniq -c
+[session/09-pipes/a] cut -d, -f3 orders.csv | sort | uniq -c | sort -n | tail -1
+[session/09-pipes/a] cut -d, -f3 orders.csv | sort | uniq -c | sort -rn
+[session/09-pipes/a] cut -d, -f3 orders.csv | tail -n +2 | sort -u
+[session/09-pipes/a] cut -d, -f3 orders.csv | tail -n +2 | sort -u | wc -l
+[session/09-pipes/a] cut -d, -f1,3 orders.csv | head -3
+[session/09-pipes/a] cut -d, -f2- orders.csv | head -3
+[session/09-pipes/a] grep chai orders.csv | wc -l
+[session/09-pipes/a] cut -f3 orders.csv | head -2
+[session/09-pipes/a] cut orders.csv
+[session/09-pipes/b] sort -t, -k3 -n cricket.csv | tail -3
+[session/09-pipes/b] sort -t, -k3 -nr cricket.csv | head -3
+[session/09-pipes/b] cut -d, -f1 cricket.csv | sort | uniq -c | sort -n
+[session/09-pipes/b] cut -d, -f1 cricket.csv | sort | uniq -d
+[session/09-pipes/b] cut -d, -f1 cricket.csv | sort | uniq -u
+[session/09-pipes/b] sort cricket.csv | head -4
+[session/09-pipes/b] sort -r cricket.csv | head -2
+[session/09-pipes/b] awk -F, '{print $1}' cricket.csv | head -3
+[session/09-pipes/b] awk -F, '{s+=$3} END {print s}' cricket.csv
+[session/10-one-line/a] sed -n 317p wall.txt
+[session/10-one-line/a] head -n 317 wall.txt | tail -n 1
+[session/10-one-line/a] grep -o '[0-9][0-9]*' note.txt
+[session/10-one-line/a] sed -n "$(grep -o '[0-9][0-9]*' note.txt)p" wall.txt
+[session/10-one-line/a] sed 's/brick/stone/' wall.txt | head -1
+[session/10-one-line/a] sed 's/brick/stone/g' wall.txt | head -1
+[session/10-one-line/a] sed -n 2,3p note.txt
+[session/10-one-line/b] sed -n 142p lockers.txt | cut -c 23-26
+[session/10-one-line/b] cut -c1-10 lockers.txt | head -2
+[session/11-rights/a] stat -c %a *
+[session/11-rights/a] ./hello.sh
+[session/11-rights/a] chmod +x hello.sh; ./hello.sh
+[session/11-rights/a] chmod 600 timetable.txt; stat -c '%a %n' timetable.txt
+[session/11-rights/a] echo more >> exam-paper.txt
+[session/11-rights/a] chmod u+w exam-paper.txt; echo more >> exam-paper.txt; cat exam-paper.txt
+[session/11-rights/a] chmod 000 shared.txt; cat shared.txt
+[session/11-rights/a] chmod go-r diary.txt; stat -c %A diary.txt
+[session/11-rights/a] chmod 999 diary.txt
+[session/11-rights/a] ls -l game.sh | cut -c1-10
+[session/11-rights/b] stat -c '%a %n' piece-*
+[session/11-rights/b] printf '\155\n'
+[session/11-rights/b] for m in $(stat -c %a piece-*); do printf "\\$m"; done; echo
+[session/12-which-links/a] cat START
+[session/12-which-links/a] readlink START
+[session/12-which-links/a] readlink -f START
+[session/12-which-links/a] ln -s signs/three/treasure.txt shortcut; cat shortcut; readlink shortcut
+[session/12-which-links/a] ln -s signs/three/treasure.txt shortcut
+[session/12-which-links/a] rm shortcut; ls
+[session/12-which-links/b] echo $PATH
+[session/12-which-links/b] type -a ls
+[session/12-which-links/b] type cd
+[session/12-which-links/b] type grep
+[session/12-which-links/b] which grep
+[session/12-which-links/b] PATH=/opt/session/tricks:$PATH; date; ls; type -a ls; /usr/bin/ls; PATH=${PATH#*:}
+[session/15-codes/a] base64 -d one.txt
+[session/15-codes/a] xxd -r -p two.txt; echo
+[session/15-codes/a] printf "\\$(printf %o $((2#01010100)))\n"
+[session/15-codes/a] tr 'A-Za-z' 'N-ZA-Mn-za-m' < four.txt
+[session/15-codes/a] echo hello | base64
+[session/15-codes/a] echo -n Hi | xxd -b
+[session/15-codes/a] echo -n Hi | xxd
+[session/15-codes/a] xxd one.txt
+[session/15-codes/a] xxd -c 8 one.txt
+[session/15-codes/b] abc=abcdefghijklmnopqrstuvwxyz; for k in $(seq 1 25); do echo "$k $(tr "${abc:k}${abc:0:k}" "$abc" < caesar.txt)"; done
+[session/15-codes/b] grep -o '[a-z]' caesar.txt | sort | uniq -c | sort -n | tail -3
+[session/15-codes/c] echo -n kite | md5sum
+[session/15-codes/c] echo kite | sha256sum
+[session/15-codes/c] md5sum words.txt stolen-list.txt
+[session/15-codes/c] while read w; do echo "$(echo -n "$w" | md5sum | cut -d' ' -f1) $w"; done < words.txt > guesses.txt; grep "$(grep asha stolen-list.txt | cut -d' ' -f2)" guesses.txt
+[session/15-codes/c] while read who h; do echo "$who: $(grep "$h" guesses.txt | cut -d' ' -f2)"; done < stolen-list.txt
+[session/15-codes/c] rm guesses.txt
+[session/16-files-that-talk/a] xxd holiday.txt | head -2
+[session/16-files-that-talk/a] for f in *; do echo "$f: $(head -c4 "$f" | xxd -p)"; done
+[session/16-files-that-talk/b] strings kettle.bin | grep key
+[session/16-files-that-talk/b] strings kettle.bin | wc -l
+[session/16-files-that-talk/b] tail -c 60 postcard.png
+[session/16-files-that-talk/b] diff monday.txt tuesday.txt
+[session/16-files-that-talk/b] diff monday.txt monday.txt
+[session/16-files-that-talk/b] cmp monday.txt tuesday.txt
+[session/16-files-that-talk/c] date -d '14:19 5 minutes' +%H:%M
+[session/16-files-that-talk/c] cat library-clock.txt gate-clock.txt | sort
+[.] TZ=America/New_York date -d 'TZ="Asia/Kolkata" 2025-01-15 23:30' +%H:%M
+[.] date -d @0
+[.] date -u -d '2025-03-01 10:00' '+%A %d %B %Y'
+[.] date -d '2025-01-31 +1 day' +%F
+[.] date -d rubbish
+[session/17-detective/c] grep monday,16 posts.csv
+[session/17-detective/c] cut -d, -f1 posts.csv | tail -n +2 | sort -u | grep -vE "$(grep -E 'monday,16|tuesday,12|wednesday,09' posts.csv | cut -d, -f1 | paste -sd'|')"
+[hunt] cat .note.txt; find canteen -name samosa.txt
+[hunt] grep midnight register.txt
+[hunt] base64 -d name.txt
+[college] grep FAIL results.csv | wc -l
+[college] grep -c ECE results.csv
+[college] tail -n +2 results.csv | cut -d, -f3 | sort | uniq -c
+[college] sort -t, -k4 -nr results.csv | head -3
+[.] echo a   b    c
+[.] echo "a   b"  'c  d'
+[.] echo $HOME ~ "$HOME" '$HOME'
+[.] echo *
+[.] echo *.nothing
+[.] echo {1..5} {a,b}c
+[.] echo $((2+3*4)) $((7/2)) $((7%2))
+[.] name=Asha; echo "Hello $name"; echo ${name}s ${#name}
+[.] echo one; echo two && echo three || echo four
+[.] false && echo no || echo yes
+[.] true; echo $?; false; echo $?
+[.] nope; echo $?
+[.] echo hi | tr a-z A-Z
+[.] echo hello | rev
+[.] echo hello world | wc -w
+[.] seq 3
+[.] seq 2 2 8
+[.] echo "b a c" | tr ' ' '\n' | sort | tr '\n' ' '; echo
+[.] printf '%s-%s\n' a b c d
+[.] printf '%05d|%-5s|%.2f\n' 42 ab 3.14159
+[.] if [ -f welcome.txt ]; then echo yes; else echo no; fi
+[.] if [ -d college ] && [ ! -e nope ]; then echo both; fi
+[.] for i in 1 2 3; do echo "number $i"; done
+[.] i=0; while [ $i -lt 3 ]; do echo $i; i=$((i+1)); done
+[.] hi() { echo "hi $1"; }; hi you
+[.] case abc in a*) echo starts;; *) echo no;; esac
+[.] echo 'echo "I am $0 and got $1"' > say.sh; bash say.sh tea; chmod +x say.sh; ./say.sh milk; rm say.sh
+[.] ls nope 2> /dev/null; echo $?
+[.] ls nope welcome.txt 2>&1 | sort
+[.] echo x | tee t.txt; cat t.txt; rm t.txt
+[.] echo "a b" | xargs -n1 echo
+[.] find college -type f | sort | xargs wc -l
+[.] cat welcome.txt | head -1 | cut -d' ' -f1
+[.] echo hello > /etc/hostname
+[.] rm /etc/hostname
+[.] cat /etc/hostname
+[.] ls /root
+[.] cd /root
+[.] mkdir /new
+[.] whoami; id -un
+[.] basename /a/b/c.txt; dirname /a/b/c.txt
+[.] cd..
+[.] Ls
+[.] ./welcome.txt
+[.] college
+[.] /home
+[.] ls -Q college | head -1
+[.] ls -lh session/02-listing/b | tr -s ' ' | cut -d' ' -f1,5,9
+[.] ls -z
+[.] cat -z welcome.txt
+[.] head -x welcome.txt
+[.] kill 99999
+[.] kill abc
+[.] pgrep -f nothing-here-at-all; echo $?
+[.] tr '\0' '\n' < /proc/$(pgrep -f session-courier)/environ | sort
+[.] cat /proc/$(pgrep -f session-keeper)/fd/5
+[.] cat /proc/$(pgrep -f session-courier)/cmdline | tr '\0' ' '; echo
+[.] comm -12 <(printf 'a\nb\n') <(printf 'b\nc\n')
+[.] echo hi >&2
+[.] du -s nope
+[.] sort nope
+[.] wc nope
+[.] diff nope welcome.txt
+[.] touch /etc/x
+[.] mv welcome.txt /etc/
+[.] alias ll='ls -l'; type ll | head -1
+[.] export X=5; bash -c 'echo $X'; Y=6; bash -c 'echo "[$Y]"'
+[.] nl welcome.txt
+[.] tac welcome.txt
+[.] echo done # a comment

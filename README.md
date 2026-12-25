@@ -1,9 +1,11 @@
 # Doomverse: Mind the Shell
 
 Notes for people who have never opened a terminal: Linux, codes, files, websites and detective work, told from zero, with
-true stories, 31 short films with a voice, small tools that run in the browser, and a practice machine of your own.
+true stories, 31 short films with a voice, a small Linux terminal with 38 exercises that runs inside the page, and a practice machine of your own.
 
 **Read the notes: https://23f2005639.github.io/mind-the-shell/**
+
+**Type along, nothing to install: https://23f2005639.github.io/mind-the-shell/terminal.html**
 
 ## Get the practice machine
 
@@ -34,6 +36,7 @@ that are yours, or where the owner said yes.
 |---|---|
 | `machine/`, `web/`, `Dockerfile` | the practice machine, its exercises and the Night Canteen |
 | `docs/` | the finished website, served by GitHub Pages |
+| `docs/shell/`, `src/shell/` | the terminal inside the page, and its tests |
 | `src/` | the notes (`pages/`), the films (`films/`: 3D scenes in three.js, one small program per film; `lines.json` is what the voice says), Doctor Doom and his castle (`art/`), the case photos with their credits (`photos/`) and the builder |
 
 To change a page, edit `src/pages/*.md`, then:
@@ -42,7 +45,14 @@ To change a page, edit `src/pages/*.md`, then:
 uv run --with markdown src/build.py              # builds docs/, and stops at a broken link
 ./start.sh fresh && python3 src/check.py         # types every command of the notes into the machine and compares the answers
 docker exec mind-the-shell python3 /srv/canteen/app.py --test
+node src/shell/test.mjs                          # the same commands and all exercises, in the small terminal. With mind-the-shell behind it: compared with the real machine
+node src/shell/ui.mjs                            # the terminal in Chromium and Firefox, used by hand
 ```
+
+**The small terminal** has no server: a shell written in JavaScript ([just-bash](https://github.com/vercel-labs/just-bash) by Vercel, Apache 2.0) works on a copy of the practice machine's
+files, inside the reader's own browser. `machine.js` adds what a student expects around it (rights, running programs, `less`, `nano`, a word of help after a typical mistake), `worker.js` keeps it away
+from the page so that nothing can hang, `terminal.js` is what you see, and `exercises.js` holds the exercises: a new one is one more entry there. After changing files in `machine/`, run
+`python3 src/shell/snapshot.py`. `src/shell/vendor.sh` fetches a new version of just-bash.
 
 `src/art/doom.py` builds the cloaked figure in the castle rooms in Blender: a mask, armour, and cloth that really falls over his shoulders. `src/art/make.sh doom` renders him from all sides
 and the opening film, `src/art/make.sh finish` puts him into the castle's rooms. The empty rooms (`src/art/out/places/`) are not in the repository: they are
