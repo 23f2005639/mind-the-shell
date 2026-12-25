@@ -108,7 +108,7 @@ Welcome! You just opened a file on a Linux machine.
 This whole machine is yours. Nobody else is using it.
 ```
 
-Open **http://localhost:8080** in your normal browser. That's the Night Canteen, for [the Web line](web.html).
+Open **http://localhost:8080** in your normal browser. That's the Night Canteen, for [the Web part](web.html).
 
 Every topic has a folder in `~/session`, and each has a `try.txt` with small tasks. Whenever a block in the notes has a folder name on top, that's where to stand:
 

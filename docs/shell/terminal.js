@@ -68,7 +68,7 @@ function print(text, kind = "", html = false) {
 
 async function enter(text) {
   if (busy) return;
-  if (!text.trim() && !open && task?.over) return next();
+  if (!text.trim() && !open && task?.over) return lessonDone() ? close() : next();
   const lines = text.replace(/\n+$/, "").split("\n");  // several lines, pasted: one after the other
   busy = true; input.value = "";
   for (const l of lines) {
@@ -185,17 +185,19 @@ async function begin(id) {
   cwd = r.cwd || cwd; open = ""; busy = false; out.replaceChildren();
   show(); put(""); fresh(); input.focus({ preventScroll: true });
 }
+/** In the drawer of a lesson, and nothing left to solve there: time to go back to the notes */
+const lessonDone = () => box.classList.contains("drawer") && !list.some(e => e.page === task.page && e.station === task.station && !solved.has(e.id));
 function show() {
-  const e = task, n = list.findIndex(x => x.id === e.id);
-  panel.innerHTML = `<p class="sh-nr line-${e.page}">Exercise ${n + 1} of ${list.length}</p><h2>${esc(e.title)}</h2><p>${e.text}</p>`
+  const e = task, mine = box.classList.contains("drawer") ? list.filter(x => x.page === e.page && x.station === e.station) : list, n = mine.findIndex(x => x.id === e.id);
+  panel.innerHTML = `<p class="sh-nr line-${e.page}">Exercise ${n + 1} of ${mine.length}${mine === list ? "" : " in this lesson"}</p><h2>${esc(e.title)}</h2><p>${e.text}</p>`
     + e.hints.slice(0, e.shown).map(h => `<p class="hint">${esc(h)}</p>`).join("") + (e.way.told ? `<p class="hint">One way:</p><pre tabindex="0">${esc(e.way.join("\n"))}</pre>` : "")
-    + (e.over ? `<p class="well"><b>Solved.</b> ${esc(e.well)}</p><p><button type="button" class="btn" data-do="next">Next exercise</button></p>` : "")
+    + (e.over ? `<p class="well"><b>Solved.</b> ${esc(e.well)}</p><p>${lessonDone() ? 'You finished the exercises of this lesson.</p><p><button type="button" class="btn" data-do="close">Back to the notes</button> <button type="button" data-do="next">More exercises</button>' : '<button type="button" class="btn" data-do="next">Next exercise</button>'}</p>` : "")
     + `<p class="sh-row">${!e.over && e.shown < e.hints.length ? `<button type="button" data-do="hint">${e.shown ? "Second hint" : "Hint"}</button>` : ""}${!e.over && e.shown === e.hints.length && !e.way.told ? '<button type="button" data-do="way">Show one way</button>' : ""}<button type="button" data-do="over">Start over</button><button type="button" data-do="menu">All exercises</button>${e.page !== here ? `<a href="${e.page}.html#${e.station}">The lesson</a>` : ""}</p>`;
   if (e.shown || e.over) panel.scrollTop = panel.scrollHeight;
 }
 function win(id) {
   solved.add(id); remember(SOLVED, JSON.stringify([...solved]));
-  print(`Solved. ${task.well}\nPress Enter for the next one.`, "won"); task.over = true; panes(); show();
+  print(`Solved. ${task.well}\n${lessonDone() ? "That was the last one of this lesson. Press Enter to go back to the notes." : "Press Enter for the next one."}`, "won"); task.over = true; panes(); show();
 }
 const next = () => { const i = list.findIndex(e => e.id === task?.id), e = [...list.slice(i + 1), ...list.slice(0, i)].find(e => !solved.has(e.id)); return e ? begin(e.id) : menu(); };
 /** "Try it" next to an example in the notes: the same folder, and its lines to tap or to type. */

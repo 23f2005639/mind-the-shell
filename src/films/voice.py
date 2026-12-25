@@ -16,6 +16,7 @@ RATE, VOICE, SPEED = 24000, "af_heart", 0.94
 LEAD, GAP, TAIL = 0.9, 0.5, 1.8   # seconds before the first line, between lines, after the last
 
 lines = json.loads((HERE / "lines.json").read_text())
+CASES = {"Hobby", "Vanish", "Overnight", "Courier", "Drafts", "Queen", "Reused", "Floppy", "Suburbs", "Cents", "Web", "Cards", "Hero", "Search", "Pool", "Billboard", "Asleep"}   # their camera needs time to show the whole wall at the end
 times_file = HERE / "times.json"
 times = json.loads(times_file.read_text()) if times_file.exists() else {}
 speak = KPipeline(lang_code="a", repo_id="hexgrad/Kokoro-82M")
@@ -44,7 +45,7 @@ for film in sys.argv[1:] or lines:
         info.append({"start": round(at, 3), "end": round(at + len(a) / RATE, 3), "words": [[w, round(at + s, 3), round(at + e, 3)] for w, s, e in words]})
         track += [a, np.zeros(int(GAP * RATE))]
         at += len(a) / RATE + GAP
-    track.append(np.zeros(int((TAIL - GAP) * RATE)))
+    track.append(np.zeros(int((TAIL + (1.8 if film in CASES else 0) - GAP) * RATE)))
     a = np.concatenate(track)
     sf.write(OUT / f"{film}.wav", a, RATE)
     times[film] = {"length": round(len(a) / RATE, 3), "lines": info}

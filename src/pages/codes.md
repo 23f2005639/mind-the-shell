@@ -1,12 +1,12 @@
-title: The Codes line
-lede: People have had secrets for as long as they have had neighbours. This line starts with how messages were hidden before anyone thought of a code, and ends with the one code nobody can break.
+title: Codes
+lede: People have had secrets for as long as they have had neighbours. This part starts with how messages were hidden before anyone thought of a code, and ends with the one code nobody can break.
 
 # secret | Three ways to keep a secret
 You want to tell a friend something, and somebody is listening. What can you do?
 
 1. **Carry it yourself.** Nobody can listen to a wire you don't use.
 2. **Hide it.** The listener doesn't know there is a message.
-3. **Lock it.** Everybody may see it, but only your friend can read it. That's a **code**, and the rest of this line.
+3. **Lock it.** Everybody may see it, but only your friend can read it. That's a **code**, and the rest of this part is about it.
 
 All three have been used by real people, with a lot at stake. Two of them lost.
 
@@ -17,7 +17,9 @@ And still he sent emails. He typed them on a computer that was connected to noth
 
 {{film Courier}}
 
-It worked for years, and it had one weak point: the courier was a person. American agents found out who he was, followed him, and he led them to the house. When soldiers raided it in May 2011 they carried away about 100 USB sticks.
+It worked for years, and it had one weak point: the courier was a person. People knew him as Abu Ahmed al-Kuwaiti. It took the CIA years to find his real name, Ibrahim Saeed Ahmed. In August 2010 they found him in Peshawar, followed his car, and he led them to a big house with very high walls, where people burned their own rubbish and one man walked in the yard but never went out.
+
+Leon Panetta, the director of the CIA, told President Barack Obama. Nobody could promise him who the man in the yard was. In the night of 2 May 2011 soldiers landed at the house. Bin Laden, the courier and three more people were killed. The soldiers carried away computers and about 100 USB sticks, with the emails on them.
 
 You may have heard that he hid messages inside pictures. That was reported in 2001, but nobody has ever proved it. Hiding in pictures is real, though. You'll meet it at [Words between the noise](files.html#strings).
 
@@ -29,7 +31,9 @@ In 2012 David Petraeus was director of the CIA, and had a secret relationship wi
 
 {{film Drafts}}
 
-It failed for a simple reason. Some nasty emails to another woman were traced to Broadwell, and with that the FBI found the shared account. The drafts had been lying on the provider's computer the whole time. He resigned in November 2012. **Not sending something doesn't mean it isn't stored.**
+It failed for a simple reason. In May 2012 Jill Kelley, in Florida, got nasty emails from somebody she didn't know, and told an FBI agent, Frederick Humphries. The name on the emails was false, but every login had left the address of a network. The networks belonged to hotels. One guest had been in all of them on the right days: Paula Broadwell. In her mail the FBI found the shared account. The drafts had been lying on the provider's computer the whole time.
+
+Petraeus resigned on 9 November 2012. Nobody was charged because of the emails. But he had also given Broadwell his notebooks, which were full of secret information, and in 2015 he pleaded guilty to that: two years on probation and a fine of 100,000 dollars. **Not sending something doesn't mean it isn't stored.**
 
 {{end}}
 
@@ -116,11 +120,13 @@ the parcel is under the third bench
 {{case mary | A queen who trusted her code}}
 In 1586 Mary, Queen of Scots, had been a prisoner in England for eighteen years. A young nobleman, Anthony Babington, planned to free her and to kill Queen Elizabeth. They wrote to each other in code, and the letters went in and out of her house hidden in beer barrels.
 
-They felt safe, so they wrote everything down. But the man who had set up the barrels worked for Elizabeth's spymaster, Francis Walsingham. Each letter was opened and copied by Thomas Phelippes, who counted the signs, just as in the film above, and then sealed again and sent on.
+They felt safe, so they wrote everything down. But Gilbert Gifford, the man who had set up the barrels, secretly worked for Elizabeth's spymaster, Francis Walsingham. Each letter was opened and copied by Thomas Phelippes, who counted the signs, just as in the film about Caesar, and then sealed again and sent on.
 
 {{film Queen}}
 
-When Mary agreed to the plan, Phelippes added a few lines of his own at the end, in her code, asking for the names of the men who would do it. That forged note still exists, and you can see it here. Mary was beheaded in February 1587. **A weak code is worse than none, because it makes you careless.**
+When Mary agreed to the plan, Phelippes added a few lines of his own at the end, in her code, asking for the names of the men who would do it. That forged note still exists. It's in the photo in this box.
+
+Babington was caught in August. In September he and thirteen others were executed. At her trial Mary asked to see her letters, and the court had only copies. Elizabeth hesitated for months, then signed. Mary was beheaded on 8 February 1587. Sixteen years later Elizabeth died without a child, and the next king of England was Mary's son, James. **A weak code is worse than none, because it makes you careless.**
 
 {{photo postscript | The forged postscript of 1586: the coded lines above, the key to the code below}}
 {{end}}
@@ -140,7 +146,7 @@ Look at the two e's in *meet*. One stayed e, the other became f. So counting let
 
 It isn't. The key repeats. With key length three, every third letter was moved by the same amount, so letters 1, 4, 7 and so on are a plain Caesar. Find the length, cut the text into that many piles, and break each pile by counting.
 
-{{ask Decode `ncqt` with the key CAB. | Go back 2, 0, 1, 2: `l`, `c`, `p`, `r`. That isn't a word, and that's a lesson too: if it comes out as noise, you have the wrong key or the wrong cipher.}}
+{{ask Decode `ehbk` with the key CAB. | Go back 2, 0, 1, 2: `c`, `h`, `a`, `i`. If it comes out as noise, you have the wrong key or the wrong cipher.}}
 
 {{yt SkJcmCaHqS0 | Two minutes, one example}}
 
@@ -149,7 +155,7 @@ There is one code nobody can break. Not with a faster computer, not ever. It nee
 
 {{film Pad}}
 
-XOR with the key locks. XOR with the same key again opens. In your machine:
+XOR with the key locks. XOR with the same key again opens. On the practice machine:
 
 ```run 15-codes/d
 $ python3 xor.py first.bin key.bin
@@ -163,7 +169,13 @@ The second line used no key at all. Two messages locked with one key, mixed with
 {{case gardner | 35,000 pages printed twice}}
 Soviet spies used exactly this kind of code, with key pages that were used once and burned. Then Germany marched on Moscow, everything had to go fast, and the factory printed about 35,000 key pages *twice*.
 
-Nobody was supposed to notice. But from 1943 a small American team, begun by a young schoolteacher named Gene Grabeel, compared thousands of messages and found pairs that had been locked with the same key. Meredith Gardner, who learned languages the way others collect stamps, read the first ones in 1946. The project was called Venona and ran until 1980.
+Nobody was supposed to notice. But in February 1943 Gene Grabeel, a young schoolteacher from Virginia, began to sort messages that nobody could read. That autumn her colleague Richard Hallock compared thousands of them and found pairs that had been locked with the same key. Meredith Gardner, who learned languages the way others collect stamps, rebuilt the Soviet code book word by word without ever having seen it. In December 1946 he read a list of names: the scientists who had built the atomic bomb.
+
+{{film Reused}}
+
+With Robert Lamphere of the FBI he followed the clues to Klaus Fuchs, a physicist, who confessed in 1950. From there the trail led to Julius and Ethel Rosenberg. Both were executed in 1953. Whether she was a spy is argued about to this day.
+
+Moscow had known for a long time. William Weisband, who worked in the same office, and Kim Philby, a British guest, had told them. It didn't help: the old messages had been sent, and nobody could take them back. The project was called Venona and ran until 1980. About 3,000 messages were read, at least in part. **Never use a key twice.**
 
 {{photo gardner | Meredith Gardner, far left, with other codebreakers}}
 {{end}}
@@ -194,9 +206,9 @@ asha 4781ac9273d3335229ca90e8e00a1c71
 kabir 4781ac9273d3335229ca90e8e00a1c71
 ```
 
-It isn't only a classroom example. In June 2012 about 6.5 million password hashes from LinkedIn turned up on the internet. They had no salt, and most were guessed quickly.
+It isn't only a classroom example. In June 2012 about 6.5 million password hashes from LinkedIn turned up on the internet. Most were guessed quickly.
 
-One guess, two people. **Salt**, a few random letters per person, stops that: now each guess has to be made again for everybody. And because MD5 and SHA-256 are built to be fast, real websites use slow ones made for passwords, such as Argon2id. For you, the lesson is shorter: a long password you use in only one place.
+Look at the list again: one guess, two people. **Salt** stops that. It's a few random letters, different for each person, added to the password before it is hashed. Now each guess has to be made again for everybody. LinkedIn had used none. And because MD5 and SHA-256 are built to be fast, real websites use slow ones made for passwords, such as Argon2id. For you, the lesson is shorter: a long password you use in only one place.
 
 | | Encoding | Encryption | Hash |
 |---|---|---|---|

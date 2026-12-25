@@ -43,6 +43,26 @@
   [
    "The Next Web: how Toy Story 2 was deleted",
    "https://thenextweb.com/news/how-pixars-toy-story-2-was-deleted-twice-once-by-technology-and-again-for-its-own-good"
+  ],
+  [
+   "Linus Torvalds and the history of Linux",
+   "https://en.wikipedia.org/wiki/History_of_Linux"
+  ],
+  [
+   "“Linux is obsolete”: Tanenbaum and Torvalds",
+   "https://en.wikipedia.org/wiki/Tanenbaum%E2%80%93Torvalds_debate"
+  ],
+  [
+   "Smithsonian: Ingenuity’s last flight",
+   "https://www.smithsonianmag.com/smart-news/nasa-ingenuity-mars-helicopter-taken-final-flight-180983667/"
+  ],
+  [
+   "The Federalist Papers and who wrote them",
+   "https://en.wikipedia.org/wiki/The_Federalist_Papers"
+  ],
+  [
+   "grep, and where its name comes from",
+   "https://en.wikipedia.org/wiki/Grep"
   ]
  ],
  "codes": [
@@ -93,6 +113,18 @@
   [
    "The LinkedIn hack of 2012",
    "https://en.wikipedia.org/wiki/2012_LinkedIn_hack"
+  ],
+  [
+   "The courier, Abu Ahmed al-Kuwaiti",
+   "https://en.wikipedia.org/wiki/Abu_Ahmed_al-Kuwaiti"
+  ],
+  [
+   "The Petraeus case, from the emails to the sentence",
+   "https://en.wikipedia.org/wiki/Petraeus_scandal"
+  ],
+  [
+   "The Babington plot",
+   "https://en.wikipedia.org/wiki/Babington_Plot"
   ]
  ],
  "files": [
@@ -131,6 +163,22 @@
   [
    "Clifford Stoll: Stalking the Wily Hacker, 1988",
    "https://nsarchive.gwu.edu/sites/default/files/documents/5626281/Clifford-Stoll-Communications-of-the-ACM.pdf"
+  ],
+  [
+   "Dennis Rader, the case and the trial",
+   "https://en.wikipedia.org/wiki/Dennis_Rader"
+  ],
+  [
+   "The Russian spies of 2010",
+   "https://en.wikipedia.org/wiki/Illegals_Program"
+  ],
+  [
+   "Markus Hess and the trial of 1990",
+   "https://en.wikipedia.org/wiki/Markus_Hess"
+  ],
+  [
+   "The Cuckoo’s Egg, Clifford Stoll’s book",
+   "https://en.wikipedia.org/wiki/The_Cuckoo%27s_Egg_(book)"
   ]
  ],
  "web": [
@@ -185,6 +233,22 @@
   [
    "Lou Montulli invents the cookie",
    "https://www.historyofinformation.com/detail.php?id=2102"
+  ],
+  [
+   "Nicola Pellow",
+   "https://en.wikipedia.org/wiki/Nicola_Pellow"
+  ],
+  [
+   "US Secret Service: Drinkman sentenced, 2018",
+   "https://www.secretservice.gov/press/releases/2018/02/sentencing-largest-data-breach-prosecuted-united-states"
+  ],
+  [
+   "Albert Gonzalez",
+   "https://en.wikipedia.org/wiki/Albert_Gonzalez"
+  ],
+  [
+   "The Samy worm",
+   "https://en.wikipedia.org/wiki/Samy_(computer_worm)"
   ]
  ],
  "detective": [
@@ -227,6 +291,34 @@
   [
    "Satoshi Nakamoto, with the chart of posting times",
    "https://en.wikipedia.org/wiki/Satoshi_Nakamoto"
+  ],
+  [
+   "Ross Ulbricht",
+   "https://en.wikipedia.org/wiki/Ross_Ulbricht"
+  ],
+  [
+   "US Department of Justice: Carl Force sentenced",
+   "https://www.justice.gov/usao-ndca/pr/former-silk-road-task-force-agent-sentenced-78-months-prison-extortion-money-laundering"
+  ],
+  [
+   "US Department of Justice: Shaun Bridges sentenced",
+   "https://www.justice.gov/opa/pr/former-secret-service-agent-sentenced-71-months-scheme-related-silk-road-investigation"
+  ],
+  [
+   "John McAfee",
+   "https://en.wikipedia.org/wiki/John_McAfee"
+  ],
+  [
+   "Flight MH17, the investigation and the verdict",
+   "https://en.wikipedia.org/wiki/Malaysia_Airlines_Flight_17"
+  ],
+  [
+   "Al Jazeera: Igor Girkin jailed in Russia",
+   "https://www.aljazeera.com/news/2024/1/25/russia-jails-nationalist-critic-igor-girkin-for-four-years-over-extremism"
+  ],
+  [
+   "Craig Wright and the judgment of 2024",
+   "https://en.wikipedia.org/wiki/Craig_Steven_Wright"
   ]
  ],
  "setup": [

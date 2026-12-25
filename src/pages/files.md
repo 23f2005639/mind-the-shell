@@ -1,4 +1,4 @@
-title: The Files line
+title: Files
 lede: A file knows more than it shows: what it really is, who made it, what was glued to its end. Files have saved films, exposed spies, and caught a murderer after thirty-one years.
 
 # what | What is a file?
@@ -9,13 +9,15 @@ So why does a double click open a picture as a picture? Because your computer lo
 Most people don't know they're there. One man really should have.
 
 {{case floppy | Thirty-one years, and then a floppy disk}}
-From 1974 to 1991 a man murdered ten people around Wichita, Kansas. He wrote letters to the police and the newspapers, and he was never caught. In 2004 he began to write again.
+From 1974 to 1991 a man murdered ten people around Wichita, Kansas. He wrote letters to the police and the newspapers, and he was never caught. In 2004 he began to write again. Detective Ken Landwehr answered him in public. His plan was simple: keep the man talking.
 
 He asked the police in a letter: if he sent a floppy disk, could it be traced to him? *Be honest.* They answered with a small advertisement in the newspaper that it would be all right. In February 2005 the disk arrived.
 
 {{film Floppy}}
 
-There was one harmless text on it. But the disk still held the remains of a deleted Word document, and in its metadata stood the words *Christ Lutheran Church* and *Dennis*. A quick web search: the president of that church's council was called Dennis Rader. A DNA test settled it, and he was arrested nine days after the disk had come. He's in prison for life.
+There was one harmless text on it. But Randy Stone, the computer man of the Wichita police, saw that the disk still held the remains of a deleted Word document, and in its metadata stood the words *Christ Lutheran Church* and *Dennis*. A quick web search: the president of that church's council was called Dennis Rader. The detectives needed more than a name, so they compared DNA from the crimes with that of a relative of his. It fitted. On 25 February, nine days after the disk had come, he was arrested.
+
+Rader asked Landwehr why he had lied to him about the disk. *Because I was trying to catch you*, said Landwehr. Rader confessed to all ten murders. In August 2005 he got ten life sentences, one after the other.
 
 {{end}}
 
@@ -74,10 +76,14 @@ This line was glued on after the end of the picture.
 
 {{ask A tiny drawing of three colours is 40 MB big. What do you think, and what do you type? | Something else is in there. `strings file | tail`, and `binwalk file` if you have it: it searches for other files' magic bytes in the middle.}}
 
-{{case none | Holiday pictures from Moscow}}
-In June 2010 the FBI arrested ten people in American suburbs. They had jobs, houses and children, and they were Russian spies. For some of them, the court papers describe how they reported home: with a special program they hid texts inside ordinary pictures and put those on public websites. Whoever looked saw a picture. Moscow downloaded it and took the text out again.
+{{case none | The spies who hid text in pictures}}
+Donald Heathfield was a consultant near Boston. Tracey Foley sold houses. They had two sons. Their real names were Andrey Bezrukov and Yelena Vavilova, and they were Russian spies. In June 2010 the FBI arrested them and eight others in American suburbs, all with ordinary lives. For some of them, the court papers describe how they reported home: with a special program they hid texts inside ordinary pictures and put those on public websites. Whoever looked saw a picture. Moscow downloaded it and took the text out again.
 
-The idea is called **steganography**, hidden writing. It's the second of the [three ways to keep a secret](codes.html#secret). The FBI got in because of the oldest mistake there is: during a search they found a password written on a piece of paper.
+The idea is called **steganography**, hidden writing. It's the second of the [three ways to keep a secret](codes.html#secret). The hiding place was good. But the FBI had been watching for years, and when they secretly searched a home they found the oldest mistake there is: the password, 27 characters long, written on a piece of paper.
+
+{{film Suburbs}}
+
+And in Moscow somebody had told on them. A Russian court later named Colonel Alexander Poteyev and convicted him in his absence. Twelve days after the arrest two planes stood side by side in Vienna. The ten, among them Anna Chapman, who had become famous overnight, went home to Russia. Four prisoners came the other way. One of them was Sergei Skripal. In 2018 he was poisoned in England, and survived.
 {{end}}
 
 {{yt TWEXCYQKyDc | A cleverer way to hide: inside the colours themselves}}
@@ -111,7 +117,9 @@ He could have shrugged. Instead he found nine seconds of computer time that nobo
 
 {{film Cents}}
 
-It led across the Atlantic to Hanover in Germany, to a man called Markus Hess, who was selling what he found in American military computers to the Soviet secret service, the KGB. **The smallest thing that doesn't add up is where you start.**
+The line led to Virginia, up to a satellite and down in Germany. But the last piece took more than an hour to trace, and the visitor never stayed that long. Stoll's girlfriend, Martha Matthews, had the idea: give him something to read. They invented a whole department, thousands of dull pages, and a secretary who didn't exist, Barbara Sherwin. The stranger read and read, and the line was traced to Markus Hess in Hanover. Months later a man in Pittsburgh wrote a letter to the invented secretary. So somebody had passed the pages on.
+
+Hess and his friends had been selling what they found in American military computers to the Soviet secret service, the KGB. In February 1990 a German court found him and two others guilty. Hess got twenty months, suspended. Stoll wrote a book about it, *The Cuckoo's Egg*. **The smallest thing that doesn't add up is where you start.**
 
 {{end}}
 

@@ -1,14 +1,17 @@
-<div class="opening" id="opening" aria-hidden="true" hidden><video muted playsinline preload="auto"></video><p>Click to enter</p></div>
+<div class="opening" id="opening" aria-hidden="true" hidden><video muted playsinline preload="auto"></video><p>Click to enter</p><button type="button" tabindex="-1">Skip</button></div>
 <script>
 (o => {  // the opening film, once per visitor; runs before the first paint, so the page never shows first
   let old; try { old = localStorage.opened; localStorage.opened = 1; } catch { old = 1; }
   if (old && !/[?&]opening/.test(location.search) || matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData) return o.remove();
   o.hidden = false;
+  if (matchMedia("(pointer:coarse)").matches) o.querySelector("p").textContent = "Tap to enter";
   const film = o.firstChild, sound = new Audio("art/opening.mp3"), go = () => o.classList.add("go"), skip = () => { sound.pause(); go(); };
   sound.volume = .7;
   film.src = `art/opening-${innerWidth < innerHeight * .8 ? "tall" : "wide"}.mp4`;
   const watch = () => film.currentTime > 3.2 ? go() : requestAnimationFrame(watch);  // 3.2 s: his pupil fills the screen, and the page opens inside it
+  o.lastChild.onclick = e => { e.stopPropagation(); skip(); };
   const roll = () => {
+    if (o.classList.contains("go")) return;  // skipped already
     o.classList.remove("knock"); o.onclick = skip;
     film.play().then(watch, skip);
     setTimeout(() => film.currentTime || skip(), 3500);  // a film that never arrives must not keep people from the page
@@ -18,7 +21,7 @@
   sound.play().then(roll, e => {  // a browser may refuse sound until the first click: ask for it, and after 5 s start without sound
     if (e.name !== "NotAllowedError") return roll();
     o.classList.add("knock");
-    const enter = () => { clearTimeout(wait); removeEventListener("keydown", enter); sound.play().catch(() => {}); roll(); };
+    const enter = () => { clearTimeout(wait); removeEventListener("keydown", enter); if (!o.classList.contains("go")) sound.play().catch(() => {}); roll(); };
     const wait = setTimeout(() => { removeEventListener("keydown", enter); roll(); }, 5000);
     o.onclick = enter; addEventListener("keydown", enter);
   });
@@ -37,7 +40,8 @@
   <div class="words">
     <p class="who"><img src="art/gdsc.png" width="40" height="20" alt="">GDG IIPS presents</p>
     <p class="say">Doom rules every machine and explains nothing. Mind the Shell explains everything, from zero.</p>
-    <p class="go"><a class="btn" href="linux.html">Start from zero</a> <a class="btn quiet" href="terminal.html">Open the terminal</a></p>
+    <p class="what">A free course for beginners: Linux, secret codes, files, websites and detective work.</p>
+    <p class="go"><a class="btn" id="start" href="linux.html">Start from zero</a> <a class="btn quiet" href="terminal.html">Open the terminal</a></p>
   </div>
 </div></section>
 
@@ -46,11 +50,11 @@
   <div class="shot" style="--i:1; --dim:.5"><div class="pic"><img src="art/world-earth.webp" width="1920" height="1080" alt="" loading="lazy"></div><div class="in"><h2>One Earth, one you</h2><p>You know nothing about Linux yet. That is exactly where these notes begin.</p></div></div>
   <div class="shot" style="--i:2"><div class="pic"><img src="art/world-incursion.webp" width="1920" height="1080" alt="" loading="lazy"></div><div class="in"><h2>Worlds collide</h2><p>Linux, codes, files, websites, detective work. The true stories happen where two of them crash into each other.</p></div></div>
   <div class="shot" style="--i:3; --dim:.5"><div class="pic"><img src="art/world-survivor.webp" width="1920" height="1080" alt="" loading="lazy"></div><div class="in"><h2>The curious survive</h2><p>75 missing cents led to a spy. One good question found a man three agencies were looking for.</p></div></div>
-  <div class="shot" style="--i:4; --dim:.5"><div class="pic"><img src="art/world-battleworld.webp" width="1920" height="1080" alt="" loading="lazy"></div><div class="in"><h2>Doom built his world</h2><p>Five lands, put together from the pieces. Learn them one by one, and you can read everything he made.</p></div></div>
+  <div class="shot" style="--i:4; --dim:.5"><div class="pic"><img src="art/world-battleworld.webp" width="1920" height="1080" alt="" loading="lazy"></div><div class="in"><h2>Doom built his world</h2><p>Five subjects, put together from the pieces. Learn them one by one, and you can read everything he made.</p></div></div>
   <div class="bar" aria-hidden="true"></div>
 </div></section>
 
-<section class="wide"><h2>The five lands</h2></section>
+<section class="wide"><h2>The five subjects</h2></section>
 <div class="realms" data-depth>
   <a class="line-linux" href="linux.html"><img src="art/linux-tall.webp" width="1000" height="1500" alt="" loading="lazy"><div class="text"><h3>Linux</h3><p>What a computer is, who is in charge of it, and how to talk to it.</p><p class="tag">{{n linux}} lessons, start here</p></div></a>
   <a class="line-codes" href="codes.html"><img src="art/codes-tall.webp" width="1000" height="1500" alt="" loading="lazy"><div class="text"><h3>Codes</h3><p>How people hide messages, and how other people read them anyway.</p><p class="tag">{{n codes}} lessons</p></div></a>
@@ -59,18 +63,18 @@
   <a class="line-detective" href="detective.html"><img src="art/detective-tall.webp" width="1000" height="1500" alt="" loading="lazy"><div class="text"><h3>Detective</h3><p>Finding things out with nothing but what everybody can see.</p><p class="tag">{{n detective}} lessons</p></div></a>
 </div>
 
-<section class="wide"><h2>The way through</h2><p class="story">Take the Linux line first, everything else uses it. A big ring is an interchange: the same idea turns up on two lines. Press a name to go there.</p></section>
-<div class="mapbox" tabindex="0" role="region" aria-label="The map, scrolls sideways on small screens">{{map}}</div>
+<section class="wide onmap"><h2>The map</h2><p class="story">Every line is a subject, and every dot is a lesson. Take the green one, Linux, first: everything else uses it. A big ring means that the same idea turns up in two subjects. Press a name to go there.</p></section>
+<div class="mapbox" tabindex="0" role="region" aria-label="The map">{{map}}</div>
 
 <section class="scene last" data-depth>
   <img class="layer fill" src="art/close.webp" width="2200" height="946" alt="" loading="lazy">
   <div class="layer lamp"></div>
   <div class="in">
     <h2>Doom does not explain.</h2>
-    <p>Every line here begins with why the thing exists, and has true stories on the way: a queen, a spy, a film studio, a man with no internet. Watch the short films, then type it yourself. Typing is the part that teaches.</p>
+    <p>Every subject here begins with why the thing exists, and has true stories on the way: a queen, a spy, a film studio, a man with no internet. Watch the short films, then type it yourself. Typing is the part that teaches.</p>
     <p class="go"><a class="btn" href="linux.html#computer">First lesson: what is a computer?</a></p>
   </div>
 </section>
 
-<section class="wide"><h2>All {{n all}} lessons</h2></section>
-<div class="lists">{{lists}}</div>
+<section class="wide onmap"><h2>All {{n all}} lessons</h2></section>
+<div class="lists onmap">{{lists}}</div>

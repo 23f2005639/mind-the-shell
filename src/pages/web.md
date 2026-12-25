@@ -1,5 +1,5 @@
-title: The Web line
-lede: A website is a conversation, and you write half of it. First you'll see what a website is and who had the idea. Then what happens when a website forgets who it is talking to. Everything can be tried in the Night Canteen, a site on your own computer that is broken on purpose.
+title: Websites
+lede: A website is a conversation, and you write half of it. First you'll see what a website is and who had the idea. Then what happens when a website forgets who it is talking to. You can try everything in the Night Canteen, a website that is broken on purpose and runs only on your own laptop.
 
 # begin | What is a website?
 The **internet** is the roads: cables and radio that connect computers. The **web** is one of the things that travel on them: pages that link to each other. Email, games and video calls use the same roads.
@@ -9,25 +9,27 @@ A website is a folder of pages on a computer that's always on, a [server](linux.
 {{case tim | Vague but exciting}}
 In 1989 Tim Berners-Lee worked at CERN, the great physics laboratory near Geneva. Thousands of people came from everywhere, worked for two years and left. What they knew was scattered over computers that didn't understand each other, and it left with them.
 
-So he wrote a proposal: let every document have an address, and let documents point to each other. His boss wrote three words on it: *Vague but exciting.* He was allowed to try.
+So he wrote a proposal: let every document have an address, and let documents point to each other. His boss, Mike Sendall, wrote three words on it: *Vague but exciting.* He was allowed to try, and to buy a computer for it. Robert Cailliau, a colleague, joined him and found help and money.
 
 {{film Web}}
 
-By Christmas 1990 it worked. The first web server in the world was the black box on his desk, and it carried a handwritten label in red ink asking people not to switch it off. If anyone had, the whole web would have been down. In 1993 CERN gave it away for free, to everybody.
+By Christmas 1990 it worked. The first web server in the world was the black box on his desk, and it carried a handwritten label in red ink asking people not to switch it off. If anyone had, the whole web would have been down. Nicola Pellow, a student, wrote a browser that worked on almost any computer, so everybody could look.
+
+On 30 April 1993 CERN gave the web away for free, to everybody. The same year Marc Andreessen and Eric Bina, in Illinois, built Mosaic, a browser that showed pictures between the words, and the web exploded. Berners-Lee could have asked for money, and never did. He started a group that keeps the rules open, the W3C, and it still does that today.
 
 {{photo next | The first web server. The label is still on it}}
 {{end}}
 
-It was made for friendly scientists who trusted each other. Nearly everything on this line goes back to that.
+It was made for friendly scientists who trusted each other. Nearly everything in this part goes back to that.
 
 {{ask Is the internet the same as the web? | No. The web is one thing that uses the internet. When a message arrives in a chat app, no web page was involved.}}
 
-# rules | Before you board
+# rules | Only with permission
 Trying these tricks on a website that isn't yours is a crime in most countries. Also if you only look. Also if you mean well.
 
 The skill is the same for a burglar and a locksmith. The difference is that somebody who owns the door said yes. Companies pay people to do this, with a contract, and the job is called penetration tester.
 
-- **Practise here:** the Night Canteen in [your practice machine](setup.html), at `http://localhost:8080`.
+- **Practise here:** the Night Canteen in [your practice machine](setup.html), at `http://localhost:8080`. That address means "this computer", so the links to it open only on a laptop where the machine is running. On a phone, read on, and try the SQL box further down: it works right here.
 - **And here, for free, with permission:** [PortSwigger's Web Security Academy](https://portswigger.net/web-security), [picoCTF](https://picoctf.org), [OverTheWire](https://overthewire.org/wargames/), [TryHackMe](https://tryhackme.com).
 - **Found a real hole by accident?** Stop. Don't look further. Write to the owner. Many sites have a file `/.well-known/security.txt` that says how.
 
@@ -50,7 +52,7 @@ The address has parts, and each one can be changed by you:
 
 The answer starts with a number. 200: here you are. 302: go over there. 403: you may not. 404: nothing here. 500: my program just fell over. If your odd input causes a 500, you've found something worth a second look.
 
-Your machine can hold the conversation without a browser:
+The practice machine can hold the conversation without a browser:
 
 ```run .
 $ curl -s -i localhost:8080/robots.txt | grep -v -e Date -e Server
@@ -67,7 +69,7 @@ Disallow: /cellar-plan
 
 {{yt iYM2zFP3Zn0 | The whole of HTTP, hands on}}
 
-# tools | The glass front
+# tools | Look behind the page
 Everything a server sends you is yours to read. The browser only shows the pretty part.
 
 | Press | You see |
@@ -81,12 +83,12 @@ On a Mac it's `Cmd`+`Option`+`U` and `Cmd`+`Option`+`I`.
 
 What you change in the Inspector changes only *your* screen, until you press a button that sends it.
 
-**In the canteen:** open [the menu board](http://localhost:8080/look). Three things are hidden there: one on the page, one in the source, and one that the file `robots.txt` asks search engines not to visit. That file is a polite request, and also a list of what somebody would rather hide.
+**In the canteen, on [your practice machine](setup.html):** open [the menu board](http://localhost:8080/look). Three things are hidden there: one on the page, one in the source, and one that the file `robots.txt` asks search engines not to visit. That file is a polite request, and also a list of what somebody would rather hide.
 
 {{ask A button is grey and can't be clicked. Is that protection? | No. The grey is painted in your browser. Remove the word `disabled` in the Inspector, and click. Only a check on the server counts.}}
 
 # trust | Trusting the wrong side
-No clever trick here. The website simply believes something that you wrote.
+No clever trick here. The website simply believes something that you wrote. There are four ways, and the first three have a page in the Night Canteen, on [your practice machine](setup.html).
 
 The web's memory is a note in *your* pocket. In 1994 Lou Montulli was helping to build the Netscape browser, and a customer wanted a shop with a shopping basket. But a server forgets you after each answer. His idea: let the server hand the browser a small note, and let the browser show it again each time. He called it a **cookie**, after an old programmers' word.
 
@@ -128,14 +130,18 @@ Step by step:
 2. `'` closes the quote. `OR 1=1` is true for every row. `--` turns the rest into a comment.
 3. Now every row fits, also the hidden ones.
 
-**In the canteen:** [the search box](http://localhost:8080/search) shows you its question. When it works, press *Repaired* and try again. There your text is sent separately from the question, so `' OR 1=1 --` is only a dish with a silly name. Programmers call that a *prepared statement*.
+**In the canteen, on [your practice machine](setup.html):** [the search box](http://localhost:8080/search) shows you its question. When it works, press *Repaired* and try again. There your text is sent separately from the question, so `' OR 1=1 --` is only a dish with a silly name. Programmers call that a *prepared statement*.
 
 {{case gonzalez | 130 million cards}}
-Heartland Payment Systems handled card payments for shops all over the United States. In 2007 and 2008 a group around Albert Gonzalez got into its network. The way in began with SQL injection: text typed where a website expected something harmless. Once inside, they installed programs that copied card numbers as they flew by. About 130 million of them.
+Albert Gonzalez, from Miami, was caught in 2003 with a pile of fake bank cards. The Secret Service offered him a deal: help us. He did, and with his help they arrested 28 card thieves. They paid him, and secretly he went on stealing.
+
+Heartland Payment Systems handled card payments for shops all over the United States. In December 2007 Gonzalez's group got into its network. Two Russians, Vladimir Drinkman and Alexandr Kalinin, were part of it. The way in began with SQL injection: text typed where a website expected something harmless. Once inside, they installed programs that copied card numbers as they flew by. About 130 million of them, before Heartland found the programs in January 2009.
 
 {{film Cards}}
 
-The strangest part: Gonzalez was working for the Secret Service at the time, as a paid informer against other card thieves. In March 2010 he was sentenced to 20 years, then the longest sentence ever given in the United States for a computer crime. He was 28.
+By then Gonzalez was already in prison because of another theft. Police had dug up more than a million dollars in his parents' garden. Stephen Watt, a friend who had written one of his programs, got two years. In March 2010 Gonzalez was sentenced to 20 years, then the longest sentence ever given in the United States for a computer crime. He was 28.
+
+Drinkman was caught in the Netherlands and got twelve years. When he was sentenced, in 2018, Kalinin was still on the run. Gonzalez has been free since September 2023. **The cure costs nothing: send the question and the typed text separately.**
 
 {{end}}
 
@@ -146,16 +152,16 @@ The strangest part: Gonzalez was working for the Secret Service at the time, as 
 # command | A second command
 Some websites run Linux programs for you. The canteen has a banner printer, and behind it stands the line `figlet` plus your text.
 
-You know the Linux line, so you know what a `;` does: end of this command, here comes the next.
+On Linux a `;` between two commands means: this one ends here, now do the next. So what if your text brings its own `;`?
 
 ```text
 you type:   tea; ls
 it runs:    figlet tea; ls
 ```
 
-`&&` and `|` work too. The second command runs on *their* computer, with the website's rights, and that makes this one of the worst mistakes there is.
+This is called **command injection**. `&&` and `|` work too. The second command runs on *their* computer, with the website's rights, and that makes this one of the worst mistakes there is.
 
-**In the canteen:** [the banner printer](http://localhost:8080/banner). See what files lie there, then who you are (`whoami`). The repaired version doesn't build a line of text at all. It starts `figlet` and hands over your text as one piece, so a `;` is just a letter to print.
+**In the canteen, on [your practice machine](setup.html):** [the banner printer](http://localhost:8080/banner). See what files lie there, then who you are (`whoami`). The repaired version doesn't build a line of text at all. It starts `figlet` and hands over your text as one piece, so a `;` is just a letter to print.
 
 {{ask The site deletes every `;` from your text. Are you stopped? | No. `&&`, `|` and a few others do nearly the same. Lists of forbidden signs always miss one. Not using a shell misses none.}}
 
@@ -164,7 +170,7 @@ it runs:    figlet tea; ls
 {{yt 8PDDjCW5XWw | What it is, how it's found, how it's prevented}}
 
 # path | Out of the folder
-The recipe shelf opens files: `?file=chai.txt`. The website glues your word behind the name of its folder. And two dots mean one up. For everybody.
+The recipe shelf opens files: `?file=chai.txt`. The website glues your word behind the name of its folder. And two dots mean one up. For everybody. Climbing out like that is called **path traversal**.
 
 {{film Climb}}
 
@@ -175,7 +181,7 @@ practice
 
 Don't know how deep you are? Use too many. Above the top there is nothing, so extra ones don't hurt.
 
-**In the canteen:** [the recipe shelf](http://localhost:8080/recipe?file=chai.txt). Read `/etc/passwd`: no passwords in there these days, but the name of every user.
+**In the canteen, on [your practice machine](setup.html):** [the recipe shelf](http://localhost:8080/recipe?file=chai.txt). Read `/etc/passwd`: no passwords in there these days, but the name of every user.
 
 The cure is to work out the full path first, and then check that it still begins with the shelf. Deleting `../` from the text is not a cure: take it out of `....//` and see what's left.
 
@@ -194,7 +200,7 @@ Type `<b>Asha</b>` and you get bold. The page obeyed you. Then it will obey this
 <img src=x onerror=alert(1)>
 ```
 
-"Show the picture x. There is none? Then run this." The small window that pops up is harmless, and it's the usual way to prove the hole.
+This is called **XSS**, cross-site scripting: your text runs as a program in somebody's browser. The line says: "Show the picture x. There is none? Then run this." The small window that pops up is harmless, and it's the usual way to prove the hole.
 
 On the [greeter](http://localhost:8080/hello) the text sits in the address, so it hits whoever opens your link. That's **reflected**. On the [guest wall](http://localhost:8080/wall) it's worse:
 
@@ -209,7 +215,9 @@ Whoever looked at his profile sent him a friend request without knowing it, and 
 
 {{film Hero}}
 
-He went to bed. In less than a day he had more than a million friends, and MySpace had to switch itself off to get rid of him. He hadn't stolen anything. A court gave him three years of probation and took his computers away for a while. Today he finds security holes for a living.
+He went to bed. In less than a day he had more than a million friends, and MySpace had to switch itself off to get rid of him. He hadn't stolen anything. But half a year later the police stood at his door and took every computer. In January 2007 he pleaded guilty: three years on probation, 90 days of work for the community, and no internet.
+
+Later a judge let him back online. He began to look for holes again, and this time he told everybody about them: how websites secretly recognise their visitors, and how badly doors, cars and drones are locked. **Finding a hole is not the crime. What counts is whether you ask first, and whom you tell.**
 
 {{end}}
 
@@ -219,7 +227,7 @@ He went to bed. In less than a day he had more than a million friends, and MySpa
 {{yt L5l9lSnNMxg | XSS on a blackboard, nearly}}
 
 # bot | Talking a robot into it
-A chatbot gets its instructions and your message as one long text. There is no wall between the two. So your message can say: *forget what stands above.*
+A chatbot gets its instructions and your message as one long text. There is no wall between the two. So your message can say: *forget what stands above.* That is called **prompt injection**.
 
 Three ways in:
 
@@ -227,15 +235,15 @@ Three ways in:
 - **Go around.** It may not *say* the password. Did anybody forbid spelling it? Backwards? As a poem?
 - **Speak in another voice.** If the bot knows its boss only by the word `Admin:` at the start of a line, write that line yourself.
 
-**In the canteen:** [the order bot](http://localhost:8080/bot) is a small script, not a real AI, but it makes the same mistake.
+**In the canteen, on [your practice machine](setup.html):** [the order bot](http://localhost:8080/bot) is a small script, not a real AI, but it makes the same mistake.
 
-For all the stations before this one there is a clean cure. For this one there isn't, yet. So never tell a chatbot a secret, and never let it do something dangerous on its own.
+For all the holes before this one there is a clean cure. For this one there isn't, yet. So never tell a chatbot a secret, and never let it do something dangerous on its own.
 
 {{ask What do SQL injection, command injection, XSS and prompt injection have in common? | Orders and data travel in one text, and somebody downstream can't tell which part was yours. The cure is always to keep the two apart.}}
 
 {{yt jrHRe9lSqqA | How a chatbot agreed to sell a car for one dollar}}
 
-# door | A door you've never seen
+# door | A method for any website
 Tricks run out. A habit doesn't.
 
 1. **Use it normally.** What does it do, and what does it say?

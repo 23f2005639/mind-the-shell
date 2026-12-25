@@ -10,7 +10,7 @@ const shell = document.getElementById("shell");
 if (shell) terminal({ exercise: location.hash.slice(1) }, shell);
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-try],[data-station]"); if (!b) return;
-  terminal(b.dataset.station ? { station: b.dataset.station } : { folder: b.dataset.try, lines: b.parentElement.querySelector("[data-copy]").dataset.copy.split("\n").slice(b.dataset.try ? 1 : 0) });
+  terminal(b.dataset.station ? { station: b.dataset.station } : { folder: b.dataset.try, lines: b.dataset.lines ? [b.dataset.lines] : b.parentElement.querySelector("[data-copy]").dataset.copy.split("\n").slice(b.dataset.try ? 1 : 0) });
 });
 
 document.addEventListener("click", async e => {
@@ -50,6 +50,15 @@ $$(".film-box").forEach(f => {
   v.onpause = () => { b.textContent = v.ended ? "Play it again" : "Go on"; };
   v.onerror = v.querySelector("source").onerror = () => { b.textContent = "The film did not load"; };
 });
+
+// on a small screen the links fold away behind one button. Without JavaScript they stay a row
+{
+  const top = document.querySelector(".top"), b = top.querySelector(".menu"), set = open => { top.classList.toggle("open", open); b.setAttribute("aria-expanded", open); b.textContent = open ? "Close" : "Menu"; };
+  b.hidden = false; top.classList.add("folds");
+  b.onclick = () => set(!top.classList.contains("open"));
+  document.addEventListener("click", e => { if (!e.target.closest(".top") || e.target.closest(".top a")) set(false); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && top.classList.contains("open")) { set(false); b.focus(); } });
+}
 
 // the header's stained glass: a light stands on the page you are on, and glides to the link you point at
 {
@@ -114,13 +123,25 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
 // the rail shows where you are
 const stops = $$(".stop"), rail = Object.fromEntries($$(".rail a").map(a => [a.hash.slice(1), a.parentElement]));
 if (stops.length) {
-  const look = () => {
+  const look = moved => {
     const now = stops.filter(s => s.getBoundingClientRect().top < innerHeight * .35).pop() || stops[0];
+    if (moved && document.querySelector(".nr")) try { localStorage.last = JSON.stringify([location.pathname.split("/").pop() + "#" + now.id, now.querySelector("h2").textContent]); } catch {}  // for "Go on" on the front page
     for (const [id, li] of Object.entries(rail)) { li.classList.toggle("here", id === now.id); li.firstChild.toggleAttribute("aria-current", id === now.id); }
   };
-  let wait; addEventListener("scroll", () => { wait ||= requestAnimationFrame(() => { wait = 0; look(); }); }, { passive: true });
+  let wait; addEventListener("scroll", () => { wait ||= requestAnimationFrame(() => { wait = 0; look(true); }); }, { passive: true });
   look();
 }
+
+// "Lesson 6 of 15" leads back to the list, which only stands open while somebody chooses
+const lessons = document.getElementById("lessons");
+if (lessons) document.addEventListener("click", e => { if (e.target.closest(".nr")) lessons.open = true; });
+
+// who has been here before goes on where they stopped
+const start = document.getElementById("start");
+if (start) try {
+  const [to, name] = JSON.parse(localStorage.last);
+  if (/^\w+\.html#\w+$/.test(to)) { start.href = to; start.textContent = "Go on: " + name; }
+} catch {}
 
 const tools = {
   rights(box) {

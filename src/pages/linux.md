@@ -1,4 +1,5 @@
-title: The Linux line
+title: Linux
+first: whoami
 lede: You need to know nothing. Not what Linux is, not what a shell is, not why anybody would type at a black window when there is a mouse. We start with the computer itself, slowly, and only then touch the first command.
 
 # computer | What is a computer, really?
@@ -40,7 +41,9 @@ In 1991 Linus Torvalds was 21 and studying in Helsinki. He wanted a system like 
 
 {{film Hobby}}
 
-The hobby now runs the phones in most pockets, because Android is built on it. It runs all of the 500 fastest supercomputers on Earth. And in 2021 it flew: NASA's little helicopter Ingenuity, the first aircraft to fly under its own power on another planet, had Linux on board.
+Not everybody was impressed. In January 1992 Andrew Tanenbaum, the professor whose small teaching system Minix had taught Linus how such things work, wrote in public that Linux was *obsolete*. They argued, and the work went on. The same year Linus put Linux under the licence that Richard Stallman had written for his GNU project. It promises that everybody may use, read and change the program, and that it stays that way. Even the name came from somebody else: Linus wanted *Freax*. Ari Lemmke, who ran the server, called the folder *linux*.
+
+The hobby now runs the phones in most pockets, because Android is built on it. It runs all of the 500 fastest supercomputers on Earth. And in 2021 it flew: NASA's little helicopter Ingenuity, the first aircraft to fly under its own power on another planet, had Linux on board. Five flights were planned. It made 72, the last one in January 2024. Linus Torvalds still looks after the heart of Linux today.
 
 {{photo mars | Ingenuity on Mars, on the 46th Martian day of its mission}}
 {{end}}
@@ -93,7 +96,7 @@ It isn't angry with you, it's waiting. If you type nonsense it says "command not
 {{ask Why is it called a shell? | Because it's the outer layer: you touch the shell, and the core of the system, the *kernel*, sits inside. Like a nut.}}
 
 # enter | Your first words
-Open the terminal: press **Try it** in the box below. It's a small Linux inside this page, there is nothing to install and nothing you can break. (Your own [practice machine](setup.html) does the same, and more.) Type each line, press Enter, and read the answer before the next. Slowly is fine.
+Open the terminal: press **Try it** in the box below. It's a small Linux inside this page, there is nothing to install and nothing you can break. (The [practice machine](setup.html) is a bigger one that you install on a laptop. You need it only for the Web part, and for the few boxes that say so.) Type each line, press Enter, and read the answer before the next. Slowly is fine.
 
 ```run .
 $ whoami
@@ -197,7 +200,7 @@ Standing somewhere is nice. Now let's see something. One command at a time.
 **`cat` prints a file.** All of it, at once. Good for short ones.
 
 ```run .
-$ cat college/timetable.txt | head -2
+$ head -2 college/timetable.txt
 Monday     09:00  Maths
 Monday     11:00  Programming
 ```
@@ -209,9 +212,14 @@ Monday     11:00  Programming
 Now a small trap. A file can hold characters you can't see. Windows ends each line with one more of them than Linux does. `cat -v` makes the invisible visible, and `^M` is that extra one:
 
 ```run 03-reading/a
-$ cat recipe.txt | tail -1
+$ tail -1 recipe.txt
 The secret word is: cardamom
-$ cat -v recipe.txt | tail -1
+$ cat -v recipe.txt
+Chai for the whole lab^M
+^M
+Boil one cup of water^M
+Add tea and ginger^M
+Add milk, boil again^M
 The secret word is: cardamom^M
 ```
 
@@ -228,6 +236,7 @@ So if a password you copied out of a file is refused, look at it with `cat -v` b
 | `rm a` | remove a. For ever |
 | `echo hi > a` | write hi into a. Whatever was in there is gone |
 | `echo hi >> a` | add hi at the end of a |
+| `wc -l < a` | the other way round: the program reads from a |
 
 ```run 05-making/b
 $ mkdir party
@@ -252,7 +261,9 @@ In 1998 Oren Jacob was sitting in Pixar's office, looking at a folder of the fil
 
 {{film Vanish}}
 
-What saved it was a baby. Galyn Susman, who led the technical side, had been working from home after giving birth, and had a copy of the film on the computer there. They wrapped the machine in blankets and drove it back to the studio very slowly.
+What saved it was a baby. Galyn Susman, who led the technical side, had been working from home after giving birth, and had a copy of the film on the computer there. She and Oren Jacob wrapped the machine in blankets and drove it back to the studio very slowly.
+
+The copy was good. For days, people compared thousands of files by hand until the film was whole again. Then came the twist: the studio decided that the story itself wasn't good enough, and made nearly all of it again in nine months. *Toy Story 2* opened in November 1999, on time, and was a huge success. Nobody hunted for the person who had typed the command. They repaired the backups. **A backup that nobody has tested is only a hope.**
 
 {{photo pixar | The studio's gate in Emeryville, California}}
 {{end}}
@@ -279,7 +290,7 @@ $ grep -n password chat.log
 $ grep -o 'changed to [a-z0-9]*' chat.log
 changed to samosa2025
 $ grep -ci lol chat.log
-…
+75
 ```
 
 | | |
@@ -296,7 +307,13 @@ Inside the quotes, `[0-9]` is any digit, and `*` means "as many of the thing bef
 {{ask Find every file under `letters` that contains the word secret, names only. | `grep -rl secret letters`. `-r` goes into the folders, `-l` prints names instead of lines.}}
 
 {{case ken | Who wrote these old letters?}}
-In the 1970s, at Bell Labs, a colleague wanted to find out who had written some of the *Federalist Papers*, famous political essays from 1787 that were signed with a false name. The idea: people give themselves away by the small words they use. But the texts were too big for the editors of that time. So Ken Thompson, who had built Unix with Dennis Ritchie, took the search out of his editor and made it a program of its own, overnight. That was `grep`. You use it for the same thing fifty years later: finding a word in far too much text.
+In 1787 and 1788, 85 essays argued for a new American constitution. All were signed *Publius*. Behind the name were Alexander Hamilton, James Madison and John Jay, but for twelve of the essays nobody could say whether Hamilton or Madison had written them.
+
+In the 1960s two statisticians, Frederick Mosteller and David Wallace, solved it by counting small words, the ones nobody thinks about. Hamilton wrote *upon* all the time, Madison almost never. The twelve essays were most likely Madison's.
+
+{{film Overnight}}
+
+About ten years later Lee McMahon, at Bell Labs, wanted to search the same essays with a computer. They were too big for the editor of that time. So Ken Thompson, who had built Unix with Dennis Ritchie, took the search out of the editor and made it a program of its own, overnight. That was `grep`. Brian Kernighan tells the story this way. Thompson himself remembers that their boss, Doug McIlroy, had asked for such a tool. Perhaps both did. You use it for the same thing fifty years later: finding a word in far too much text.
 
 {{photo ken dennis | Ken Thompson and Dennis Ritchie, who built Unix, the system Linux learned from}}
 {{end}}
@@ -305,19 +322,19 @@ In the 1970s, at Bell Labs, a colleague wanted to find out who had written some 
 {{yt VGgTmxXp7xQ | A calm walk through every option}}
 
 # pipes | Joining programs
-This is the station people remember. Each Linux program does one small job. The sign `|` hands one program's output to the next, like workers passing a box along a line.
+This is the lesson people remember. Each Linux program does one small job. The sign `|` hands one program's output to the next, like workers passing a box along a line.
 
 {{film Pipe}}
 
 ```run 09-pipes/a
 $ head -2 orders.csv
 time,student,item,price
-…
+13:16,Milos,maggi,25
 $ cut -d, -f3 orders.csv | sort | uniq -c | sort -n | tail -1
 …
 ```
 
-Read it from left to right: keep column three, put equal words together, count neighbours, sort by the count, show the last. `uniq` only compares neighbours, which is why `sort` has to come first.
+The answer is chai, ordered 99 times. Read the line from left to right: keep column three, put equal words together, count neighbours, sort by the count, show the last. `uniq` only compares neighbours, which is why `sort` has to come first.
 
 Build a long line one piece at a time. Run the first part, look, add a `|`, look again. Nobody writes them in one go.
 
@@ -325,7 +342,7 @@ Build a long line one piece at a time. Run the first part, look, add a `|`, look
 
 ```run 10-one-line/a
 $ cat note.txt
-…
+Psst. The loose brick is on line number 317 of wall.txt.
 $ grep -o '[0-9]*' note.txt
 317
 $ sed -n 317p wall.txt
@@ -336,6 +353,8 @@ brick brick LANTERN brick brick
 
 `sed -n 317p` prints line 317 and nothing else.
 
+Two more signs stand between commands, and they pass nothing along. `;` means: when this one is done, do the next. `&&` means: do the next one only if this one worked.
+
 {{ask How many different items were ordered? | `cut -d, -f3 orders.csv | tail -n +2 | sort -u | wc -l`. `tail -n +2` skips the heading, `sort -u` keeps one of each.}}
 
 {{change web command | When a website glues your word into a line like these, you can bring your own <code>;</code> or <code>|</code>}}
@@ -344,6 +363,17 @@ brick brick LANTERN brick brick
 
 # rights | Who may do what
 `ls -l` begins each line with something like `-rw-r-----`. It looks like noise. It's nine light switches.
+
+The first sign only says what it is: `-` for a file, `d` for a folder. The other nine come in threes: first the **owner**, then the owner's **group**, then **everybody else**. Each three are the same questions:
+
+| Letter | You may | Worth |
+|---|---|---|
+| `r` | read it | 4 |
+| `w` | write, so change it | 2 |
+| `x` | run it as a program | 1 |
+| `-` | not allowed | 0 |
+
+Add them up and each three becomes one number: `rw-` is 4 + 2 = 6. So the line above is 640: the owner reads and writes, the group reads, the others get nothing.
 
 {{film Rights}}
 
@@ -383,7 +413,7 @@ $ readlink -f START
 
 You make one with `ln -s target name`.
 
-Commands can fool you in a similar way. At the first station the shell went looking for `ls` in a list of folders. That list is a plain setting called `PATH`, and the first match wins. Put a folder in front of it with your own `ls` inside, and *that* one runs.
+Commands can fool you in a similar way. In the film about Enter the shell went looking for `ls` in a list of folders. That list is a plain setting called `PATH`, and the first match wins. Put a folder in front of it with your own `ls` inside, and *that* one runs.
 
 ```run 12-which-links/b
 $ echo $PATH | cut -d: -f1-2
@@ -451,7 +481,7 @@ ssh student@localhost -p 2222        password: student
 - Your password doesn't appear while you type. No stars either: they would tell how long it is.
 - Everything on the way is encrypted. `exit` brings you home.
 
-**You've reached the end of the line.** You can walk around a machine you've never seen, read what's there, find one line in a million, join commands and look inside a running program. That's all the Linux you need for the other four lines.
+**You've finished Linux.** You can walk around a machine you've never seen, read what's there, find one line in a million, join commands and look inside a running program. That's all the Linux you need for the other four subjects.
 
 {{ask You typed `ls` and see somebody else's files. What happened? | You are probably still logged in on the other machine. `hostname` tells you which computer you are on.}}
 

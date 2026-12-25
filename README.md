@@ -1,7 +1,7 @@
 # Doomverse: Mind the Shell
 
 Notes for people who have never opened a terminal: Linux, codes, files, websites and detective work, told from zero, with
-true stories, 31 short films with a voice, a small Linux terminal with 38 exercises that runs inside the page, and a practice machine of your own.
+true stories, 36 short films with a voice, a small Linux terminal with 38 exercises that runs inside the page, and a practice machine of your own.
 
 **Read the notes: https://23f2005639.github.io/mind-the-shell/**
 
@@ -58,7 +58,9 @@ from the page so that nothing can hang, `terminal.js` is what you see, and `exer
 and the opening film, `src/art/make.sh finish` puts him into the castle's rooms. The empty rooms (`src/art/out/places/`) are not in the repository: they are
 painted by an image generator and only their finished versions are kept, in `docs/art/`. `docs/worlds.js` draws the turning planets on the front page.
 
-To change a film, edit its words in `src/films/lines.json` or its scene in `src/films/*.js`, then run `src/films/make.sh voice Kitchen`
+The real cases are drawn by `src/cases/`: their words and pictures are in `src/cases/stories.py`, and `python3 src/cases/stories.py` passes the words on to the voice.
+
+To change another film, edit its words in `src/films/lines.json` or its scene in `src/films/*.js`, then run `src/films/make.sh voice Kitchen`
 and `src/films/make.sh Kitchen`. The top of `make.sh` says what it needs.
 
 The words, films and exercises are original. **The pictures of Doom on the front page are not ours and not free to reuse:** `docs/art/doom*.webp`,

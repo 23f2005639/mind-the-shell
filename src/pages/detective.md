@@ -1,4 +1,4 @@
-title: The Detective line
+title: Detective work
 lede: No code, no breaking in. Only things everybody can see, and the patience to look twice. This is how a tax officer found a man the whole FBI was looking for: with a search engine, on a weekend.
 
 # osint | What does a detective do online?
@@ -15,7 +15,9 @@ Gary Alford worked for the tax office. He had one simple thought: when somebody 
 
 He found a post from January 2011 by somebody called *altoid*, who recommended the new shop. It had been deleted, but another user had quoted it. And altoid had written elsewhere too. Months later he was looking for a programmer, and asked people to write to a Gmail address. The address was his full name.
 
-Ross Ulbricht was arrested in October 2013 in a public library, with his laptop open. He was sentenced to life in prison in 2015 and pardoned in January 2025. **The internet remembers what you wrote before you became careful.**
+It was Ross Ulbricht, 29, from Texas, who lived in San Francisco. It took months until Alford's colleagues believed him. On 1 October 2013 Ulbricht sat in a public library with his laptop open. Two agents behind him pretended to quarrel, he turned round, and a third took the laptop. He was still logged in as the boss of Silk Road.
+
+In 2015 he was sentenced to life in prison. Two of the hunters went to prison too: Carl Force of the drug police and Shaun Bridges of the Secret Service had stolen bitcoins during the case. In January 2025, after more than eleven years, President Donald Trump pardoned Ulbricht. **The internet remembers what you wrote before you became careful.**
 
 {{end}}
 
@@ -57,13 +59,15 @@ Put these two numbers into any map. The first is how far north of the equator, t
 Most chat apps and social networks throw the notes away. Sent "as a file", they usually stay. Before you post a photo of your room: `exiftool -all= photo.jpg`, or switch off location in the camera.
 
 {{case mcafee | The photo that said where}}
-In 2012 John McAfee, who had become rich with the antivirus program that bears his name, was on the run. His neighbour in Belize had been murdered, the police wanted to question him, and he had disappeared. Nobody knew which country he was in.
+In 2012 John McAfee, who had become rich with the antivirus program that bears his name, was on the run. His neighbour in Belize, Gregory Faull, had been shot dead in his house by the sea, the police wanted to question him, and he had disappeared. Nobody knew which country he was in.
 
-Two reporters from the magazine *Vice* were allowed to travel with him. On 3 December they proudly put a photo of him online, taken with an iPhone. The headline boasted that they were with him. The photo told everybody where.
+Rocco Castoro and Robert King, two reporters from the magazine *Vice*, were allowed to travel with him. On 3 December they proudly put a photo of him online, taken with an iPhone. The headline boasted that they were with him. The photo told everybody where.
 
 {{film Pool}}
 
-Within hours a reader had looked at the EXIF notes. They held the exact place: beside a swimming pool in Guatemala. McAfee first claimed he had faked the numbers. The next day he admitted that he was there. On 5 December he was in custody.
+Within hours a reader had looked at the EXIF notes. They held the exact place: beside a swimming pool in Guatemala. McAfee first claimed he had faked the numbers. The next day he admitted that he was there. On 5 December he was arrested. He played a heart attack to win time, and was sent to the United States.
+
+Nobody ever charged him with the murder, and he always denied it. A civil court told him to pay Faull's family 25 million dollars, and he never did. In 2020 he was arrested in Spain because of taxes. On 23 June 2021, the day a court agreed to send him home, he was found dead in his cell. Who killed Gregory Faull? Nobody has ever been convicted.
 
 {{end}}
 
@@ -90,11 +94,15 @@ And then the nicest trick of all, because nobody can fake it: the order in which
 A photo from a window is a list from left to right. Stand at each possible house on the map, look the same way, and write down your own list. Usually only one fits.
 
 {{case higgins | A truck, a billboard and a missile}}
-On 17 July 2014 a passenger plane, flight MH17, was shot down over eastern Ukraine. All 298 people on board died. Everybody blamed somebody else.
+On 17 July 2014 a passenger plane, flight MH17, was shot down over eastern Ukraine. All 298 people on board died, 80 of them children. Everybody blamed somebody else.
 
 Eliot Higgins had no training for this. He had lost his job in an office in England and begun to look at war videos on his sofa. With a group of volunteers, called Bellingcat, he collected what people along the roads had posted that day: short videos and photos of a missile launcher on a truck. In one video a billboard could be seen. Russia's ministry of defence said it stood in one town. The volunteers found the same billboard, the same poles and the same trees in another, and a man who lived there went and photographed them.
 
-Place by place they drew the launcher's route on a map. Official investigators later came to the same result.
+{{film Billboard}}
+
+Place by place they drew the launcher's route: from Russia to Donetsk, to a field near Snizhne, and back to Russia with one missile less. Official investigators from five countries checked everything themselves. In 2018 they said that the launcher came from Russia's 53rd missile brigade, in Kursk.
+
+In November 2022 a Dutch court found three men guilty of murder: Igor Girkin, Sergey Dubinskiy and Leonid Kharchenko. A fourth, Oleg Pulatov, was acquitted. The three got life in prison, but none of them came to court, and Russia denies everything. Girkin has been in a Russian prison since 2024 for something else: inciting extremism, after he had criticised how Russia fights its war.
 
 {{photo higgins | Eliot Higgins}}
 {{end}}
@@ -119,11 +127,15 @@ $ TZ=America/New_York date -d 'TZ="Asia/Kolkata" 2025-01-15 23:30' +%H:%M
 ```
 
 {{case satoshi | The man who never wrote at breakfast}}
-Nobody knows who invented Bitcoin. He, she or they used the name Satoshi Nakamoto, wrote more than 500 posts in a forum, and fell silent in 2011.
+Nobody knows who invented Bitcoin. In October 2008 somebody using the name Satoshi Nakamoto published the plan. In January 2009 it started, and Hal Finney, a programmer in California, got the first ten coins ever sent. He, she or they wrote more than 500 posts in a forum, handed over to Gavin Andresen in 2011, and fell silent. About a million coins have lain there ever since.
 
 Stefan Thomas, a programmer from Switzerland, had an idea: he put the *time* of each post in a chart. Between 5 and 11 in the morning, London winter time, there was almost nothing. That looks like sleep. For somebody in Japan it would be the afternoon, a strange time to sleep every day for years. On the east coast of America it is midnight to six.
 
+{{film Asleep}}
+
 Proof? No. Maybe Satoshi worked nights. But it's a real clue, and it came from nothing but clocks.
+
+Others were surer, and wrong. In 2014 a magazine said it was Dorian Nakamoto, in California. He said no, and there was never any proof. Craig Wright said that it was he. In 2024 a judge in London, James Mellor, decided that he wasn't, and that his papers were forged. To this day nobody knows.
 
 {{photo satoshi | A statue for somebody nobody has seen, in Budapest. Its face is a mirror}}
 {{end}}

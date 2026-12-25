@@ -24,8 +24,11 @@ FILM_NAMES = {"Enter": "What happens after Enter", "Tree": "Walking the tree", "
               "Base64": "Moving the fences", "Caesar": "Two alphabets", "Pad": "One key, used twice", "Hash": "Fingerprints and salt", "Magic": "The first bytes", "Clocks": "One bell, two clocks",
               "Trip": "There and back", "Quote": "The extra quote", "Climb": "Three times up", "Wall": "A note that runs", "Zones": "Five clocks", "Window": "The view from the window",
               "Kitchen": "The kitchen", "Caretaker": "The caretaker", "Hobby": "Just a hobby", "Vanish": "Ninety percent gone", "Courier": "The courier", "Drafts": "Never sent", "Queen": "The queen's letters",
-              "Floppy": "Two lines he never saw", "Cents": "75 cents", "Web": "Vague but exciting", "Cards": "130 million cards", "Hero": "One million friends", "Search": "Who wrote first?", "Pool": "Beside the pool"}
+              "Floppy": "Two lines he never saw", "Cents": "75 cents", "Web": "Vague but exciting", "Cards": "130 million cards", "Hero": "One million friends", "Search": "Who wrote first?", "Pool": "Beside the pool",
+              "Overnight": "Too much to read", "Reused": "The page printed twice", "Suburbs": "The family next door", "Billboard": "The truck and the billboard", "Asleep": "The hours without a word"}
 FILM_PHOTOS = {f: re.findall(r"\w+", pics) for line in LINES for f, pics in re.findall(r"^  (\w+): \{ (?:photos: \[(.*?)\], )?poster:", (SRC / f"films/{line}.js").read_text(), flags=re.M)}
+for name, story in re.findall(r'^"(\w+)": dict\((.*?)^\]\),', (SRC / "cases/stories.py").read_text(), flags=re.M | re.S):  # the real cases
+    FILM_PHOTOS[name] = list(dict.fromkeys(k for ks in re.findall(r'(?:person|photo)\("(\w+)"|people\(\("(\w+)"|\), \("(\w+)", "[A-Z]{2}|img="(\w+)"', story) for k in ks if k in PHOTOS))
 assert set(FILM_PHOTOS) == set(SAID) == set(SECONDS) == set(FILM_NAMES), "films, words and names disagree"
 inline = lambda s: re.sub(r"^<p>|</p>$", "", markdown.markdown(s.strip()))
 
@@ -44,12 +47,12 @@ def pages():
     return out
 
 
-def film(m):
+def film(m, words=True):
     n = m[1]
     said = " ".join(html.escape(s) for s in SAID[n])
     used = f' data-photos="{" ".join(FILM_PHOTOS[n])}"' if FILM_PHOTOS[n] else ""
     return (f'<figure class="film-box"{used}><video controls playsinline preload="none" poster="films/{n}.webp" width="1920" height="1080" data-seconds="{SECONDS[n]:.0f}" aria-label="{FILM_NAMES[n]}, a film with a voice and captions">'
-            f'<source src="films/{n}.mp4" type="video/mp4"></video><figcaption><b>{FILM_NAMES[n]}</b><details><summary>Read it instead</summary><p>{said}</p></details></figcaption></figure>')
+            f'<source src="films/{n}.mp4" type="video/mp4"></video><figcaption><b>{FILM_NAMES[n]}</b>' + (f"<details><summary>Read it instead</summary><p>{said}</p></details>" if words else "") + "</figcaption></figure>")
 
 
 def yt(m):
@@ -84,8 +87,8 @@ def block(m):
         rows = [("cmd", l[2:]) if l.startswith("$ ") else ("out", l) for l in body.splitlines()]
         copy = "\n".join(l for k, l in rows if k == "cmd")
     # the small terminal (docs/shell) can't do these; src/shell/test.mjs skips them, too
-    attempt = f'<button type="button" data-try="{"" if where == "." else where}">Try it</button>' if kind == "run" and not re.search("exiftool|python3|curl", copy) else ""
-    lines = "\n".join(f'<span class="{k}">{html.escape(l)}</span>' for k, l in rows)
+    attempt = f'<button type="button" class="btn" data-try="{"" if where == "." else where}">Try it</button>' if kind == "run" and not re.search("exiftool|python3|curl", copy) else '<a href="setup.html">Needs the practice machine</a>' if kind == "run" else ""
+    lines = "\n".join(f'<span class="{k}">{html.escape(l)}</span>' if l != "…" else '<span class="more">… (more, and yours may look different)</span>' for k, l in rows)
     top = f"<span>~/session/{where}</span>" if where not in ("", ".") else "<span></span>"
     if where not in ("", "."):
         copy = f"cd ~/session/{where}\n{copy}"
@@ -102,12 +105,21 @@ def body(text, all_pages):
     def change(m):
         page, sid, why = m[1], m[2], m[3]
         name = next(t for i, t, _ in all_pages[page][1] if i == sid)
-        return hold(f'<p class="change line-{page}"><a href="{page}.html#{sid}"><b>Change here for {html.escape(name)}</b></a> {why}</p>')
+        return hold(f'<p class="change line-{page}"><a href="{page}.html#{sid}"><b>Same idea in {LINES[page]}: {html.escape(name)}</b></a> {why}</p>')
+
+    def case(m):  # how it begins, the film and the lesson stand open; the same story in words, to its end, unfolds
+        parts = re.split(r"\n\s*\n", m[2].strip())
+        films, photos = [[p for p in parts if p.startswith("{{" + k)] for k in ("film", "photo")]
+        first, *rest = [p for p in parts if p not in films + photos]
+        assert len(films) == 1 and rest, m[1]
+        moral = re.search(r"\s*(\*\*[^*]+\*\*)$", rest[-1])
+        rest[-1] = rest[-1][:moral.start()] if moral else rest[-1]
+        return "\n\n".join([hold(f'<aside class="case"><h3><small>Real case</small> {html.escape(m[1])}</h3>'), first, hold(film(re.search(r"film (\w+)", films[0]), False)), *photos,
+                            hold('<details class="story-rest"><summary>Read the whole story</summary>'), *[p for p in rest if p], hold("</details>"), moral[1] if moral else "", "<div>@end@</div>"]) + "\n\n"
     text = re.sub(r"^```(run|sh|text) ?(.*)\n([\s\S]*?)^```$", lambda m: hold(block(m)), text, flags=re.M)
+    text = re.sub(r"\{\{case \w+ \| (.*?)\}\}\n([\s\S]*?)\{\{end\}\}", case, text)
     text = re.sub(r"\{\{film (\w+)\}\}", lambda m: hold(film(m)), text)
     text = re.sub(r"\{\{photo ([\w ]+) \| (.*?)\}\}", lambda m: hold(photo(m)), text)
-    text = re.sub(r"\{\{case \w+ \| (.*?)\}\}", lambda m: hold(f'<aside class="case"><h3><small>Real case</small> {html.escape(m[1])}</h3>'), text)
-    text = text.replace("{{end}}", "\n\n<div>@end@</div>\n\n")
     text = re.sub(r"\{\{demo (\w+)\}\}", lambda m: hold(f'<div class="demo" data-demo="{m[1]}"><noscript>This small tool needs JavaScript.</noscript></div>'), text)
     text = re.sub(r"\{\{yt ([\w-]+) \| (.*?)\}\}", lambda m: hold(yt(m)), text)
     text = re.sub(r"\{\{change (\w+) (\w+) \| (.*?)\}\}", change, text)
@@ -116,6 +128,7 @@ def body(text, all_pages):
     out = markdown.markdown(text, extensions=["tables", "sane_lists"])
     out = out.replace("<table>", '<div class="scroll" tabindex="0"><table>').replace("</table>", "</table></div>").replace("<thead>\n<tr>\n<th></th>\n<th></th>\n</tr>\n</thead>\n", "")
     out = out.replace("<div>@end@</div>", "</aside>")
+    out = out.replace('<a href="http://localhost', '<a target="_blank" rel="noopener" href="http://localhost')  # the notes stay open behind it
     return re.sub(r"<div>@(\d+)@</div>", lambda m: keep[int(m[1])], out)
 
 
@@ -135,9 +148,9 @@ def shell(name, title, about, main, cls=""):
     vids = "".join(f'<li><a href="https://www.youtube.com/watch?v={v}">{html.escape(VIDEOS[v][1])}</a>, {html.escape(VIDEOS[v][0])}</li>' for v in dict.fromkeys(re.findall(r'data-yt="([\w-]+)"', main)))
     shown = dict.fromkeys(k for ks in re.findall(r'data-photos="([\w ]+)"', main) for k in ks.split())
     pics = "".join(f'<li><a href="{PHOTOS[k]["page"]}">{html.escape(re.sub(r"\.(jpe?g|png)$", "", PHOTOS[k]["file"], flags=re.I))}</a>, {html.escape(PHOTOS[k]["author"][:70])}, ' + (f'<a href="{PHOTOS[k]["licence_url"]}">{PHOTOS[k]["licence"]}</a>' if PHOTOS[k]["licence_url"] else PHOTOS[k]["licence"]) + "</li>" for k in shown)
-    refs = f"<section><h2>Sources for this page</h2><ul>{src}</ul></section>" if src else ""
-    refs += f"<section><h2>Videos on this page</h2><ul>{vids}</ul><p>They belong to their makers and play from YouTube. View counts are from December 2026.</p></section>" if vids else ""
-    refs += f"<section><h2>Photos on this page</h2><ul>{pics}</ul><p>Some are shown inside the films. From Wikimedia Commons, cropped, otherwise unchanged. Films that show these photos may be shared under CC BY-SA 4.0.</p></section>" if pics else ""
+    refs = f"<details><summary>Sources for this page</summary><ul>{src}</ul></details>" if src else ""
+    refs += f"<details><summary>Videos on this page</summary><ul>{vids}</ul><p>They belong to their makers and play from YouTube. View counts are from December 2026.</p></details>" if vids else ""
+    refs += f"<details><summary>Photos on this page</summary><ul>{pics}</ul><p>Some are shown inside the films. From Wikimedia Commons, cropped, and in the films toned to match each other. Films that show these photos may be shared under CC BY-SA 4.0.</p></details>" if pics else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -159,13 +172,13 @@ def shell(name, title, about, main, cls=""):
 </head>
 <body class="{cls}">
 <a class="skip" href="#main">Skip to the notes</a>
-<header class="top"><a class="name" href="./">Doomverse<small>GDG IIPS</small></a><nav aria-label="Lines">{nav}<a href="terminal.html"{" aria-current=page" if name == "terminal" else ""}>Terminal</a><a href="setup.html"{" aria-current=page" if name == "setup" else ""}>Get the machine</a></nav></header>
+<header class="top"><a class="name" href="./">Doomverse<small>GDG IIPS</small></a><button type="button" class="menu" aria-expanded="false" aria-controls="menu" hidden>Menu</button><nav id="menu" aria-label="Subjects">{nav}<a href="terminal.html"{" aria-current=page" if name == "terminal" else ""}>Terminal</a><a href="setup.html"{" aria-current=page" if name == "setup" else ""}>Setup</a></nav></header>
 <main id="main">{main}</main>
 <footer class="foot">{refs}<section class="edu"><h2>For learning only</h2><p>The real cases are told to show how these things work and why they matter, from public reports named above. They praise nobody and accuse nobody of more than courts and
 the people themselves have said. Try the techniques only on machines that are yours, or where the owner said yes.</p></section>
 <section><h2>About these notes</h2><p>Words, films and exercises were made for this site. The pictures of Doom on the front page and in its opening film come from posters of Avengers: Doomsday, © Marvel Studios, some of them possibly fan edits. The cloaked figure in the castle rooms was modelled in Blender.
-The empty castle rooms were painted by an image generator. Planet maps: <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>, CC BY 4.0, based on NASA data. Opening sound: Holst, Mars, United States Air Force Band, and thunder by stephan, both public domain. The voice in the films is a computer's: <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a>, free under the Apache licence. The small terminal understands bash thanks to <a href="https://github.com/vercel-labs/just-bash">just-bash</a> by Vercel and other <a href="shell/LICENSES.txt">free programs</a>. The files and the practice machine are on <a href="{REPO}">GitHub</a>.
-The typefaces are Cinzel, Google Sans and Atkinson Hyperlegible Mono, all free under the <a href="fonts/OFL-Cinzel.txt">Open Font License</a>. All people in the exercises are made up.</p>
+The empty castle rooms were painted by an image generator. Planet maps: <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>, CC BY 4.0, based on NASA data. Opening sound: Holst, Mars, United States Air Force Band, and thunder by stephan, both public domain. The voice in the films is a computer's: <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a>, free under the Apache licence. The films of the real cases are drawn with the engine of <a href="https://github.com/Moh4696/open-3d-skills">cinematic-film</a>, free under the MIT licence. Papers in them that say “a recreation” are drawn by us, and “no free photo” means that we found none we may show. The small terminal understands bash thanks to <a href="https://github.com/vercel-labs/just-bash">just-bash</a> by Vercel and other <a href="shell/LICENSES.txt">free programs</a>. The files and the practice machine are on <a href="{REPO}">GitHub</a>.
+The typefaces are Cinzel, Google Sans and Atkinson Hyperlegible Mono, in the case films also Bebas Neue and Libre Baskerville, all free under the <a href="fonts/OFL-Cinzel.txt">Open Font License</a>. All people in the exercises are made up.</p>
 <p>Doctor Doom belongs to Marvel. The glass in the header is from a film still too. The GDG mark belongs to Google. Made by the students of GDG IIPS as free study notes, not affiliated with or endorsed by Marvel, Disney or Google.</p>
 </section></footer>
 </body>
@@ -177,15 +190,21 @@ def main():
     P = pages()
     for name, (meta, stations) in P.items():
         rail = "".join(f'<li><a href="#{i}">{html.escape(t)}</a></li>' for i, t, _ in stations)
-        parts = "".join(f'<section class="stop" id="{i}"><h2>{code_words(t)}</h2>{body(b, P)}{practise(i)}</section>' for i, t, b in stations)
+        nr = lambda k: "" if name == "setup" else f'<a class="nr" href="#lessons">Lesson {k} of {len(stations)}</a>'
+        parts = "".join(f'<section class="stop" id="{i}">{nr(k)}<h2>{code_words(t)}</h2>{body(b, P)}{practise(i)}</section>' for k, (i, t, b) in enumerate(stations, 1))
         title = meta["title"]
         kind = f"line-{name}"
         order = list(LINES)
         nxt = order[order.index(name) + 1] if name in LINES and name != order[-1] else None
-        end = f'<a class="next line-{nxt}" href="{nxt}.html"><img src="art/{nxt}-small.webp" width="960" height="411" alt="" loading="lazy"><span>Next: {P[nxt][0]["title"]}</span></a>' if nxt else '<a class="next" href="./"><img src="art/hall-small.webp" width="1200" height="675" alt="" loading="lazy"><span>Back to the castle hall</span></a>'
+        end = f'<a class="next line-{nxt}" href="{nxt}.html"><img src="art/{nxt}-small.webp" width="960" height="411" alt="" loading="lazy"><span>Next: {P[nxt][0]["title"]}</span></a>' if nxt else '<a class="next" href="./"><img src="art/hall-small.webp" width="1200" height="675" alt="" loading="lazy"><span>Back to the front page</span></a>'
+        if name == order[-1]:
+            end = ('<section class="stop"><h2>You finished. Now use it all</h2><p>That was the last lesson. These need everything at once, and they are free:</p><ul><li><a href="terminal.html#hunt">The last samosa</a>, a small hunt in the terminal of this site. Start here.</li>'
+                   '<li><a href="https://overthewire.org/wargames/bandit/">OverTheWire: Bandit</a>, a Linux game that gets harder level by level.</li><li><a href="https://picoctf.org">picoCTF</a>, puzzles about codes, files and websites, made for students.</li></ul></section>') + end
+        first = f'<p class="go"><button type="button" class="btn" data-try="" data-lines="{meta["first"]}">Type your first command now</button></p>' if "first" in meta else ''
         art = (f'<img class="art" src="art/{name}.webp" srcset="art/{name}-small.webp 960w, art/{name}.webp 1920w" sizes="100vw" width="1920" height="823" alt="" fetchpriority="high">')
-        page = (f'<div class="head {kind}" data-depth>{art}<h1>{html.escape(title)}</h1><p>{inline(meta["lede"])}</p></div>'
-                f'<div class="ride {kind}"><nav class="rail" aria-label="Stations"><ol>{rail}</ol></nav><div class="stops">{parts}{end}</div></div>')
+        page = (f'<div class="head {kind}" data-depth>{art}<h1>{html.escape(title)}</h1><p>{inline(meta["lede"])}</p>{first}</div>'
+                f'<details class="lessons {kind}" id="lessons"><summary>{"On this page" if name == "setup" else f"All {len(stations)} lessons in this part"}</summary><ol>{rail}</ol></details>'
+                f'<div class="ride {kind}"><nav class="rail" aria-label="Lessons"><ol>{rail}</ol></nav><div class="stops">{parts}{end}</div></div>')
         (SITE / f"{name}.html").write_text(shell(name, f"{title}, Mind the Shell", html.unescape(re.sub("<.*?>", "", inline(meta["lede"]))), page))
     lists = "".join(f'<section class="line-{n}"><h2><a href="{n}.html">{P[n][0]["title"]}</a></h2><ol>' + "".join(f'<li><a href="{n}.html#{i}">{html.escape(t)}</a></li>' for i, t, _ in P[n][1]) + "</ol></section>" for n in LINES)
     counts = {n: len(P[n][1]) for n in LINES}
@@ -202,7 +221,7 @@ def main():
             file, _, sid = href.partition("#")
             target = page if file == "" else SITE / ("index.html" if file == "./" else file)
             assert target.exists(), (page.name, href)
-            assert not sid or f'id="{sid}"' in target.read_text(), (page.name, href)
+            assert not sid or (f'id: "{sid}"' in (SITE / "shell/exercises.js").read_text() if file == "terminal.html" else f'id="{sid}"' in target.read_text()), (page.name, href)
     print("built", len(P) + 2, "pages,", sum(len(s) for _, s in P.values()), "stations")
 
 
@@ -243,7 +262,7 @@ def metro(P):
         out.append(f'<a href="{first[0]}.html#{first[1]}" class="line-{first[0]}" tabindex="-1" aria-hidden="true">{dot}</a>{labels}')
     trains = "".join(f'<rect class="train line-{n}" x="-15" y="-7" width="30" height="14" rx="3"><animateMotion dur="{t}s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1;0;0" keyTimes="0;.47;.5;.97;1" calcMode="linear"><mpath href="#t-{n}"/></animateMotion></rect>'
                      for n, t in zip(LINES, (64, 40, 30, 58, 34)))
-    return f'<svg class="map" viewBox="40 76 1140 584" role="group" aria-label="Map of all stations">{"".join(out[:5])}{trains}{"".join(out[5:])}</svg>'
+    return f'<svg class="map" viewBox="40 76 1140 584" role="group" aria-label="Map of all lessons">{"".join(out[:5])}{trains}{"".join(out[5:])}</svg>'
 
 
 main()

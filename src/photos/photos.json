@@ -182,5 +182,269 @@
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Hanns-Joachim-Friedrichs-Preis-2015_Eliot_Higgins_3.jpg",
   "ok": true
+ },
+ "tanenbaum": {
+  "file": "Andrew S. Tanenbaum 2012.jpg",
+  "author": "Jantangring",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Andrew_S._Tanenbaum_2012.jpg",
+  "ok": true
+ },
+ "stallman": {
+  "file": "Richard Stallman Bologna 2024 abc1 (3x4, rule of thirdscropped).jpg",
+  "author": "Patafisik",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Richard_Stallman_Bologna_2024_abc1_(3x4,_rule_of_thirdscropped).jpg",
+  "ok": true
+ },
+ "frontier": {
+  "file": "Frontier Supercomputer (2).jpg",
+  "author": "OLCF at ORNL",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Frontier_Supercomputer_(2).jpg",
+  "ok": true
+ },
+ "ingenuity": {
+  "file": "NASA's Ingenuity helicopter on Mars by Perseverance Mastcam-Z, Sol 768 (53475637956).jpg",
+  "author": "semeion.photo Credit: NASA/JPL-Caltech/ASU/Simeon Schmauß",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:NASA%27s_Ingenuity_helicopter_on_Mars_by_Perseverance_Mastcam-Z,_Sol_768_(53475637956).jpg",
+  "ok": true
+ },
+ "hamilton": {
+  "file": "Alexander Hamilton by John Trumbull, 1806.png",
+  "author": "John Trumbull",
+  "licence": "Public domain",
+  "licence_url": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Alexander_Hamilton_by_John_Trumbull,_1806.png",
+  "ok": true
+ },
+ "madison": {
+  "file": "James Madison (NPG).jpg",
+  "author": "Thomas Sully",
+  "licence": "Public domain",
+  "licence_url": "",
+  "page": "https://commons.wikimedia.org/wiki/File:James_Madison_(NPG).jpg",
+  "ok": true
+ },
+ "jay": {
+  "file": "Albert Rosenthal - John Jay - 1917.707 - Cleveland Museum of Art.jpg",
+  "author": "Albert Rosenthal",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Albert_Rosenthal_-_John_Jay_-_1917.707_-_Cleveland_Museum_of_Art.jpg",
+  "ok": true
+ },
+ "belllabs": {
+  "file": "AT&T Murray Hill.jpg",
+  "author": "United States Geological Survey (USGS)",
+  "licence": "Public domain",
+  "licence_url": "",
+  "page": "https://commons.wikimedia.org/wiki/File:AT%26T_Murray_Hill.jpg",
+  "ok": true
+ },
+ "kernighan": {
+  "file": "Brian Kernighan in 2012 at Bell Labs 1(cropped).jpg",
+  "author": "Ben Lowe",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Brian_Kernighan_in_2012_at_Bell_Labs_1(cropped).jpg",
+  "ok": true
+ },
+ "mcilroy": {
+  "file": "Douglas McIlroy.jpeg",
+  "author": "Denise Panyik-Dale",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Douglas_McIlroy.jpeg",
+  "ok": true
+ },
+ "situation": {
+  "file": "Obama and Biden await updates on bin Laden.jpg",
+  "author": "Pete Souza",
+  "licence": "Public domain",
+  "licence_url": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Obama_and_Biden_await_updates_on_bin_Laden.jpg",
+  "ok": true
+ },
+ "elizabeth": {
+  "file": "Darnley stage 3.jpg",
+  "author": "Unidentified painter",
+  "licence": "Public domain",
+  "licence_url": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Darnley_stage_3.jpg",
+  "ok": true
+ },
+ "walsingham": {
+  "file": "Sir Francis Walsingham by John De Critz the Elder.jpg",
+  "author": "Attributed to John de Critz",
+  "licence": "Public domain",
+  "licence_url": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Sir_Francis_Walsingham_by_John_De_Critz_the_Elder.jpg",
+  "ok": true
+ },
+ "babington": {
+  "file": "Portrait of young gentleman said to be Anthony Babington.jpg",
+  "author": "Unidentified painter",
+  "licence": "Public domain",
+  "licence_url": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_young_gentleman_said_to_be_Anthony_Babington.jpg",
+  "ok": true
+ },
+ "james": {
+  "file": "JamesIEngland.jpg",
+  "author": "Attributed to John de Critz",
+  "licence": "Public domain",
+  "licence_url": "",
+  "page": "https://commons.wikimedia.org/wiki/File:JamesIEngland.jpg",
+  "ok": true
+ },
+ "grabeel": {
+  "file": "GeneGrabeel.jpg",
+  "author": "Unknown authorUnknown author",
+  "licence": "Public domain",
+  "licence_url": "",
+  "page": "https://commons.wikimedia.org/wiki/File:GeneGrabeel.jpg",
+  "ok": true
+ },
+ "fuchs": {
+  "file": "Klaus Fuchs - police photograph.jpg",
+  "author": "The National Archives UK",
+  "licence": "Public domain",
+  "licence_url": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Klaus_Fuchs_-_police_photograph.jpg",
+  "ok": true
+ },
+ "rosenberg": {
+  "file": "Julius and Ethel Rosenberg NYWTS.jpg",
+  "author": "Roger Higgins, photographer from \"New York World-Telegram and the Sun\"",
+  "licence": "Public domain",
+  "licence_url": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Julius_and_Ethel_Rosenberg_NYWTS.jpg",
+  "ok": true
+ },
+ "philby": {
+  "file": "Kim Philby 1955.jpg",
+  "author": "Unknown authorUnknown author",
+  "licence": "Public domain",
+  "licence_url": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Kim_Philby_1955.jpg",
+  "ok": true
+ },
+ "weisband": {
+  "file": "WeisbandW.jpg",
+  "author": "Unknown authorUnknown author",
+  "licence": "Public domain",
+  "licence_url": "",
+  "page": "https://commons.wikimedia.org/wiki/File:WeisbandW.jpg",
+  "ok": true
+ },
+ "wichita": {
+  "file": "Wichita, Kansas skyline.jpg",
+  "author": "Quintin Soloviev",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wichita,_Kansas_skyline.jpg",
+  "ok": true
+ },
+ "sunflower": {
+  "file": "Along The Way (47616856).jpeg",
+  "author": "Luca Casartelli",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Along_The_Way_(47616856).jpeg",
+  "ok": true
+ },
+ "fbi": {
+  "file": "FBI Headquarters - J. Edgar Hoover Building (53840035941).jpg",
+  "author": "ajay_suresh",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:FBI_Headquarters_-_J._Edgar_Hoover_Building_(53840035941).jpg",
+  "ok": true
+ },
+ "chapman": {
+  "file": "Anna Chapman 02 (cropped).jpg",
+  "author": "Dmitry Rozhkov",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Anna_Chapman_02_(cropped).jpg",
+  "ok": true
+ },
+ "cern": {
+  "file": "CERN-aerial 2.jpg",
+  "author": "Brücke-Osteuropa",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:CERN-aerial_2.jpg",
+  "ok": true
+ },
+ "cailliau": {
+  "file": "Robert Cailliau On Desk.jpg",
+  "author": "en:CERN",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Robert_Cailliau_On_Desk.jpg",
+  "ok": true
+ },
+ "andreessen": {
+  "file": "Marc Andreessen-9 (cropped).jpg",
+  "author": "JD Lasica",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Marc_Andreessen-9_(cropped).jpg",
+  "ok": true
+ },
+ "glenpark": {
+  "file": "Exterior of San Francisco Glen Park Branch Library (2002).jpg",
+  "author": "Phliar",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Exterior_of_San_Francisco_Glen_Park_Branch_Library_(2002).jpg",
+  "ok": true
+ },
+ "laptop": {
+  "file": "November 2020 Ross William Ulbricht's Laptop (50586804768).jpg",
+  "author": "Federal Bureau of Investigation (FBI)",
+  "licence": "Public domain",
+  "licence_url": "",
+  "page": "https://commons.wikimedia.org/wiki/File:November_2020_Ross_William_Ulbricht%27s_Laptop_(50586804768).jpg",
+  "ok": true
+ },
+ "mh17": {
+  "file": "Malaysia Airlines Boeing 777-2H6ER (9M-MRD) at Hong Kong International Airport.jpg",
+  "author": "Wiki.cullin",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Malaysia_Airlines_Boeing_777-2H6ER_(9M-MRD)_at_Hong_Kong_International_Airport.jpg",
+  "ok": true
+ },
+ "memorial": {
+  "file": "Amsterdam Airport Flight MH17 Memorial (14698472052).jpg",
+  "author": "Roman Boed from The Netherlands",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Amsterdam_Airport_Flight_MH17_Memorial_(14698472052).jpg",
+  "ok": true
+ },
+ "girkin": {
+  "file": "Igor Ivanovich Strelkov Yekaterinburg5 (cropped).JPG",
+  "author": "Dom kobb",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Igor_Ivanovich_Strelkov_Yekaterinburg5_(cropped).JPG",
+  "ok": true
+ },
+ "gavin": {
+  "file": "Gavin Andresen at 2014 Web Summit.jpg",
+  "author": "Stephen McCarthy / SPORTSFILE / Web Summit",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gavin_Andresen_at_2014_Web_Summit.jpg",
+  "ok": true
  }
 }
