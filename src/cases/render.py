@@ -1,4 +1,5 @@
 """python render.py look Hobby [t,t,...]   -> ../films/out/look/Hobby.jpg, one picture per line (or those seconds)
+python render.py sound Hobby ...          -> only the sound again, under the pictures in docs/films
 python render.py Hobby Vanish ...         -> ../films/out/<Film>.mp4 and .webp, 1080p30 with voice and quiet sound effects"""
 import json, multiprocessing as mp, os, subprocess, sys, time
 from pathlib import Path
@@ -22,7 +23,8 @@ def part(job):
 def sound(name, film, work):
     """The voice in front, the engine's own (computed) effects far behind it"""
     (work / "audio").mkdir(parents=True, exist_ok=True)
-    (work / "sfx_cues.json").write_text(json.dumps({"duration": film.duration, "cues": film.all_cues(), "room_tone": []}))
+    cues = [c for c in film.all_cues() if c["type"] not in ("whoosh", "slide", "pencil")]  # no noise for threads, camera and pen: it annoyed people
+    (work / "sfx_cues.json").write_text(json.dumps({"duration": film.duration, "cues": cues, "room_tone": []}))
     subprocess.run([sys.executable, SKILL / "build_sfx.py", "--project", work], check=True, stdout=subprocess.DEVNULL)
     mix = work / "mix.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", OUT / f"voice/{name}.wav", "-i", work / "audio/sfx.wav", "-filter_complex",
@@ -45,6 +47,14 @@ def render(name):
     print(f"{name}: {n / 30:.0f} s of film in {time.time() - t0:.0f} s, {(OUT / f'{name}.mp4').stat().st_size / 1e6:.1f} MB", flush=True)
 
 
+def resound(name):
+    """New sound under the finished pictures in docs/films"""
+    from board import Player
+    work, mp4 = OUT / f"sound-{name}", HERE.parents[1] / f"docs/films/{name}.mp4"; mix = sound(name, Player(name, 320, 180).film, work)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp4, "-i", mix, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-shortest", work / "new.mp4"], check=True)
+    (work / "new.mp4").replace(mp4); mix.unlink(); print(name, "has its new sound", flush=True)
+
+
 def look(name, at):
     from PIL import Image
     from board import Player
@@ -57,5 +67,7 @@ def look(name, at):
 
 if __name__ == "__main__":
     if sys.argv[1] == "look": look(sys.argv[2], [float(x) for x in sys.argv[3].split(",")] if len(sys.argv) > 3 else None)
+    elif sys.argv[1] == "sound":
+        for f in sys.argv[2:]: resound(f)
     else:
         for f in sys.argv[1:]: render(f)
