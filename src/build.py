@@ -164,7 +164,8 @@ def shell(name, title, about, main, cls=""):
 <meta property="og:image" content="https://23f2005639.github.io/mind-the-shell/card.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07100b">
-<link rel="icon" href="icon.svg">
+<link rel="icon" href="icon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="icon-touch.png">
 <link rel="preload" href="fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/GoogleSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
